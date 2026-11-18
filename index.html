@@ -1956,25 +1956,25 @@ const KT = {
     hi:"Merhaba! Ben baykuş Fısıltı. Birlikte masal yapalım mı? Ortadaki büyük oynat düğmesine dokun!",
     qHero:"Masalımızın kahramanı kim olsun? Söyle ya da resme dokun.",
     qName:n => `Bu ${n} için bir isim söyler misin?`,
-    nameOk:n => `${n}! Ne güzel bir isim.`,
-    qPower:n => `${gen(n)} süper gücü ne olsun?`,
-    qWorld:n => `${n} nerede yaşasın?`,
+    nameOk:"Ne güzel bir isim!",
+    qPower:"Peki, süper gücü ne olsun?",
+    qWorld:"Peki, nerede yaşasın?",
     more:"Bak, başkaları da var!",
     ok:["Harika seçim!","Çok güzel!","Süper!","Bayıldım!"],
     warm:["Ne düşündüğünü çok merak ediyorum!","Hadi, birlikte seçelim!"],
-    didYou:x => `${x} ${qm(x)} dedin?`,
+    didYou:"Bunu mu dedin?",
     other:"Peki, hangisi olsun?",
     touch:"Hangisine dokunmak istersin?",
-    owlPick:x => `O zaman bence ${x} olsun!`,
+    owlPick:"O zaman bence bu olsun!",
     think:["Hımm, masalın devamını düşünüyorum…","Sihirli kalemimi açıyorum…","Kelimeleri topluyorum, az kaldı…"],
     start:"Hazır mısın? Masalımız başlıyor!",
-    chat0:n => `Sence ${n} şimdi ne hissediyor?`,
+    chat0:"Sence kahramanımız şimdi ne hissediyor?",
     chat2:"Sence o minik dost neden üzgün?",
-    echo:[s => `${s}, dedin. Ne güzel düşündün!`, s => `${s}… Ben de öyle düşünüyorum!`],
+    echo:["Ne güzel düşündün!","Hımm, demek öyle! Ben de öyle düşünüyorum."],
     hmm:["Ben de çok merak ediyorum. Hadi bakalım!","Hımm, görelim bakalım!"],
-    ask:n => `Sence ${n} şimdi ne yapsın?`,
+    ask:"Sence kahramanımız şimdi ne yapsın?",
     idea:s => `${s}, mi? Ne güzel fikir! Böyle mi olsun?`,
-    picked:x => `${x}! Hadi bakalım.`,
+    go:["Hadi bakalım!","Haydi, devam!"],
     pzIntro:h => `Bulmaca zamanı! ${h} sana bir bulmaca hazırlamış.`,
     pzWrong:["Hımm, bir daha bakalım mı?","Az kaldı! Bir daha sayalım."],
     pzHint:"İstersen bu bulmacayı atlayabiliriz. Ok düğmesine dokunman yeter.",
@@ -1993,25 +1993,25 @@ const KT = {
     hi:"Hello! I'm Whisper the owl. Shall we make a story together? Tap the big play button in the middle!",
     qHero:"Who should be the hero of our story? Say it, or tap a picture.",
     qName:n => `What should we call this ${n}? Say a name!`,
-    nameOk:n => `${n}! What a lovely name.`,
-    qPower:n => `What should ${poss(n)} superpower be?`,
-    qWorld:n => `Where should ${n} live?`,
+    nameOk:"What a lovely name!",
+    qPower:"And what should its superpower be?",
+    qWorld:"And where should it live?",
     more:"Look, there are more!",
     ok:["Great choice!","Lovely!","Super!","I love it!"],
     warm:["I'd love to know what you think!","Let's choose together!"],
-    didYou:x => `Did you say ${x}?`,
+    didYou:"Did you mean this one?",
     other:"Okay, which one then?",
     touch:"Which one would you like to tap?",
-    owlPick:x => `Then I think ${x}!`,
+    owlPick:"Then I pick this one!",
     think:["Hmm, let me think about what happens next…","Opening my magic pen…","Gathering the words, almost there…"],
     start:"Are you ready? Our story begins!",
-    chat0:n => `How do you think ${n} feels right now?`,
+    chat0:"How do you think our hero feels right now?",
     chat2:"Why do you think the little friend is sad?",
-    echo:[s => `You said, ${s}. What a lovely thought!`, s => `${s}… I think so too!`],
+    echo:["What a lovely thought!","Ooh, I see! I think so too."],
     hmm:["I wonder too. Let's find out!","Hmm, let's see!"],
-    ask:n => `What should ${n} do now?`,
+    ask:"What should our hero do now?",
     idea:s => `${s}? What a great idea! Shall we do that?`,
-    picked:x => `${x}! Here we go.`,
+    go:["Here we go!","Off we go!"],
     pzIntro:h => `Puzzle time! ${h} has a puzzle for you.`,
     pzWrong:["Hmm, shall we look again?","Almost! Let's count again."],
     pzHint:"We can skip this puzzle if you like. Just tap the arrow button.",
@@ -2201,8 +2201,59 @@ function kScenes(text){
   });
   return out;
 }
+// Baykuşun sabit cümleleri önceden doğal bir yapay sesle kaydedildi (ses/<dil>/<özet>.mp3).
+// İsim içeren masal metni ve kaydı olmayan her şey cihazın kendi sesiyle okunur.
+function kHash(s){ let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)){ h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); }
+function kClip(text, lang){
+  const t = String(text || "").replace(/\s+/g, " ").trim(), set = K.clips && K.clips[lang];
+  if (!t || !set) return "";
+  const h = kHash(t); return set.has(h) ? `ses/${lang}/${h}.mp3` : "";
+}
+const kHas = (text, lang) => !!kClip(text, lang || L());
+function kPrefetch(texts, lang){
+  if (!K.clips || !window.fetch) return;
+  K.pref = K.pref || new Set();
+  texts.forEach(x => { const src = kClip(x, lang || L()); if (src && !K.pref.has(src)){ K.pref.add(src); fetch(src).catch(() => {}); } });
+}
 function say(text, o = {}){
   text = String(text || "").replace(/\s+/g, " ").trim();
+  if (K.clipEnd) K.clipEnd();
+  const src = !o.narr && K.audio ? kClip(text, o.lang || L()) : "";
+  return src ? sayClip(text, src, o) : sayTTS(text, o);
+}
+function sayClip(text, src, o){
+  const g = K.gen, id = ++K.sayId, a = K.audio;
+  K.cap = text; kCap();
+  return new Promise(res => {
+    let over = false, safe = null; K.inSay++;
+    const arm = () => { clearTimeout(safe); safe = setTimeout(() => done(false), 30000); };
+    const done = fallback => {
+      if (over) return; over = true; clearTimeout(safe);
+      a.onended = a.onerror = a.ontimeupdate = null;
+      if (K.fin === intr) K.fin = null;
+      if (K.clipEnd === stop) K.clipEnd = null;
+      K.inSay = Math.max(0, K.inSay - 1);
+      if (fallback && g === K.gen && id === K.sayId){ sayTTS(text, o).then(res); return; }
+      if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); }
+      res();
+    };
+    const play = () => { kOwl("talk"); arm(); const p = a.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== "AbortError") done(true); }); };
+    const intr = () => {
+      if (over) return;
+      if (g !== K.gen || id !== K.sayId || K.cut){ K.cut = false; try { a.pause(); } catch {} return done(false); }
+      if (K.paused){ try { a.pause(); } catch {} clearTimeout(safe); kOwl("idle"); K.onResume = () => { if (!over) play(); }; return; }
+      if (K.again){ K.again = false; try { a.currentTime = 0; } catch {} play(); }
+    };
+    const stop = () => { try { a.pause(); } catch {} done(false); };
+    intr.keep = true; K.fin = intr; K.clipEnd = stop;
+    a.onended = () => done(false);
+    a.onerror = () => done(true);
+    a.ontimeupdate = () => { if (a.duration) kWord(Math.floor(text.length * a.currentTime / a.duration)); };
+    a.src = src;
+    if (K.paused) intr(); else play();
+  });
+}
+function sayTTS(text, o = {}){
   const g = K.gen, id = ++K.sayId;
   K.cap = text; kCap();
   return new Promise(res => {
@@ -2236,7 +2287,7 @@ function say(text, o = {}){
     next();
   });
 }
-function kHush(){ try { if (synth) synth.cancel(); } catch {} const f = K.fin; K.fin = null; if (f) setTimeout(f, 0); }
+function kHush(){ try { if (synth) synth.cancel(); } catch {} const f = K.fin; if (f){ if (!f.keep) K.fin = null; setTimeout(f, 0); } }
 function kChime(){
   if (/Android/i.test(navigator.userAgent)) return; // Android kendi "dinliyorum" sesini çalıyor
   const ac = K.ac; if (!ac) return;
@@ -2248,7 +2299,14 @@ function kChime(){
     });
   } catch {}
 }
+function kSilent(){
+  const n = 400, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), w = (o, x) => [...x].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  return "data:audio/wav;base64," + b64(b);
+}
 function kUnlock(){
+  if (!K.audio && window.Audio){ try { K.audio = new Audio(); K.audio.preload = "auto"; K.audio.src = kSilent(); const p = K.audio.play(); if (p && p.catch) p.catch(() => {}); } catch {} }
   if (!K.ac){ try { const C = window.AudioContext || window.webkitAudioContext; if (C) K.ac = new C(); } catch {} }
   if (K.ac && K.ac.state === "suspended") K.ac.resume().catch(() => {});
 }
@@ -2353,7 +2411,8 @@ async function choose(g, o){
   const t = KT[L()];
   let page = 0;
   const load = () => { K.opts = o.page ? o.page(page) : o.opts; K.more = !!o.page; K.focus = -1; K.glow = -1; K.big = false; };
-  load(); K.mode = o.mode || "ask"; K.choosing = true; K.queued = null; render();
+  const lang0 = L(), pre = () => kPrefetch(K.opts.flatMap(x => [x.say, x.say + "!", x.say + ",", "or " + x.say + "?", x.say + " " + qm(x.say) + ",", "yoksa " + x.say + " " + qm(x.say) + "?", "ya da " + x.say + "?"]), lang0);
+  load(); K.mode = o.mode || "ask"; K.choosing = true; K.queued = null; render(); pre();
   K.lastQ = o.q;
   const done = i => { K.focus = -1; K.glow = i; kCards(); return {i, opt:K.opts[i]}; };
   try {
@@ -2367,12 +2426,12 @@ async function choose(g, o){
       if (r.again){ await say(K.lastQ); kAlive(g); continue; }
       if (r.mic || r.go) continue;
       let m = r.alts ? kMatch(r.alts, K.opts, {focus:K.focus, more:!!o.page}) : {};
-      if (r.more || m.more){ page++; load(); render(); await say(t.more); kAlive(g); await kEnum(g, o.list); continue; }
+      if (r.more || m.more){ page++; load(); render(); pre(); await say(t.more); kAlive(g); await kEnum(g, o.list); continue; }
       if (r.pick != null) return done(r.pick);
       if (r.focus != null){ K.focus = r.focus; K.glow = -1; kCards(); await say(K.opts[r.focus].say); kAlive(g); continue; }
       if (r.alts){
         if (m.pick != null) return done(m.pick);
-        if (m.maybe != null){ K.focus = m.maybe; kCards(); await say(t.didYou(K.opts[m.maybe].say)); kAlive(g); continue; }
+        if (m.maybe != null){ K.focus = m.maybe; kCards(); await say(t.didYou); kAlive(g); continue; }
         if (m.no){ K.focus = -1; kCards(); await say(t.other); kAlive(g); continue; }
         if (o.name){ const nm = kName(r.alts[0]); if (nm) return {name:nm}; }
         if (o.idea && m.idea){
@@ -2386,7 +2445,7 @@ async function choose(g, o){
       miss++;
       if (miss === 1){ await say(oneOf(t.warm)); kAlive(g); await kEnum(g, o.list); }
       else if (miss === 2){ K.big = true; kCards(); await say(t.touch); kAlive(g); }
-      else if (o.auto !== false){ const i = typeof o.auto === "number" ? o.auto : rnd(K.opts.length); K.glow = i; kCards(); if (typeof o.auto !== "number") await say(t.owlPick(K.opts[i].say)); kAlive(g); return done(i); }
+      else if (o.auto !== false){ const i = typeof o.auto === "number" ? o.auto : rnd(K.opts.length); K.glow = i; kCards(); if (typeof o.auto !== "number") await say(t.owlPick); kAlive(g); return done(i); }
     }
   } finally { K.choosing = false; K.big = false; K.queued = null; }
 }
@@ -2399,6 +2458,7 @@ async function kConfirm(g, q){
 /* akış */
 function kStop(){
   K.gen++; K.sayId++;
+  if (K.clipEnd) K.clipEnd();
   if (K.tap){ const f = K.tap; K.tap = null; f({dead:1}); }
   if (K.recStop) K.recStop();
   try { if (synth) synth.cancel(); } catch {}
@@ -2417,20 +2477,21 @@ async function kSetup(g){
   const page3 = (keys, p, f) => [0, 1, 2].map(j => keys[(p * 3 + j) % keys.length]).map(f);
   let r = await choose(g, {q:t.qHero, list:"q", page:p => page3(hk, p, k => ({v:k, e:HEROES[k].e, say:HEROES[k][l].label, keys:kKeys("hero", k, l, HEROES[k][l].label)}))});
   const hero = r.opt.v; K.show = HEROES[hero].e;
-  await say(`${r.opt.say}! ${oneOf(t.ok)}`); kAlive(g);
+  await say(r.opt.say + "!"); kAlive(g); await say(oneOf(t.ok)); kAlive(g);
 
   const H = HEROES[hero][l], names = [H.def, ...pickN(NAMES[l].filter(n => n !== H.def), 2)], tints = ["#FFE7D7", "#DDF4EC", "#E3E0F7"];
   r = await choose(g, {q:t.qName(H.noun), list:"q", name:true, opts:names.map((n, i) => ({v:n, e:HEROES[hero].e, say:n, tag:n, bg:tints[i], keys:[n]}))});
   const name = r.name || r.opt.v;
-  await say(t.nameOk(name)); kAlive(g);
+  if (kHas(name + "!", l)){ await say(name + "!"); kAlive(g); }
+  await say(t.nameOk); kAlive(g);
 
   const pk = shuffle(Object.keys(POWERS));
-  r = await choose(g, {q:t.qPower(name), list:"q", page:p => page3(pk, p, k => ({v:k, e:POWERS[k].e, say:POWERS[k][l].label, keys:kKeys("power", k, l, POWERS[k][l].label)}))});
+  r = await choose(g, {q:t.qPower, list:"q", page:p => page3(pk, p, k => ({v:k, e:POWERS[k].e, say:POWERS[k][l].label, keys:kKeys("power", k, l, POWERS[k][l].label)}))});
   const power = r.opt.v;
-  await say(`${r.opt.say}! ${oneOf(t.ok)}`); kAlive(g);
+  await say(r.opt.say + "!"); kAlive(g); await say(oneOf(t.ok)); kAlive(g);
 
   const wk = shuffle(Object.keys(WORLDS));
-  r = await choose(g, {q:t.qWorld(name), list:"q", page:p => page3(wk, p, k => { const w = world(k, l); return {v:k, e:w.e, say:w.label, keys:kKeys("world", k, l, w.label)}; })});
+  r = await choose(g, {q:t.qWorld, list:"q", page:p => page3(wk, p, k => { const w = world(k, l); return {v:k, e:w.e, say:w.label, keys:kKeys("world", k, l, w.label)}; })});
   K.world = r.opt.v;
   S.draft = {hero, custom:"", name, traits:[oneOf(Object.keys(TRAITS))], power, color:oneOf(Object.keys(COLORS)), world:K.world, age:S.parent.kidAge || "3-5"};
   newStory(); S.story.kid = true;
@@ -2450,25 +2511,25 @@ async function kStory(g){
     if (ch.ending) break;
     if (i === 0 || i === 2) await kChat(g, st, i);
     if (ch.puzzle && ch.puzzle.state === "open") await kPuzzle(g, st, ch);
-    const r = await choose(g, {q:t.ask(st.hero.name), list:"or", mode:"choice", auto:true, idea:S.parent.freeIdea !== false && st.hero.age !== "3-5",
+    const r = await choose(g, {q:t.ask, list:"or", mode:"choice", auto:true, idea:S.parent.freeIdea !== false && st.hero.age !== "3-5",
       opts:ch.choices.map(c => ({e:c.e, say:c.label, keys:kChoiceKeys(c, st.lang)}))});
     picked = r.idea ? {e:"💭", label:r.idea, kind:"custom"} : ch.choices[r.i];
     if (ch.puzzle) delete ch.puzzle.fresh;
     ch.picked = picked;
-    await say(t.picked(picked.label)); kAlive(g);
+    await say(picked.label + "!"); kAlive(g); await say(oneOf(t.go)); kAlive(g);
   }
   await kEnd(g, st, false);
 }
 async function kPlayChapter(g, st, ch, i){
   const t = KT[st.lang];
   K.mode = "narrate"; K.ci = i; K.scene = 0; K.opts = []; K.more = false; render();
-  if (ch.cause){ await say(ch.cause); kAlive(g); }
+  if (ch.cause){ await say(ch.cause, {narr:true}); kAlive(g); }
   const parts = kScenes(ch.text);
   for (let s = 0; s < parts.length; s++){ K.scene = s; K.mode = "narrate"; render(); await say(parts[s], {narr:true}); kAlive(g); }
   if (ch.word && ch.word.w && st.hero.age !== "3-5"){ await say(t.word(ch.word.w, ch.word.m)); kAlive(g); }
 }
 async function kChat(g, st, i){
-  const t = KT[st.lang], q = i === 0 ? t.chat0(st.hero.name) : t.chat2;
+  const t = KT[st.lang], q = i === 0 ? t.chat0 : t.chat2;
   K.mode = "chat"; render(); K.lastQ = q;
   await say(q); kAlive(g);
   let r = {};
@@ -2479,8 +2540,7 @@ async function kChat(g, st, i){
     if (r.mic) continue;
     break;
   }
-  const said = r.alts ? kShort(r.alts[0]) : "";
-  await say(said ? oneOf(t.echo)(said) : oneOf(t.hmm)); kAlive(g);
+  await say(r.alts ? oneOf(t.echo) : oneOf(t.hmm)); kAlive(g);
 }
 async function kPuzzle(g, st, ch){
   const t = KT[st.lang], p = ch.puzzle, w = world(st.hero.world, st.lang);
@@ -2488,7 +2548,7 @@ async function kPuzzle(g, st, ch){
   let state = null;
   const done = new Promise(r => K.pzWait = r).then(v => { state = v; if (K.tap) K.tap({pz:1}); return v; });
   K.lastQ = p.say || p.q;
-  await say(t.pzIntro(w.helper) + " " + K.lastQ); kAlive(g);
+  await say(t.pzIntro(w.helper)); kAlive(g); await say(K.lastQ); kAlive(g);
   let voice = ["count","add"].includes(p.type), hinted = false;
   const t0 = Date.now();
   while (!state){
@@ -2511,12 +2571,15 @@ async function kPuzzle(g, st, ch){
   }
   await done; kAlive(g);
   const P = PZT[st.lang];
-  await say(state === "solved" ? P.praise[p.praise || 0] + " " + P.star : P.skipped); kAlive(g);
+  if (state === "solved"){ await say(P.praise[p.praise || 0]); kAlive(g); await say(P.star); }
+  else await say(P.skipped);
+  kAlive(g);
 }
 async function kEnd(g, st, replay){
   const t = KT[st.lang];
   K.mode = "end"; K.opts = []; K.more = false; render();
-  await say(t.end + (st.moral ? " " + st.moral : "")); kAlive(g);
+  await say(t.end); kAlive(g);
+  if (st.moral){ await say(st.moral); kAlive(g); }
   if (!replay && kMicOn() && !K.micDead){
     K.lastQ = t.retell; await say(t.retell); kAlive(g);
     let r = {};
@@ -2657,6 +2720,8 @@ const KID_ACT = {
     if (K.pzWait){ const f = K.pzWait; K.pzWait = null; f("skipped"); }
   }
 };
+if (!window.claude && window.fetch) fetch("ses/clips.json").then(r => r.ok ? r.json() : null)
+  .then(j => { if (j) K.clips = {tr:new Set(j.tr || []), en:new Set(j.en || [])}; }).catch(() => {});
 let kHoldT = null;
 document.addEventListener("pointerdown", e => {
   const b = e.target.closest("[data-hold]"); if (!b) return;

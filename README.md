@@ -19,6 +19,7 @@ Okuma bilmeyen çocuklar için varsayılan ekran budur.
 - Masal sahne sahne anlatılır; kaydırma ve yazı yoktur. Okuyan çocuklar **Aa** düğmesiyle yazıyı açabilir, okunan kelime vurgulanır.
 - Cevap anlaşılmazsa baykuş seçenekleri tek tek sayar, sonra dokunmayı önerir, en sonunda kendisi seçer. Masal hiçbir zaman durmaz.
 - Mikrofon yalnızca çocuğun sırası geldiğinde açılır. Ses kaydı saklanmaz.
+- Fısıltı'nın sabit cümleleri Türkçe ve İngilizce, aynı doğal yapay sesle önceden seslendirildi (Supertonic 3). İsim içeren masal metni cihazın kendi sesiyle okunur.
 - Ebeveyn panelinde **Ayarlar → Çocuk ekranı** bölümünden klasik (yazılı) ekrana geçilebilir, yaş ve masal dili seçilebilir.
 
 ## Kazanımlar
@@ -50,3 +51,12 @@ sh build.sh
 ```
 
 Bu komut `docs/index.html` dosyasını yeniden oluşturur; Pages `docs/` klasöründen yayınlanır.
+
+Baykuşun cümleleri değişirse sesleri yeniden üretmek için (Python ve `pip install supertonic lameenc numpy` gerekir):
+
+```sh
+node tools/cumleler.js > tools/cumleler.json
+python tools/seslendir.py --ses F2
+```
+
+Yalnızca yeni cümleler seslendirilir; kullanılmayan kayıtlar silinir.
