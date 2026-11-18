@@ -10,6 +10,18 @@ Uygulama **Türkçe** ve **İngilizce** kullanılabilir; dil, ana sayfanın sağ
 Telefonda açtıktan sonra tarayıcı menüsünden **Ana ekrana ekle** dersen uygulama gibi
 tam ekran açılır.
 
+## Sade ve sesli çocuk ekranı
+
+Okuma bilmeyen çocuklar için varsayılan ekran budur.
+
+- Rehber baykuş **Fısıltı** her şeyi sesle anlatır ve sorar: kahraman, isim, süper güç ve dünya.
+- Çocuk ya konuşarak cevap verir ya da büyük resimlere dokunur. İlk dokunuş resmin adını söyler, ikinci dokunuş seçer.
+- Masal sahne sahne anlatılır; kaydırma ve yazı yoktur. Okuyan çocuklar **Aa** düğmesiyle yazıyı açabilir, okunan kelime vurgulanır.
+- Cevap anlaşılmazsa baykuş seçenekleri tek tek sayar, sonra dokunmayı önerir, en sonunda kendisi seçer. Masal hiçbir zaman durmaz.
+- Mikrofon yalnızca çocuğun sırası geldiğinde açılır. Ses kaydı saklanmaz.
+- Fısıltı'nın sabit cümleleri Türkçe ve İngilizce, aynı doğal yapay sesle önceden seslendirildi (Supertonic 3). İsim içeren masal metni cihazın kendi sesiyle okunur.
+- Ebeveyn panelinde **Ayarlar → Çocuk ekranı** bölümünden klasik (yazılı) ekrana geçilebilir, yaş ve masal dili seçilebilir.
+
 ## Kazanımlar
 
 - **Neden-sonuç:** Her bölüm, çocuğun seçiminin sonucunu "Sen … seçtin. Bu yüzden …" kutusuyla gösterir.
@@ -24,7 +36,7 @@ Ana sayfadaki 👪 düğmesi, yetişkinlere yönelik bir kontrol sorusundan sonr
 - **Masallar:** her masalda çocuğun seçimleri, kendi yazdığı fikirler, bulmaca sonuçları; çocuğa not bırakma.
 - **Kelimeler:** masallarda öğrenilen kelimelerin defteri.
 - **Birlikte:** birlikte okuma soruları ve "masal tohumu" (bir sonraki masalın konusu, karakterleri, mesajı).
-- **Ayarlar:** kendi fikir kutusu, mikrofon, bulmacalar, kaçınılacak konular, günlük masal sınırı ve masal saati.
+- **Ayarlar:** çocuk ekranı (sade sesli ya da klasik), yaş, kendi fikir kutusu, mikrofon, bulmacalar, kaçınılacak konular, günlük masal sınırı ve masal saati.
 
 **Ebeveynin kendi telefonundan takip:** Çocuğun cihazında Panel → Ayarlar → "Ebeveyn telefonuna bağla" bir kod ve QR üretir. Ebeveyn QR'ı telefon kamerasıyla okutur ya da panelde "Çocuk ekle" deyip kodu girer.
 Veriler cihazda AES-GCM ile şifrelenir ve [textdb.dev](https://textdb.dev) üzerinden aktarılır; aracı sunucu içeriği okuyamaz. Ses kaydı paylaşılmaz.
@@ -39,3 +51,12 @@ sh build.sh
 ```
 
 Bu komut `docs/index.html` dosyasını yeniden oluşturur; Pages `docs/` klasöründen yayınlanır.
+
+Baykuşun cümleleri değişirse sesleri yeniden üretmek için (Python ve `pip install supertonic lameenc numpy` gerekir):
+
+```sh
+node tools/cumleler.js > tools/cumleler.json
+python tools/seslendir.py --ses F2
+```
+
+Yalnızca yeni cümleler seslendirilir; kullanılmayan kayıtlar silinir.

@@ -291,6 +291,83 @@ textarea.pin{resize:vertical;font-weight:600;font-family:var(--font-body)}
 .sleep-scene .z{animation:bob 4s ease-in-out infinite}
 .sleep p{margin:0;color:var(--muted);font-size:1.1rem;max-width:30ch}
 
+/* ---------- sade ve sesli çocuk ekranı: tam ekran, kaydırmasız, alt kenarda düğme yok ---------- */
+body.kidui header.top{display:none}
+body.kidui main{padding:0}
+.kid{--k1:#DCE4FF;--k2:#C3B4FF;position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;gap:10px;overflow:hidden;color:#221F45;
+  padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(44px,calc(env(safe-area-inset-bottom,0px) + 32px)) max(14px,env(safe-area-inset-left,0px));
+  background:linear-gradient(165deg,var(--k1),var(--k2));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .khome{--k1:#2A2861;--k2:#4A3690} }
+:root[data-theme="dark"] .khome{--k1:#2A2861;--k2:#4A3690}
+.ktop{display:flex;align-items:center;gap:8px;flex:none}
+.kic{width:56px;height:56px;flex:none;border:0;border-radius:18px;background:rgba(255,255,255,.9);color:#221F45;font-size:1.55rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 rgba(34,31,69,.18);position:relative;padding:0}
+.kic:active{transform:translateY(2px);box-shadow:0 2px 0 rgba(34,31,69,.18)}
+.kic.aa{font-family:var(--font-display);font-weight:800;font-size:1.25rem}
+.kic.aa[aria-pressed="true"]{background:#221F45;color:#fff}
+.kic .ring{position:absolute;inset:-6px;border-radius:22px;border:5px solid #FF7A30;opacity:0;clip-path:inset(0 100% 0 0);pointer-events:none}
+.kic.holding .ring{opacity:1;animation:holdfill .9s linear forwards}
+.kic.nudge{animation:shake .4s}
+@keyframes holdfill{to{clip-path:inset(0 0 0 0)}}
+@keyframes ripple{from{transform:scale(.95);opacity:.9}to{transform:scale(1.55);opacity:0}}
+.kowl{margin-left:auto;width:80px;height:80px;flex:none;position:relative;border:0;background:none;padding:0;display:block}
+.kowl::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:4px solid #FF7A30;opacity:0;pointer-events:none}
+.kowl[data-s="listen"]::after{animation:ripple 1.4s ease-out infinite}
+.owl-svg{width:100%;height:100%;display:block;overflow:visible}
+.owl-svg .lids ellipse{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(0);animation:blink 5s infinite}
+@keyframes blink{0%,93%,100%{transform:scaleY(0)}96%{transform:scaleY(1)}}
+.owl-svg .beak-b{transform-box:fill-box}
+.kowl[data-s="talk"] .beak-b{animation:beak .24s ease-in-out infinite alternate}
+@keyframes beak{to{transform:translateY(5px)}}
+.kowl[data-s="talk"] .owl-b{animation:bob 1s ease-in-out infinite}
+.owl-svg .tuft{transform-box:fill-box;transition:transform .3s}
+.owl-svg .tuft.l{transform-origin:100% 100%}
+.owl-svg .tuft.r{transform-origin:0 100%}
+.kowl[data-s="listen"] .tuft.l{transform:rotate(-16deg)}
+.kowl[data-s="listen"] .tuft.r{transform:rotate(16deg)}
+.owl-svg .pupils{transition:transform .3s}
+.kowl[data-s="think"] .pupils{transform:translate(3px,-4px)}
+.kstage{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;position:relative}
+.kscene{position:relative;display:flex;align-items:flex-end;justify-content:center;gap:4vw;font-size:min(34vw,24vh);line-height:1}
+.kscene .glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;filter:blur(32px);opacity:.45;left:15%;top:5%}
+.kscene .hero{position:relative;animation:bob 3.4s ease-in-out infinite}
+.kscene .prop{position:relative;font-size:.55em;animation:bob 2.6s ease-in-out infinite reverse}
+.kscene.small{font-size:min(24vw,15vh)}
+.kscene.think{font-size:min(18vw,12vh);gap:2px}
+.kstars{font-size:1.8rem;letter-spacing:2px}
+.kcap{max-width:34ch;max-height:26vh;overflow:auto;background:rgba(255,255,255,.93);border-radius:18px;padding:10px 14px;font-family:var(--font-read);font-size:1.2rem;line-height:1.5;color:#221F45;text-align:center}
+.kcap .w{border-radius:6px;transition:background .1s}
+.kcap .w.on{background:#FFC928}
+.kmicrow{display:flex;justify-content:center;align-items:center;gap:16px;min-height:72px;flex:none}
+.kmic{width:72px;height:72px;border-radius:50%;border:0;background:rgba(255,255,255,.9);font-size:2rem;position:relative;box-shadow:0 4px 0 rgba(34,31,69,.18);padding:0}
+.kmic.on{background:#FF7A30}
+.kmic.on::before,.kmic.on::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:4px solid #FF7A30;animation:ripple 1.5s ease-out infinite;pointer-events:none}
+.kmic.on::after{animation-delay:.75s}
+.kmic.dead{animation:pulse 1.6s ease-in-out infinite}
+.kcards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:12px;width:100%;max-width:560px;margin:0 auto;flex:none}
+.kcard{aspect-ratio:1;min-height:80px;border-radius:24px;border:4px solid transparent;background:rgba(255,255,255,.95);color:#221F45;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 6px 0 rgba(34,31,69,.18);transition:transform .2s,border-color .2s;padding:4px;min-width:0}
+.kcard .ke{font-size:clamp(2.3rem,12vw,4.4rem);line-height:1.05}
+.kcard small{font-weight:800;font-size:.78rem;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.kcard.focus{border-color:#FF7A30;transform:scale(1.07)}
+.kcard.glow{border-color:#FFC928;box-shadow:0 0 0 6px rgba(255,201,40,.65),0 6px 0 rgba(34,31,69,.18);transform:scale(1.07)}
+.kcards.big .kcard{animation:pulse 1.4s ease-in-out infinite}
+.kcard.more .ke{font-size:clamp(1.8rem,8vw,3rem)}
+.kcard.book{background:linear-gradient(135deg,var(--b1),var(--b2))}
+.kpz{width:100%;max-width:560px;max-height:100%;overflow:auto}
+.kid .pz{margin:0;color:var(--ink)}
+.kid .pz-top,.kid .pz-foot{display:none}
+.kid.txt .pz-top{display:flex}
+.kwin{font-size:min(36vw,26vh);animation:pop .6s ease}
+.kpause{position:absolute;inset:0;z-index:2;background:rgba(19,19,43,.55);display:grid;place-items:center}
+.kpause button{width:132px;height:132px;border-radius:50%;border:0;background:#fff;color:#221F45;display:grid;place-items:center;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.khome .kstage{gap:22px}
+.kowl.big{margin:0;width:min(50vw,28vh);height:min(50vw,28vh)}
+.kgo{width:min(38vw,22vh);height:min(38vw,22vh);border-radius:50%;border:0;background:#FF7A30;color:#fff;display:grid;place-items:center;box-shadow:0 8px 0 #D2581A;animation:pulse 2.2s ease-in-out infinite;padding:0}
+.kgo:active{transform:translateY(4px);box-shadow:0 4px 0 #D2581A}
+.khome .kcards{max-width:420px}
+.kscene.kask{align-items:center;gap:2vw}
+.kask .kowl{margin:0;width:min(44vw,26vh);height:min(44vw,26vh)}
+.kowl.big{border-radius:50%;background:radial-gradient(circle at 50% 55%,rgba(255,255,255,.55),rgba(255,255,255,0) 68%)}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
 }
@@ -323,7 +400,7 @@ const TRAITS = {
 };
 const POWERS = {
   uc:{e:"🕊️",
-    tr:{label:"Uçabilir", ability:"kanat çırpıp gökyüzüne uçabiliyormuş", use:"kanatlarını çırpıp engelin üstünden uçmuş", because:"uçabildiği"},
+    tr:{label:"Uçabilir", ability:"gökyüzüne süzülüp uçabiliyormuş", use:"havalanıp engelin üstünden uçmuş", because:"uçabildiği"},
     en:{label:"Can fly", ability:"could fly high up into the sky", use:"flew right over it", because:"could fly"}},
   gorunmez:{e:"👻",
     tr:{label:"Görünmez olur", ability:"istediği zaman görünmez olabiliyormuş", use:"bir anda görünmez olup engelin yanından sessizce süzülmüş", because:"görünmez olabildiği"},
@@ -567,7 +644,7 @@ const S = {
   lang:store.get("masal-dil", /^tr/i.test(navigator.language || "tr") ? "tr" : "en")
 };
 // Masal ekranında masalın kendi dili, başka her yerde seçili dil geçerli.
-const L = () => S.screen === "story" && S.story ? (S.story.lang || "tr") : S.lang;
+const L = () => (S.screen === "story" || S.screen === "kid") && S.story ? (S.story.lang || "tr") : S.lang;
 const T = () => TXT[L()];
 const world = (k, lang) => Object.assign({}, WORLDS[k] || WORLDS.orman, (WORLDS[k] || WORLDS.orman)[lang]);
 let sample = null, aiState = "checking";
@@ -797,20 +874,23 @@ function heroSnap(d, lang){
     traits:d.traits.slice(0, 2).map(k => TRAITS[k][lang]), traitKeys:d.traits.slice(0, 2), power:d.power,
     color:d.color, colorAdj:COLORS[d.color][lang], colorV:COLORS[d.color].v, world:d.world, age:d.age};
 }
-async function startStory(){
+function newStory(){
   S.story = {id:"m" + Date.now(), lang:S.lang, created:Date.now(), hero:heroSnap(S.draft, S.lang), chapters:[], ended:false, title:"", activeSec:0};
   const seed = S.parent.seed;
   if (seed && !seed.usedAt){
     S.story.seed = {theme:seed.theme || "", chars:seed.chars || [], msg:seed.msg || ""};
     S.parent.seed = Object.assign({}, seed, {usedAt:Date.now(), storyId:S.story.id}); saveParent();
   }
+  return S.story;
+}
+async function startStory(){
+  newStory();
   S.readOnly = false; S.screen = "story"; window.scrollTo(0, 0);
   await makeChapter(null);
 }
-async function makeChapter(picked){
-  const st = S.story, n = st.chapters.length, msgs = LOADING[st.lang];
-  S.busy = true; S.loadMsg = msgs[Math.floor(Math.random() * msgs.length)];
-  render(); requestAnimationFrame(() => { const l = $("#loading"); if (l && n) l.scrollIntoView({behavior:"smooth", block:"center"}); });
+// Bir sonraki bölümü üretip masala ekler. Kullanıcı iptal ederse {cancel:true}, masal değiştiyse null döner.
+async function buildChapter(st, picked){
+  const n = st.chapters.length;
   let ch = null;
   if (useAI()){
     S.ctl = new AbortController();
@@ -819,16 +899,12 @@ async function makeChapter(picked){
       ch = cleanAI(o, n, st);
       if (!ch) toast(T().tBad);
     } catch (e){
-      if (e && e.code === "cancelled"){
-        S.busy = false; S.ctl = null;
-        if (n === 0){ S.story = null; S.screen = "world"; } else st.chapters[n - 1].picked = null;
-        render(); return;
-      }
+      if (e && e.code === "cancelled"){ S.ctl = null; return {cancel:true}; }
       aiError(e);
     }
     S.ctl = null;
   }
-  if (S.story !== st) return;
+  if (S.story !== st) return null;
   if (!ch) ch = offlineChapter(st, n, picked);
   if (n === 0 && ch.src === "offline" && st.seed && st.seed.chars.length) ch.text = ch.text.replace("\n\n", " " + companions(st) + "\n\n");
   if (!ch.ending && S.puzzles) ch.puzzle = makePuzzle(st, ch);
@@ -836,6 +912,19 @@ async function makeChapter(picked){
   if (n === 0) st.title = ch.title || offlineChapter(st, 0, null).title;
   if (ch.ending){ st.ended = true; st.moral = ch.moral; st.questions = ch.questions; }
   saveStory(st);
+  return ch;
+}
+async function makeChapter(picked){
+  const st = S.story, n = st.chapters.length, msgs = LOADING[st.lang];
+  S.busy = true; S.loadMsg = msgs[Math.floor(Math.random() * msgs.length)];
+  render(); requestAnimationFrame(() => { const l = $("#loading"); if (l && n) l.scrollIntoView({behavior:"smooth", block:"center"}); });
+  const ch = await buildChapter(st, picked);
+  if (ch && ch.cancel){
+    S.busy = false;
+    if (n === 0){ S.story = null; S.screen = "world"; } else st.chapters[n - 1].picked = null;
+    render(); return;
+  }
+  if (!ch) return;
   S.busy = false; render();
   requestAnimationFrame(() => { const el = document.getElementById("ch" + n); if (el && n) el.scrollIntoView({behavior:"smooth", block:"start"}); });
   if (S.autoRead) speak(ch.text, n);
@@ -892,6 +981,8 @@ const PZ_TYPES = {
   "6-8": ["add","pattern","memory","sequence","cause","missing"],
   "9-11":["anagram","numseq","sequence","riddle","memory","cause"]
 };
+// Sade sesli modda yalnızca okuma gerektirmeyen, resimli bulmacalar.
+const KID_PZ = {"3-5":["count","odd","shadow","pattern","memory"], "6-8":["add","pattern","memory","odd","shadow"], "9-11":["add","pattern","memory","shadow"]};
 const PZ_POOLS = {
   orman:["🌳","🦉","🌰","🍄","🦔","🐇","🍂","🌼"], uzay:["🪐","🚀","🌙","⭐","☄️","👽","🛸","🌍"],
   deniz:["🐠","🐢","🐚","🐙","🦀","🐬","🐳","🦑"], seker:["🍭","🍪","🧁","🍩","🍬","🍫","🎂","🍯"],
@@ -1020,8 +1111,9 @@ function makePuzzle(st, ch){
   const age = PZ_TYPES[st.hero.age] ? st.hero.age : "6-8", lang = st.lang || "tr", t = PZT[lang];
   if (st.pzLevel == null) st.pzLevel = age === "3-5" ? 0 : 1;
   const used = st.chapters.map(c => c.puzzle && c.puzzle.type).filter(Boolean);
-  let pool = PZ_TYPES[age].filter(x => !used.includes(x));
-  if (!pool.length) pool = PZ_TYPES[age];
+  const types = st.kid ? KID_PZ[age] : PZ_TYPES[age];
+  let pool = types.filter(x => !used.includes(x));
+  if (!pool.length) pool = types;
   const type = pool[rnd(pool.length)];
   const emojis = [...new Set([st.hero.e, ...(PZ_POOLS[st.hero.world] || PZ_POOLS.orman)])];
   const p = PZ_MAKE[type]({pool:emojis, lv:st.pzLevel, age, lang, t, word:pzWord(ch, lang)});
@@ -1032,6 +1124,7 @@ function pzSolve(p){
   p.state = "solved"; p.fresh = true; p.praise = rnd(4);
   st.pzLevel = Math.min(2, Math.max(0, (st.pzLevel || 0) + (p.tries === 0 ? 1 : p.tries >= 3 ? -1 : 0)));
   delete p.lock; delete p.bad;
+  if (S.screen === "kid"){ render(); if (K.pzWait){ const f = K.pzWait; K.pzWait = null; f("solved"); } return; }
   render();
   requestAnimationFrame(() => { const w = $("#pzwin"); if (w) w.scrollIntoView({behavior:"smooth", block:"center"}); });
   if (S.autoRead) speak(PT().praise[p.praise] + " " + PT().star, "pz");
@@ -1156,6 +1249,10 @@ const PNT = {
     seedMsg:"Çocuğa kısa mesaj (isteğe bağlı)", seedMsgPh:"Bu masalı senin için hazırladım!", seedSend:"Tohumu gönder", seedClear:"Tohumu kaldır",
     seedWaiting:"Bekliyor: çocuk yeni masal başlattığında kullanılacak.", seedPending:"Gönderildi: çocuğun cihazı açıldığında alınacak.", seedUsedOn:t => `Kullanıldı: “${t}”`,
     themes:["Paylaşmak","Yeni kardeş","Okula başlamak","Karanlık korkusu","Diş fırçalamak","Arkadaşlık","Sabırlı olmak","Doğayı korumak"],
+    kidH:"Çocuk ekranı", kidMode:"Görünüm", kidVoice:"Sade ve sesli", kidClassic:"Klasik (yazılı)",
+    kidModeHint:"Sade ekranda baykuş Fısıltı her şeyi sesle anlatır ve sorar; çocuk konuşarak ya da büyük resimlere dokunarak seçer. Okuma gerekmez. Klasik ekran okuyabilen çocuklar içindir.",
+    kidAge:"Yaş (sade ekran)", kidLang:"Masal dili", kidText:"Okuyan çocuklar masal ekranındaki Aa düğmesiyle yazıyı açabilir.",
+    micInfo:"Mikrofon açıkken çocuğun cevabı, yazıya çevrilmesi için tarayıcının sağlayıcısına gider (Chrome'da Google, Safari'de Apple). Biz ses kaydı saklamayız. Kapalıyken çocuk yalnızca dokunarak seçer.",
     setH:"Sınırlar ve ayarlar", freeIdea:"Kendi fikir kutusu", freeIdeaHint:"Kapalıyken çocuk yalnızca hazır seçeneklerle ilerler (3–5 yaş için önerilir).",
     mic:"Mikrofon ile sesli komut", puzzles:"Bölüm aralarında bulmaca", on:"Açık", off:"Kapalı",
     avoid:"Kaçınılacak konular", avoidPh:"örneğin: köpekler, deniz", avoidHint:"Claude masal yazarken bu konulardan uzak durur.", save:"Kaydet",
@@ -1214,6 +1311,10 @@ const PNT = {
     seedMsg:"Short message for your child (optional)", seedMsgPh:"I made this story for you!", seedSend:"Send seed", seedClear:"Remove seed",
     seedWaiting:"Waiting: it will be used when your child starts a new story.", seedPending:"Sent: your child's device will pick it up when opened.", seedUsedOn:t => `Used in: “${t}”`,
     themes:["Sharing","A new sibling","Starting school","Fear of the dark","Brushing teeth","Friendship","Being patient","Caring for nature"],
+    kidH:"Child screen", kidMode:"Layout", kidVoice:"Simple, spoken", kidClassic:"Classic (text)",
+    kidModeHint:"On the simple screen, Whisper the owl tells and asks everything out loud; your child answers by talking or by tapping big pictures. No reading needed. The classic screen is for children who can read.",
+    kidAge:"Age (simple screen)", kidLang:"Story language", kidText:"Children who read can turn on the text with the Aa button on the story screen.",
+    micInfo:"When the microphone is on, your child's answer goes to the browser's provider to be turned into text (Google in Chrome, Apple in Safari). We don't keep any recordings. When it's off, your child chooses by tapping.",
     setH:"Limits and settings", freeIdea:"Own idea box", freeIdeaHint:"When off, your child moves on with the ready-made choices only (suggested for ages 3–5).",
     mic:"Voice commands with microphone", puzzles:"Puzzles between chapters", on:"On", off:"Off",
     avoid:"Topics to avoid", avoidPh:"e.g. dogs, the sea", avoidHint:"Claude stays away from these topics when writing.", save:"Save",
@@ -1261,7 +1362,7 @@ function ago(t){
 const dayKey = d => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
 
 /* ---------- ebeveyn: durum ---------- */
-const PARENT_DEF = {freeIdea:true, mic:true, avoid:"", dailyLimit:0, bedtime:"", coRead:false, at:0, seed:null, seedAt:0, extra:{day:"", n:0}};
+const PARENT_DEF = {kidMode:"sesli", kidAge:"3-5", freeIdea:true, mic:true, avoid:"", dailyLimit:0, bedtime:"", coRead:false, at:0, seed:null, seedAt:0, extra:{day:"", n:0}};
 S.parent = Object.assign({}, PARENT_DEF, store.get("masal-ebeveyn", {}));
 S.pair = store.get("masal-eslesme", null);          // çocuk cihazı: {code, on, lastPush, parentAt}
 S.follow = store.get("masal-takip", []);            // ebeveyn cihazı: [{code, label, snap, fetchedAt, doc}]
@@ -1361,11 +1462,11 @@ async function openFrom(id, key){
 }
 function settingsOf(){
   const P = S.parent;
-  return {freeIdea:P.freeIdea, mic:P.mic, avoid:P.avoid, dailyLimit:P.dailyLimit, bedtime:P.bedtime, coRead:P.coRead, puzzles:S.puzzles, at:P.at};
+  return {kidMode:P.kidMode, kidAge:P.kidAge, freeIdea:P.freeIdea, mic:P.mic, avoid:P.avoid, dailyLimit:P.dailyLimit, bedtime:P.bedtime, coRead:P.coRead, puzzles:S.puzzles, at:P.at};
 }
 function applySettings(o){
   const P = S.parent;
-  ["freeIdea","mic","avoid","dailyLimit","bedtime","coRead"].forEach(k => { if (k in o) P[k] = o[k]; });
+  ["kidMode","kidAge","freeIdea","mic","avoid","dailyLimit","bedtime","coRead"].forEach(k => { if (k in o) P[k] = o[k]; });
   if ("puzzles" in o){ S.puzzles = !!o.puzzles; store.set("masal-bulmaca", S.puzzles); }
   P.at = o.at || Date.now(); saveParent();
 }
@@ -1588,9 +1689,15 @@ function pTabKatil(d){
 function pTabAyarlar(d){
   const t = PN(), s = d.settings, local = d.local;
   const yn = (k, label, hint = "") => `<div class="section"><span class="label">${label}</span><div class="chips">${pChip("pset", k + ":1", s[k] !== false, t.on)}${pChip("pset", k + ":0", s[k] === false, t.off)}</div>${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
-  let html = `<div class="pcard"><h3>${t.setH}</h3>
+  const km = s.kidMode || "sesli", ka = s.kidAge || "3-5";
+  let html = `<div class="pcard"><h3>${t.kidH}</h3>
+    <div class="section"><span class="label">${t.kidMode}</span><div class="chips">${pChip("pset", "kidMode:sesli", km === "sesli", "🦉 " + t.kidVoice)}${pChip("pset", "kidMode:klasik", km === "klasik", "📖 " + t.kidClassic)}</div><p class="hint">${t.kidModeHint}</p></div>
+    <div class="section"><span class="label">${t.kidAge}</span><div class="chips">${Object.keys(AGES).map(k => pChip("pset", "kidAge:" + k, ka === k, AGES[k][S.lang].label)).join("")}</div><p class="hint">${t.kidText}</p></div>
+    ${local ? `<div class="section"><span class="label">${t.kidLang}</span><div class="chips">${pChip("lang", "tr", S.lang === "tr", "Türkçe")}${pChip("lang", "en", S.lang === "en", "English")}</div></div>` : ""}
+  </div>
+  <div class="pcard"><h3>${t.setH}</h3>
     ${local ? "" : `<p class="hint">${t.remoteHint}</p>`}
-    ${yn("freeIdea", t.freeIdea, t.freeIdeaHint)}${yn("mic", t.mic)}${yn("puzzles", t.puzzles, PT().settingHint)}
+    ${yn("freeIdea", t.freeIdea, t.freeIdeaHint)}${yn("mic", t.mic, t.micInfo)}${yn("puzzles", t.puzzles, PT().settingHint)}
     <div class="section"><label class="label" for="pavoid">${t.avoid}</label>
       <div class="field"><input id="pavoid" class="pin" maxlength="120" value="${esc(s.avoid || "")}" placeholder="${esc(t.avoidPh)}"><button class="btn ghost sm" data-act="pavoid">${t.save}</button></div>
       <p class="hint">${t.avoidHint}</p></div>
@@ -1712,7 +1819,7 @@ const PARENT_ACT = {
   pnote(b){ pset("note", {id:b.dataset.id, t:($("#pnote").value || "").trim().slice(0, 200)}); },
   pset(b){
     const [k, v] = b.dataset.v.split(":");
-    const val = k === "dailyLimit" ? +v : v === "1";
+    const val = k === "dailyLimit" ? +v : v === "1" || v === "0" ? v === "1" : v;
     pset("settings", {[k]:val});
   },
   pavoid(){ pset("settings", {avoid:($("#pavoid").value || "").trim().slice(0, 120)}); },
@@ -1836,6 +1943,793 @@ function onHeard(target, said){
     else { const el = $("#idea"); if (el) el.value = said; toast(T().tHeardIdea(said)); }
   }
 }
+
+/* ---------- sade ve sesli çocuk modu ---------- */
+// Okuma bilmeyen çocuk için: rehber baykuş Fısıltı her şeyi sesle söyler; çocuk konuşarak ya da büyük resimlere dokunarak seçer.
+// Kurallar: mikrofon yalnızca çocuğun sırasında açılır, ses kaydı saklanmaz, masal hiçbir zaman durmaz.
+const kidUI = () => S.parent.kidMode !== "klasik";
+const kMicOn = () => micOk && S.parent.mic !== false;
+const oneOf = a => a[rnd(a.length)];
+const qm = w => "m" + four(lastV(w));
+const KT = {
+  tr:{
+    hi:"Merhaba! Ben baykuş Fısıltı. Birlikte masal yapalım mı? Ortadaki büyük oynat düğmesine dokun!",
+    qHero:"Masalımızın kahramanı kim olsun? Söyle ya da resme dokun.",
+    qName:n => `Bu ${n} için bir isim söyler misin?`,
+    nameOk:"Ne güzel bir isim!",
+    qPower:"Peki, süper gücü ne olsun?",
+    qWorld:"Peki, nerede yaşasın?",
+    more:"Bak, başkaları da var!",
+    ok:["Harika seçim!","Çok güzel!","Süper!","Bayıldım!"],
+    warm:["Ne düşündüğünü çok merak ediyorum!","Hadi, birlikte seçelim!"],
+    didYou:"Bunu mu dedin?",
+    other:"Peki, hangisi olsun?",
+    touch:"Hangisine dokunmak istersin?",
+    owlPick:"O zaman bence bu olsun!",
+    think:["Hımm, masalın devamını düşünüyorum…","Sihirli kalemimi açıyorum…","Kelimeleri topluyorum, az kaldı…"],
+    start:"Hazır mısın? Masalımız başlıyor!",
+    chat0:"Sence kahramanımız şimdi ne hissediyor?",
+    chat2:"Sence o minik dost neden üzgün?",
+    echo:["Ne güzel düşündün!","Hımm, demek öyle! Ben de öyle düşünüyorum."],
+    hmm:["Ben de çok merak ediyorum. Hadi bakalım!","Hımm, görelim bakalım!"],
+    ask:"Sence kahramanımız şimdi ne yapsın?",
+    idea:s => `${s}, mi? Ne güzel fikir! Böyle mi olsun?`,
+    go:["Hadi bakalım!","Haydi, devam!"],
+    pzIntro:h => `Bulmaca zamanı! ${h} sana bir bulmaca hazırlamış.`,
+    pzWrong:["Hımm, bir daha bakalım mı?","Az kaldı! Bir daha sayalım."],
+    pzHint:"İstersen bu bulmacayı atlayabiliriz. Ok düğmesine dokunman yeter.",
+    word:(w, m) => `Yeni bir kelime öğrendik: ${w}. ${m}`,
+    end:"Ve masalımız burada bitti!",
+    retell:"Şimdi bu masalı bana sen anlatır mısın? Ben dinliyorum.",
+    retellOk:["Ne güzel anlattın! Çok beğendim.","Harika anlattın! Kulaklarım bayram etti."],
+    retellNone:"Olsun, belki bir dahaki sefere sen anlatırsın.",
+    qOk:["Çok güzel düşündün!","Ne güzel söyledin!"],
+    again:"Bir masal daha ister misin?",
+    newOne:"Yeni masal", home:"Ana sayfa", bye:"Görüşürüz! Hoşça kal.",
+    a:{home:"Ana sayfa: basılı tut", again:"Tekrar dinle", pause:"Durdur", play:"Devam et", text:"Yazıyı göster", mic:"Konuş",
+      skip:"Bulmacayı atla", go:"Masal başlat", owl:"Baykuş Fısıltı", more:"Başka seçenekler", yes:"Evet", no:"Hayır"}
+  },
+  en:{
+    hi:"Hello! I'm Whisper the owl. Shall we make a story together? Tap the big play button in the middle!",
+    qHero:"Who should be the hero of our story? Say it, or tap a picture.",
+    qName:n => `What should we call this ${n}? Say a name!`,
+    nameOk:"What a lovely name!",
+    qPower:"And what should its superpower be?",
+    qWorld:"And where should it live?",
+    more:"Look, there are more!",
+    ok:["Great choice!","Lovely!","Super!","I love it!"],
+    warm:["I'd love to know what you think!","Let's choose together!"],
+    didYou:"Did you mean this one?",
+    other:"Okay, which one then?",
+    touch:"Which one would you like to tap?",
+    owlPick:"Then I pick this one!",
+    think:["Hmm, let me think about what happens next…","Opening my magic pen…","Gathering the words, almost there…"],
+    start:"Are you ready? Our story begins!",
+    chat0:"How do you think our hero feels right now?",
+    chat2:"Why do you think the little friend is sad?",
+    echo:["What a lovely thought!","Ooh, I see! I think so too."],
+    hmm:["I wonder too. Let's find out!","Hmm, let's see!"],
+    ask:"What should our hero do now?",
+    idea:s => `${s}? What a great idea! Shall we do that?`,
+    go:["Here we go!","Off we go!"],
+    pzIntro:h => `Puzzle time! ${h} has a puzzle for you.`,
+    pzWrong:["Hmm, shall we look again?","Almost! Let's count again."],
+    pzHint:"We can skip this puzzle if you like. Just tap the arrow button.",
+    word:(w, m) => `We learned a new word: ${w}. ${m}`,
+    end:"And that's the end of our story!",
+    retell:"Now, can you tell me this story? I'm listening.",
+    retellOk:["You told it so well! I loved it.","What a great storyteller you are!"],
+    retellNone:"That's okay, maybe you can tell it next time.",
+    qOk:["What a lovely thought!","Great answer!"],
+    again:"Would you like another story?",
+    newOne:"New story", home:"Home", bye:"See you soon! Bye-bye.",
+    a:{home:"Home: press and hold", again:"Hear again", pause:"Pause", play:"Play", text:"Show text", mic:"Talk",
+      skip:"Skip puzzle", go:"Start a story", owl:"Whisper the owl", more:"More choices", yes:"Yes", no:"No"}
+  }
+};
+// Çocukların gerçekten söyleyebileceği kelimeler. Eşleştirme ek ve telaffuz farklarını ayrıca tolere eder.
+const KW = {
+  hero:{
+    kedi:{tr:["kedi","pisi","pisicik","kedicik","miyav","uzaylı"], en:["cat","kitty","kitten","meow","alien"]},
+    sincap:{tr:["sincap","sincapçık","fındık"], en:["squirrel"]},
+    ejderha:{tr:["ejderha","ejder","dragon"], en:["dragon"]},
+    robot:{tr:["robot","robo"], en:["robot","robo"]},
+    tavsan:{tr:["tavşan","tavşancık","havuç"], en:["bunny","rabbit"]},
+    dinozor:{tr:["dinozor","dinazor","dino","tirex"], en:["dinosaur","dino","trex"]},
+    tilki:{tr:["tilki"], en:["fox"]},
+    unicorn:{tr:["unicorn","yunikorn","boynuzlu","midilli"], en:["unicorn","pony","horse"]}
+  },
+  power:{
+    uc:{tr:["uç","uçsun","uçabilir","uçmak","kanat"], en:["fly","flying","wings"]},
+    gorunmez:{tr:["görünmez","kaybol","saklan","gizli"], en:["invisible","disappear","hide"]},
+    konus:{tr:["konuşur","konuşsun","hayvan","hayvanlarla"], en:["talk","talks","animals","speak"]},
+    guc:{tr:["güçlü","güç","kuvvetli","kocaman"], en:["strong","strength","muscles"]},
+    isik:{tr:["ışık","parla","parlak","ışıl"], en:["light","glow","shine","bright"]},
+    zipla:{tr:["zıpla","zıplar","zıplasın","hopla"], en:["jump","jumper","bounce","hop"]}
+  },
+  world:{
+    orman:{tr:["orman","ağaç","ağaçlar"], en:["forest","woods","trees"]},
+    uzay:{tr:["uzay","roket","yıldız","gezegen","ay"], en:["space","rocket","stars","planet","moon"]},
+    deniz:{tr:["deniz","okyanus","balık","su"], en:["sea","ocean","underwater","fish","water"]},
+    seker:{tr:["şeker","şekerleme","tatlı","lolipop","pasta"], en:["candy","sweets","sweet","lollipop","cake"]},
+    buz:{tr:["buz","kar","kış","kutup","penguen"], en:["ice","snow","winter","penguin","frozen"]},
+    sato:{tr:["şato","kale","saray","prenses","peri"], en:["castle","palace","princess","fairy"]}
+  },
+  kind:{
+    ask:{tr:["sor","soralım","sorsun","danış","danışalım"], en:["ask","tell"]},
+    explore:{tr:["ipucu","ara","arayalım","bak","bakalım","bul","bulalım","iz"], en:["look","clue","clues","search","find"]},
+    brave:{tr:["yola","git","gidelim","koş","koşalım","hemen","haydi","hadi"], en:["go","run","now","off"]},
+    power:{tr:["güç","gücünü","süper","sihir"], en:["power","super","magic"]},
+    friends:{tr:["arkadaş","arkadaşlar","yardım","dost","birlikte","çağır"], en:["friends","friend","help","together","call"]},
+    think:{tr:["plan","düşün","düşünsün","akıl","fikir"], en:["plan","think","idea","clever"]},
+    share:{tr:["paylaş","ver","versin","hediye"], en:["share","give","gift"]},
+    sing:{tr:["şarkı","söyle","müzik"], en:["sing","song","music"]},
+    listen:{tr:["dinle","dinlesin","otur","sarıl","konuş"], en:["listen","sit","hug","talk"]}
+  },
+  more:{tr:["başka","başkası","diğer","değiştir"], en:["other","another","more","different","else"]},
+  yes:{tr:["evet","olur","tamam","peki","isterim","istiyorum","tabii","tabi","aynen","he"], en:["yes","yeah","yep","yup","okay","ok","sure","please"]},
+  no:{tr:["hayır","yok","yoo","olmaz","istemem","istemiyorum"], en:["no","nope","nah","dont"]},
+  again:{tr:["yeni","masal","bir daha","daha"], en:["new","story","again","more","another"]},
+  home:{tr:["ev","eve","çık","bitti","yeter"], en:["home","stop","done","bye"]}
+};
+const KSTOP = ["bir","ve","ile","icin","bu","su","o","ne","mi","mu","da","de","ki","ben","sen","bence","olsun","yapsin","kendin",
+  "the","and","to","for","of","your","you","yourself","with","right","away","a","an","it","is","i","think","lets","let","do","should"];
+// Kısa fiil kökleri (koş, ara, uç, git) yalnızca bu eklerle eşleşir: "koşsun" tutar, "araba" tutmaz.
+const K_SUFFIX = ["sun","sin","alim","elim","ayim","eyim","in","un","ar","er","ir","ur","mak","mek","iyor","uyor","iyorum","uyorum","sunlar","sinler","a","e","s","ing"];
+const KNAME_SKIP = ["adi","adini","ismi","ismini","olsun","onun","bence","benim","bunun","name","is","call","it","his","her","the","lets","let","named","mi","de","da"];
+const KNUM = {tr:["sifir","bir","iki","üç","dört","beş","altı","yedi","sekiz","dokuz","on","on bir","on iki","on üç","on dört","on beş","on altı","on yedi","on sekiz","on dokuz","yirmi"],
+  en:["zero","one","two","three","four","five","six","seven","eight","nine","ten","eleven","twelve","thirteen","fourteen","fifteen","sixteen","seventeen","eighteen","nineteen","twenty"]};
+const KNUM_ALT = {tr:{bi:1}, en:{won:1, to:2, too:2, tree:3, free:3, for:4, fore:4, sick:6, sicks:6, ate:8}};
+
+const K = {gen:0, sayId:0, inSay:0, mode:null, owl:"idle", opts:[], more:false, focus:-1, glow:-1, big:false, cap:"", ci:0, scene:0, show:"",
+  world:null, textOn:store.get("masal-yazi", false), tap:null, queued:null, choosing:false, paused:false, onResume:null, cut:false, again:false,
+  recStop:null, listening:false, micDead:false, local:{}, pzWait:null, focusBook:null, lastQ:"", utt:null, ac:null};
+class KCancel extends Error {}
+const kAlive = g => { if (g !== K.gen) throw new KCancel(); };
+
+/* sesli eşleştirme: Türkçe harfler katlanır, ekler ve çocuk telaffuzu tolere edilir */
+const kFold = s => String(s || "").toLocaleLowerCase("tr").replace(/[çğıöşü]/g, c => ({ç:"c", ğ:"", ı:"i", ö:"o", ş:"s", ü:"u"})[c])
+  .normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9 ]+/g, " ").replace(/([a-z])\1+/g, "$1").replace(/\s+/g, " ").trim();
+function kKey(w, en){
+  let k = w;
+  if (en) k = k.replace(/th/g, "f").replace(/ph/g, "f").replace(/c(?=[eiy])/g, "s").replace(/c/g, "k").replace(/qu/g, "kw").replace(/x/g, "ks").replace(/w/g, "r");
+  k = k.replace(/h/g, "").replace(/[rly]/g, "R").replace(/[sjcz]/g, "S").replace(/g/g, "k").replace(/d/g, "t").replace(/b/g, "p").replace(/v/g, "f");
+  return k.replace(/(.)\1+/g, "$1");
+}
+function kLev(a, b){
+  const m = a.length, n = b.length; let prev = Array.from({length:n + 1}, (_, j) => j);
+  for (let i = 1; i <= m; i++){ const cur = [i]; for (let j = 1; j <= n; j++) cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); prev = cur; }
+  return prev[n];
+}
+function kScore(t, k, en){
+  if (!t || !k) return 0;
+  if (t === k) return 1;
+  if (k.length <= 3) return t.startsWith(k) && K_SUFFIX.includes(t.slice(k.length)) ? .9 : 0;
+  const stem = /[pctk]$/.test(k) ? k.slice(0, -1) : k;
+  if (t.startsWith(stem) && t.length - stem.length <= 6) return .95;
+  const a = kKey(t, en), b = kKey(k, en);
+  if (a === b || (b.length >= 4 && a.startsWith(b) && a.length - b.length <= 6)) return .85;
+  if (a[0] !== b[0] || Math.abs(a.length - b.length) > 2) return 0;
+  const d = kLev(a, b), lim = b.length <= 3 ? 0 : b.length <= 6 ? 1 : 2;
+  return d <= lim ? (d <= 1 ? .75 : .65) : 0;
+}
+function kTokens(s){ const w = kFold(s).split(" ").filter(Boolean), out = w.slice(); for (let i = 0; i + 1 < w.length; i++) out.push(w[i] + w[i + 1]); return out; }
+const kLabelWords = label => kFold(label).split(" ").filter(w => w.length >= 3 && !KSTOP.includes(w));
+const kKeys = (kind, k, lang, label) => [...((KW[kind][k] || {})[lang] || []), ...kLabelWords(label)];
+const kChoiceKeys = (c, lang) => [...((KW.kind[c.kind] || {})[lang] || []), ...kLabelWords(c.label)];
+function kHasAny(alts, list){
+  const keys = list.map(k => kFold(k).replace(/ /g, ""));
+  return alts.slice(0, 3).some(a => kTokens(a).some(t => keys.includes(t)));
+}
+function kMatch(alts, opts, o = {}){
+  const lang = L(), en = lang === "en";
+  if (o.focus >= 0){
+    if (kHasAny(alts, KW.no[lang])) return {no:true};
+    if (kHasAny(alts, KW.yes[lang])) return {pick:o.focus};
+  }
+  if (o.more && kHasAny(alts, KW.more[lang])) return {more:true};
+  let best = -1, b1 = 0, b2 = 0;
+  opts.forEach((op, i) => {
+    let s = 0;
+    const keys = op.keys.map(k => kFold(k).replace(/ /g, "")).filter(Boolean);
+    alts.forEach((a, ai) => {
+      const wgt = [1, .85, .7, .6, .5][ai] || .5;
+      kTokens(a).forEach(t => keys.forEach(k => { const v = kScore(t, k, en) * wgt; if (v > s) s = v; }));
+    });
+    if (s > b1){ b2 = b1; b1 = s; best = i; } else if (s > b2) b2 = s;
+  });
+  if (best >= 0 && b1 >= .75 && b1 - b2 >= .15) return {pick:best};
+  if (best >= 0 && b1 >= .55 && b1 - b2 >= .1) return {maybe:best};
+  const w0 = kFold(alts[0]).split(" ").filter(Boolean);
+  if (w0.length && w0.length <= 3){
+    const ord = TXT[lang].ordinals;
+    for (let i = 0; i < Math.min(opts.length, ord.length); i++) if (ord[i].some(x => { const f = kFold(x); return w0.some(w => w === f || (f.length >= 4 && w.startsWith(f))); })) return {pick:i};
+  }
+  const yn = [...KW.yes[lang], ...KW.no[lang]].map(kFold);
+  const content = w0.filter(x => x.length >= 3 && !KSTOP.includes(x) && !yn.includes(x));
+  return {idea:content.length >= 2 ? String(alts[0]).replace(/\s+/g, " ").trim().slice(0, 80) : null};
+}
+let kNumMap = null;
+function kNums(alts, lang){
+  if (!kNumMap) kNumMap = {tr:{}, en:{}};
+  const M = kNumMap[lang];
+  if (!Object.keys(M).length){ KNUM[lang].forEach((w, i) => M[kFold(w).replace(/ /g, "")] = i); Object.entries(KNUM_ALT[lang]).forEach(([w, v]) => M[kFold(w)] = v); }
+  const out = [];
+  alts.forEach(a => kTokens(a).forEach(t => { if (/^\d+$/.test(t)) out.push(+t); else if (M[t] != null) out.push(M[t]); }));
+  return out;
+}
+function kName(s){
+  const ws = String(s || "").split(/\s+/).map(w => w.replace(/[^\p{L}]/gu, "")).filter(w => w.length >= 2 && !KNAME_SKIP.includes(kFold(w)));
+  const yn = [...KW.yes.tr, ...KW.no.tr, ...KW.yes.en, ...KW.no.en].map(kFold);
+  const w = ws.find(x => !yn.includes(kFold(x)));
+  return w ? cap(lower(w)).slice(0, 14) : "";
+}
+const kShort = s => String(s || "").replace(/\s+/g, " ").trim().split(" ").slice(0, 6).join(" ");
+
+/* ses: en doğal cihaz sesi, cümle cümle okuma (Chrome uzun cümlede kesiyor), durdurma ve tekrar */
+const kVoices = {};
+const K_NOVELTY = /albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|wobble|zarvox|whisper|grandma|grandpa|eddy|flo|reed|rocko|sandy|shelley|compact|espeak/i;
+function kVoice(code){
+  if (!synth) return null;
+  if (kVoices[code]) return kVoices[code];
+  const all = synth.getVoices(); if (!all.length) return null;
+  const lc = code.toLowerCase(), base = lc.slice(0, 2);
+  const score = v => {
+    const n = v.name || "", l = (v.lang || "").replace("_", "-").toLowerCase();
+    return (l === lc ? 3 : 0) + (/natural|neural/i.test(n) ? 12 : 0) + (/online/i.test(n) ? 6 : 0) + (/premium/i.test(n) ? 9 : 0)
+      + (/enhanced|geliştirilmiş/i.test(n) ? 8 : 0) + (/google/i.test(n) ? 5 : 0) + (/emel|yelda|ava|emma|jenny|aria|samantha/i.test(n) ? 3 : 0)
+      + (v.default ? .5 : 0) - (K_NOVELTY.test(n) ? 50 : 0);
+  };
+  const c = all.filter(v => (v.lang || "").replace("_", "-").toLowerCase().startsWith(base)).sort((a, b) => score(b) - score(a));
+  return (kVoices[code] = c[0] || null);
+}
+if (synth && synth.addEventListener) synth.addEventListener("voiceschanged", () => { for (const k in kVoices) delete kVoices[k]; });
+function kSplit(text){
+  const out = [], re = /[^.!?…]+[.!?…]*["”’']?\s*/g; let m;
+  while ((m = re.exec(text))){ const s = m[0].trim(); if (s){ if (out.length && s.length < 18) out[out.length - 1].t += " " + s; else out.push({t:s, at:m.index}); } }
+  return out.length ? out : [{t:text, at:0}];
+}
+function kScenes(text){
+  const out = [];
+  String(text || "").split(/\n{2,}/).forEach(par => {
+    let cur = "";
+    kSplit(par.replace(/\s+/g, " ").trim()).forEach(p => {
+      if (cur && (cur.length + p.t.length > 190 || (cur.match(/[.!?…]/g) || []).length >= 2)){ out.push(cur); cur = ""; }
+      cur = cur ? cur + " " + p.t : p.t;
+    });
+    if (cur) out.push(cur);
+  });
+  return out;
+}
+// Baykuşun sabit cümleleri önceden doğal bir yapay sesle kaydedildi (ses/<dil>/<özet>.mp3).
+// İsim içeren masal metni ve kaydı olmayan her şey cihazın kendi sesiyle okunur.
+function kHash(s){ let h = 0x811c9dc5; for (const b of new TextEncoder().encode(s)){ h ^= b; h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); }
+function kClip(text, lang){
+  const t = String(text || "").replace(/\s+/g, " ").trim(), set = K.clips && K.clips[lang];
+  if (!t || !set) return "";
+  const h = kHash(t); return set.has(h) ? `ses/${lang}/${h}.mp3` : "";
+}
+const kHas = (text, lang) => !!kClip(text, lang || L());
+function kPrefetch(texts, lang){
+  if (!K.clips || !window.fetch) return;
+  K.pref = K.pref || new Set();
+  texts.forEach(x => { const src = kClip(x, lang || L()); if (src && !K.pref.has(src)){ K.pref.add(src); fetch(src).catch(() => {}); } });
+}
+function say(text, o = {}){
+  text = String(text || "").replace(/\s+/g, " ").trim();
+  if (K.clipEnd) K.clipEnd();
+  const src = !o.narr && K.audio ? kClip(text, o.lang || L()) : "";
+  return src ? sayClip(text, src, o) : sayTTS(text, o);
+}
+function sayClip(text, src, o){
+  const g = K.gen, id = ++K.sayId, a = K.audio;
+  K.cap = text; kCap();
+  return new Promise(res => {
+    let over = false, safe = null; K.inSay++;
+    const arm = () => { clearTimeout(safe); safe = setTimeout(() => done(false), 30000); };
+    const done = fallback => {
+      if (over) return; over = true; clearTimeout(safe);
+      a.onended = a.onerror = a.ontimeupdate = null;
+      if (K.fin === intr) K.fin = null;
+      if (K.clipEnd === stop) K.clipEnd = null;
+      K.inSay = Math.max(0, K.inSay - 1);
+      if (fallback && g === K.gen && id === K.sayId){ sayTTS(text, o).then(res); return; }
+      if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); }
+      res();
+    };
+    const play = () => { kOwl("talk"); arm(); const p = a.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== "AbortError") done(true); }); };
+    const intr = () => {
+      if (over) return;
+      if (g !== K.gen || id !== K.sayId || K.cut){ K.cut = false; try { a.pause(); } catch {} return done(false); }
+      if (K.paused){ try { a.pause(); } catch {} clearTimeout(safe); kOwl("idle"); K.onResume = () => { if (!over) play(); }; return; }
+      if (K.again){ K.again = false; try { a.currentTime = 0; } catch {} play(); }
+    };
+    const stop = () => { try { a.pause(); } catch {} done(false); };
+    intr.keep = true; K.fin = intr; K.clipEnd = stop;
+    a.onended = () => done(false);
+    a.onerror = () => done(true);
+    a.ontimeupdate = () => { if (a.duration) kWord(Math.floor(text.length * a.currentTime / a.duration)); };
+    a.src = src;
+    if (K.paused) intr(); else play();
+  });
+}
+function sayTTS(text, o = {}){
+  const g = K.gen, id = ++K.sayId;
+  K.cap = text; kCap();
+  return new Promise(res => {
+    if (!text) return res();
+    const parts = kSplit(text), code = TXT[o.lang || L()].speech, v = kVoice(code);
+    const age = S.story ? S.story.hero.age : (S.parent.kidAge || "3-5");
+    const can = !!(synth && window.SpeechSynthesisUtterance);
+    let i = 0, over = false; K.inSay++;
+    const end = () => { if (over) return; over = true; K.inSay = Math.max(0, K.inSay - 1); if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); } res(); };
+    const next = () => {
+      if (g !== K.gen || id !== K.sayId) return end();
+      if (K.cut){ K.cut = false; return end(); }
+      if (K.again){ K.again = false; i = 0; }
+      if (K.paused){ kOwl("idle"); K.onResume = next; return; }
+      if (i >= parts.length) return end();
+      const p = parts[i]; kOwl("talk");
+      if (!can){ setTimeout(() => { i++; next(); }, 700 + p.t.length * 60); return; }
+      const u = new SpeechSynthesisUtterance(p.t);
+      u.lang = code; if (v) u.voice = v;
+      u.rate = (o.narr ? .92 : .96) * (age === "3-5" ? .94 : 1); u.pitch = o.narr ? 1.05 : 1.15;
+      let fired = false;
+      const fin = () => { if (fired) return; fired = true; clearTimeout(safe); if (!K.paused && !K.again) i++; next(); };
+      const safe = setTimeout(fin, 4000 + p.t.length * 140);
+      u.onend = u.onerror = fin; K.fin = fin;
+      u.onboundary = e => kWord(p.at + (e.charIndex || 0));
+      K.utt = u;
+      try { if (synth.paused) synth.resume(); } catch {}
+      synth.speak(u);
+    };
+    if (can && (synth.speaking || synth.pending)) synth.cancel();
+    next();
+  });
+}
+function kHush(){ try { if (synth) synth.cancel(); } catch {} const f = K.fin; if (f){ if (!f.keep) K.fin = null; setTimeout(f, 0); } }
+function kChime(){
+  if (/Android/i.test(navigator.userAgent)) return; // Android kendi "dinliyorum" sesini çalıyor
+  const ac = K.ac; if (!ac) return;
+  try {
+    [[660, 0], [880, .13]].forEach(([f, at]) => {
+      const o = ac.createOscillator(), gn = ac.createGain(), t0 = ac.currentTime + at;
+      o.type = "sine"; o.frequency.value = f; gn.gain.setValueAtTime(.0001, t0); gn.gain.exponentialRampToValueAtTime(.18, t0 + .02); gn.gain.exponentialRampToValueAtTime(.0001, t0 + .12);
+      o.connect(gn).connect(ac.destination); o.start(t0); o.stop(t0 + .14);
+    });
+  } catch {}
+}
+function kSilent(){
+  const n = 400, b = new Uint8Array(44 + n * 2), v = new DataView(b.buffer), w = (o, x) => [...x].forEach((c, i) => b[o + i] = c.charCodeAt(0));
+  w(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); w(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 16000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, "data"); v.setUint32(40, n * 2, true);
+  return "data:audio/wav;base64," + b64(b);
+}
+function kUnlock(){
+  if (!K.audio && window.Audio){ try { K.audio = new Audio(); K.audio.preload = "auto"; K.audio.src = kSilent(); const p = K.audio.play(); if (p && p.catch) p.catch(() => {}); } catch {} }
+  if (!K.ac){ try { const C = window.AudioContext || window.webkitAudioContext; if (C) K.ac = new C(); } catch {} }
+  if (K.ac && K.ac.state === "suspended") K.ac.resume().catch(() => {});
+}
+async function kLocalCheck(){
+  const code = T().speech;
+  if (K.local[code] != null || !SR || typeof SR.available !== "function") return;
+  try { K.local[code] = (await SR.available({langs:[code], processLocally:true})) === "available"; } catch { K.local[code] = false; }
+}
+// Tek cevaplık dinleme. Rehber konuşurken asla açılmaz. Sonuç: olası metinler dizisi ya da null.
+function hear(g, o = {}){
+  return new Promise(res => {
+    if (!kMicOn() || K.micDead || K.paused){ res(null); return; }
+    const code = T().speech, long = !!o.long, ms = o.ms || 9000, t0 = Date.now();
+    let done = false, prev = "", text = "", r = null, silT = null;
+    const fin = v => {
+      if (done) return; done = true; clearTimeout(maxT); clearTimeout(silT);
+      if (K.recStop === stop) K.recStop = null;
+      if (r){ r.onresult = r.onerror = r.onend = null; try { r.abort(); } catch {} }
+      kMicState(false); res(v);
+    };
+    const stop = () => fin(null);
+    const maxT = setTimeout(() => fin(long && text.trim() ? [text.trim()] : null), ms);
+    K.recStop = stop;
+    const startOne = () => {
+      if (done) return;
+      if (g !== K.gen) return fin(null);
+      try { r = new SR(); } catch { K.micDead = true; return fin(null); }
+      r.lang = code; r.maxAlternatives = 5; r.interimResults = long; r.continuous = long;
+      if (K.local[code]){
+        try { r.processLocally = true; } catch {}
+        if (o.phrases && o.phrases.length && window.SpeechRecognitionPhrase) try { r.phrases = o.phrases.slice(0, 40).map(p => new SpeechRecognitionPhrase(p, 4)); } catch {}
+      }
+      r.onresult = e => {
+        if (!long){ const alts = Array.from(e.results[0] || []).map(a => a.transcript).filter(Boolean); fin(alts.length ? alts : null); return; }
+        let cur = ""; for (let i = 0; i < e.results.length; i++) cur += e.results[i][0].transcript + " ";
+        text = (prev + " " + cur).replace(/\s+/g, " ");
+        clearTimeout(silT); silT = setTimeout(() => fin(text.trim() ? [text.trim()] : null), 3500);
+      };
+      r.onerror = e => { if (["not-allowed","service-not-allowed","audio-capture","language-not-supported","network"].includes(e.error)){ K.micDead = true; render(); fin(null); } };
+      r.onend = () => {
+        if (done) return;
+        prev = text;
+        if (Date.now() - t0 < ms - 1500) startOne(); else fin(long && text.trim() ? [text.trim()] : null);
+      };
+      try { r.start(); kMicState(true); } catch { K.micDead = true; fin(null); }
+    };
+    kChime();
+    setTimeout(startOne, /Android/i.test(navigator.userAgent) ? 0 : 280);
+  });
+}
+// Çocuğun sırası: ses, dokunma ya da süre dolması; hangisi önce gelirse.
+function turn(g, o = {}){
+  if (K.queued){ const q = K.queued; K.queued = null; return Promise.resolve(q); }
+  return new Promise(res => {
+    let done = false, tm = null;
+    const end = v => { if (done) return; done = true; clearTimeout(tm); if (K.tap === end) K.tap = null; if (K.recStop) K.recStop(); res(v || {}); };
+    K.tap = end;
+    const listen = o.listen !== false && kMicOn() && !K.micDead && !K.paused;
+    const ms = o.ms || 9000;
+    if (ms !== Infinity) tm = setTimeout(() => end({}), listen ? ms + 1500 : (o.tapMs || ms + 5000));
+    if (listen) hear(g, {ms, long:o.long, phrases:o.phrases}).then(alts => { if (done) return; if (alts) end({alts}); else if (!K.micDead) end({}); });
+    if (g !== K.gen) end({dead:1});
+  });
+}
+const kWaitResume = () => new Promise(r => { if (!K.paused) return r(); K.onResume = r; });
+
+/* ekran güncellemeleri (tam yeniden çizim olmadan) */
+function kOwl(s){ K.owl = s; document.querySelectorAll(".kowl").forEach(o => o.dataset.s = s); }
+function kMicState(on){ K.listening = on; const m = document.querySelector(".kmic"); if (m) m.classList.toggle("on", on); kOwl(on ? "listen" : (K.inSay ? "talk" : "idle")); }
+function kCapInner(text){
+  let out = "", at = 0;
+  text.split(/(\s+)/).forEach(seg => { out += seg.trim() ? `<span class="w" data-a="${at}" data-b="${at + seg.length}">${esc(seg)}</span>` : seg; at += seg.length; });
+  return out;
+}
+function kCap(){ const el = document.querySelector(".kcap"); if (el) el.innerHTML = kCapInner(K.cap); }
+function kWord(idx){
+  if (!K.textOn) return;
+  document.querySelectorAll(".kcap .w").forEach(s => s.classList.toggle("on", idx >= +s.dataset.a && idx < +s.dataset.b));
+}
+function kCardsHTML(){
+  const t = KT[L()].a, n = K.opts.length + (K.more ? 1 : 0);
+  return `<div class="kcards ${K.big ? "big" : ""}" id="kcards" style="--n:${n}">${K.opts.map((o, i) =>
+    `<button class="kcard ${K.focus === i ? "focus" : ""} ${K.glow === i ? "glow" : ""}" data-act="kcard" data-i="${i}" aria-label="${esc(o.say)}"${o.bg ? ` style="background:${o.bg}"` : ""}><span class="ke" aria-hidden="true">${esc(o.e)}</span>${K.textOn || o.tag ? `<small>${esc(o.tag || o.say)}</small>` : ""}</button>`).join("")}${K.more
+    ? `<button class="kcard more" data-act="kmore" aria-label="${t.more}"><span class="ke" aria-hidden="true">🔄</span></button>` : ""}</div>`;
+}
+function kCards(){ const c = document.getElementById("kcards"); if (c) c.outerHTML = kCardsHTML(); }
+
+/* seçim: önce açık soru, anlaşılmazsa seçenekler tek tek, sonra büyük resimler, en sonda rehber seçer */
+async function kEnum(g, style){
+  const lang = L(), n = K.opts.length;
+  for (let i = 0; i < n; i++){
+    K.glow = i; kCards();
+    const x = K.opts[i].say, last = i === n - 1 && n > 1;
+    const s = lang === "en" ? (last ? "or " + x + "?" : x + ",")
+      : style === "or" ? (last ? "ya da " + x + "?" : x + ",")
+      : (last ? "yoksa " : "") + x + " " + qm(x) + (last ? "?" : ",");
+    await say(s); kAlive(g);
+  }
+  K.glow = -1; kCards();
+}
+async function choose(g, o){
+  const t = KT[L()];
+  let page = 0;
+  const load = () => { K.opts = o.page ? o.page(page) : o.opts; K.more = !!o.page; K.focus = -1; K.glow = -1; K.big = false; };
+  const lang0 = L(), pre = () => kPrefetch(K.opts.flatMap(x => [x.say, x.say + "!", x.say + ",", "or " + x.say + "?", x.say + " " + qm(x.say) + ",", "yoksa " + x.say + " " + qm(x.say) + "?", "ya da " + x.say + "?"]), lang0);
+  load(); K.mode = o.mode || "ask"; K.choosing = true; K.queued = null; render(); pre();
+  K.lastQ = o.q;
+  const done = i => { K.focus = -1; K.glow = i; kCards(); return {i, opt:K.opts[i]}; };
+  try {
+    await say(o.q); kAlive(g);
+    let miss = 0;
+    for (;;){
+      const r = await turn(g, {ms:9000, phrases:K.opts.flatMap(x => x.keys.slice(0, 3)), listen:!(o.auto === false && miss >= 2)});
+      kAlive(g);
+      if (r.dead) throw new KCancel();
+      if (r.paused){ await kWaitResume(); kAlive(g); continue; }
+      if (r.again){ await say(K.lastQ); kAlive(g); continue; }
+      if (r.mic || r.go) continue;
+      let m = r.alts ? kMatch(r.alts, K.opts, {focus:K.focus, more:!!o.page}) : {};
+      if (r.more || m.more){ page++; load(); render(); pre(); await say(t.more); kAlive(g); await kEnum(g, o.list); continue; }
+      if (r.pick != null) return done(r.pick);
+      if (r.focus != null){ K.focus = r.focus; K.glow = -1; kCards(); await say(K.opts[r.focus].say); kAlive(g); continue; }
+      if (r.alts){
+        if (m.pick != null) return done(m.pick);
+        if (m.maybe != null){ K.focus = m.maybe; kCards(); await say(t.didYou); kAlive(g); continue; }
+        if (m.no){ K.focus = -1; kCards(); await say(t.other); kAlive(g); continue; }
+        if (o.name){ const nm = kName(r.alts[0]); if (nm) return {name:nm}; }
+        if (o.idea && m.idea){
+          const saved = {opts:K.opts, more:K.more, mode:K.mode};
+          const yes = await kConfirm(g, t.idea(m.idea));
+          if (yes) return {idea:m.idea};
+          K.opts = saved.opts; K.more = saved.more; K.mode = saved.mode; K.focus = -1; K.choosing = true; render();
+          await say(t.other); kAlive(g); continue;
+        }
+      }
+      miss++;
+      if (miss === 1){ await say(oneOf(t.warm)); kAlive(g); await kEnum(g, o.list); }
+      else if (miss === 2){ K.big = true; kCards(); await say(t.touch); kAlive(g); }
+      else if (o.auto !== false){ const i = typeof o.auto === "number" ? o.auto : rnd(K.opts.length); K.glow = i; kCards(); if (typeof o.auto !== "number") await say(t.owlPick); kAlive(g); return done(i); }
+    }
+  } finally { K.choosing = false; K.big = false; K.queued = null; }
+}
+async function kConfirm(g, q){
+  const lang = L(), t = KT[lang].a;
+  const r = await choose(g, {q, opts:[{e:"👍", say:t.yes, keys:KW.yes[lang]}, {e:"👎", say:t.no, keys:KW.no[lang]}], auto:1, mode:K.mode});
+  return r.i === 0;
+}
+
+/* akış */
+function kStop(){
+  K.gen++; K.sayId++;
+  if (K.clipEnd) K.clipEnd();
+  if (K.tap){ const f = K.tap; K.tap = null; f({dead:1}); }
+  if (K.recStop) K.recStop();
+  try { if (synth) synth.cancel(); } catch {}
+  Object.assign(K, {paused:false, onResume:null, pzWait:null, queued:null, choosing:false, opts:[], more:false, mode:null, cut:false, again:false, focus:-1, glow:-1, big:false, cap:"", show:"", inSay:0, listening:false});
+}
+async function kRun(){
+  kStop(); const g = K.gen;
+  S.story = null; S.readOnly = false; S.fromPanel = false; S.screen = "kid"; K.world = null;
+  kLocalCheck();
+  try { await kSetup(g); await kStory(g); }
+  catch (e){ if (!(e instanceof KCancel)) console.error(e); }
+}
+async function kSetup(g){
+  const l = S.lang, t = KT[l];
+  const hk = shuffle(Object.keys(HEROES).filter(k => k !== "ozel"));
+  const page3 = (keys, p, f) => [0, 1, 2].map(j => keys[(p * 3 + j) % keys.length]).map(f);
+  let r = await choose(g, {q:t.qHero, list:"q", page:p => page3(hk, p, k => ({v:k, e:HEROES[k].e, say:HEROES[k][l].label, keys:kKeys("hero", k, l, HEROES[k][l].label)}))});
+  const hero = r.opt.v; K.show = HEROES[hero].e;
+  await say(r.opt.say + "!"); kAlive(g); await say(oneOf(t.ok)); kAlive(g);
+
+  const H = HEROES[hero][l], names = [H.def, ...pickN(NAMES[l].filter(n => n !== H.def), 2)], tints = ["#FFE7D7", "#DDF4EC", "#E3E0F7"];
+  r = await choose(g, {q:t.qName(H.noun), list:"q", name:true, opts:names.map((n, i) => ({v:n, e:HEROES[hero].e, say:n, tag:n, bg:tints[i], keys:[n]}))});
+  const name = r.name || r.opt.v;
+  if (kHas(name + "!", l)){ await say(name + "!"); kAlive(g); }
+  await say(t.nameOk); kAlive(g);
+
+  const pk = shuffle(Object.keys(POWERS));
+  r = await choose(g, {q:t.qPower, list:"q", page:p => page3(pk, p, k => ({v:k, e:POWERS[k].e, say:POWERS[k][l].label, keys:kKeys("power", k, l, POWERS[k][l].label)}))});
+  const power = r.opt.v;
+  await say(r.opt.say + "!"); kAlive(g); await say(oneOf(t.ok)); kAlive(g);
+
+  const wk = shuffle(Object.keys(WORLDS));
+  r = await choose(g, {q:t.qWorld, list:"q", page:p => page3(wk, p, k => { const w = world(k, l); return {v:k, e:w.e, say:w.label, keys:kKeys("world", k, l, w.label)}; })});
+  K.world = r.opt.v;
+  S.draft = {hero, custom:"", name, traits:[oneOf(Object.keys(TRAITS))], power, color:oneOf(Object.keys(COLORS)), world:K.world, age:S.parent.kidAge || "3-5"};
+  newStory(); S.story.kid = true;
+}
+async function kStory(g){
+  const st = S.story, t = KT[st.lang];
+  let picked = null;
+  for (;;){
+    K.mode = "think"; K.opts = []; K.more = false; render();
+    const first = !st.chapters.length, chP = buildChapter(st, picked);
+    await say(first ? t.start : oneOf(t.think)); kAlive(g);
+    kOwl("think");
+    const ch = await chP; kAlive(g);
+    if (!ch || ch.cancel) return;
+    const i = st.chapters.length - 1;
+    await kPlayChapter(g, st, ch, i);
+    if (ch.ending) break;
+    if (i === 0 || i === 2) await kChat(g, st, i);
+    if (ch.puzzle && ch.puzzle.state === "open") await kPuzzle(g, st, ch);
+    const r = await choose(g, {q:t.ask, list:"or", mode:"choice", auto:true, idea:S.parent.freeIdea !== false && st.hero.age !== "3-5",
+      opts:ch.choices.map(c => ({e:c.e, say:c.label, keys:kChoiceKeys(c, st.lang)}))});
+    picked = r.idea ? {e:"💭", label:r.idea, kind:"custom"} : ch.choices[r.i];
+    if (ch.puzzle) delete ch.puzzle.fresh;
+    ch.picked = picked;
+    await say(picked.label + "!"); kAlive(g); await say(oneOf(t.go)); kAlive(g);
+  }
+  await kEnd(g, st, false);
+}
+async function kPlayChapter(g, st, ch, i){
+  const t = KT[st.lang];
+  K.mode = "narrate"; K.ci = i; K.scene = 0; K.opts = []; K.more = false; render();
+  if (ch.cause){ await say(ch.cause, {narr:true}); kAlive(g); }
+  const parts = kScenes(ch.text);
+  for (let s = 0; s < parts.length; s++){ K.scene = s; K.mode = "narrate"; render(); await say(parts[s], {narr:true}); kAlive(g); }
+  if (ch.word && ch.word.w && st.hero.age !== "3-5"){ await say(t.word(ch.word.w, ch.word.m)); kAlive(g); }
+}
+async function kChat(g, st, i){
+  const t = KT[st.lang], q = i === 0 ? t.chat0 : t.chat2;
+  K.mode = "chat"; render(); K.lastQ = q;
+  await say(q); kAlive(g);
+  let r = {};
+  for (let k = 0; k < 3; k++){
+    r = await turn(g, {ms:9000, tapMs:3500}); kAlive(g);
+    if (r.paused){ await kWaitResume(); kAlive(g); continue; }
+    if (r.again){ await say(q); kAlive(g); continue; }
+    if (r.mic) continue;
+    break;
+  }
+  await say(r.alts ? oneOf(t.echo) : oneOf(t.hmm)); kAlive(g);
+}
+async function kPuzzle(g, st, ch){
+  const t = KT[st.lang], p = ch.puzzle, w = world(st.hero.world, st.lang);
+  K.mode = "puzzle"; K.opts = []; K.more = false; render();
+  let state = null;
+  const done = new Promise(r => K.pzWait = r).then(v => { state = v; if (K.tap) K.tap({pz:1}); return v; });
+  K.lastQ = p.say || p.q;
+  await say(t.pzIntro(w.helper)); kAlive(g); await say(K.lastQ); kAlive(g);
+  let voice = ["count","add"].includes(p.type), hinted = false;
+  const t0 = Date.now();
+  while (!state){
+    const r = await turn(g, {listen:voice, ms:voice ? 9000 : 20000}); kAlive(g);
+    if (state) break;
+    if (r.dead) throw new KCancel();
+    if (r.paused){ await kWaitResume(); kAlive(g); continue; }
+    if (r.again){ await say(K.lastQ); kAlive(g); continue; }
+    if (r.alts){
+      const nums = kNums(r.alts, st.lang), n = nums.find(x => p.opts.includes(x)) ?? nums[0];
+      if (n != null){
+        const i = p.opts.indexOf(n);
+        if (i === p.ans){ pzSolve(p); break; }
+        if (i >= 0 && !p.wrong.includes(i)){ p.wrong.push(i); p.tries++; pzRefresh(); }
+        await say(oneOf(t.pzWrong)); kAlive(g); continue;
+      }
+    }
+    if (!hinted && Date.now() - t0 > 40000){ hinted = true; await say(t.pzHint); kAlive(g); }
+    if (Date.now() - t0 > 60000) voice = false;
+  }
+  await done; kAlive(g);
+  const P = PZT[st.lang];
+  if (state === "solved"){ await say(P.praise[p.praise || 0]); kAlive(g); await say(P.star); }
+  else await say(P.skipped);
+  kAlive(g);
+}
+async function kEnd(g, st, replay){
+  const t = KT[st.lang];
+  K.mode = "end"; K.opts = []; K.more = false; render();
+  await say(t.end); kAlive(g);
+  if (st.moral){ await say(st.moral); kAlive(g); }
+  if (!replay && kMicOn() && !K.micDead){
+    K.lastQ = t.retell; await say(t.retell); kAlive(g);
+    let r = {};
+    for (let k = 0; k < 2; k++){ r = await turn(g, {long:true, ms:40000}); kAlive(g); if (r.paused){ await kWaitResume(); kAlive(g); continue; } break; }
+    const n = r.alts ? kFold(r.alts[0]).split(" ").filter(Boolean).length : 0;
+    await say(n >= 3 ? oneOf(t.retellOk) : t.retellNone); kAlive(g);
+    if (st.hero.age !== "3-5" && st.questions && st.questions[0]){
+      K.lastQ = st.questions[0]; await say(st.questions[0]); kAlive(g);
+      r = await turn(g, {ms:9000, tapMs:4000}); kAlive(g);
+      await say(r.alts ? oneOf(t.qOk) : oneOf(t.hmm)); kAlive(g);
+    }
+  }
+  const l = st.lang;
+  const r = await choose(g, {q:t.again, mode:"end", auto:false, list:"q",
+    opts:[{e:"▶️", say:t.newOne, keys:[...KW.yes[l], ...KW.again[l]]}, {e:"🏠", say:t.home, keys:[...KW.no[l], ...KW.home[l]]}]});
+  if (r.i === 0){ KID_ACT.knew(); return; }
+  await say(t.bye); kAlive(g);
+  A.home();
+}
+async function kReplay(st){
+  kStop(); const g = K.gen;
+  S.story = st; S.readOnly = true; S.fromPanel = false; S.screen = "kid"; K.world = st.hero.world;
+  try {
+    for (let i = 0; i < st.chapters.length; i++) await kPlayChapter(g, st, st.chapters[i], i);
+    await kEnd(g, st, true);
+  } catch (e){ if (!(e instanceof KCancel)) console.error(e); }
+}
+
+/* görünümler */
+const OWL_SVG = `<svg class="owl-svg" viewBox="0 0 120 124" aria-hidden="true"><g class="owl-b">
+  <path class="tuft l" d="M30 42 L22 10 L50 30 Z" fill="#5E3F86"/><path class="tuft r" d="M90 42 L98 10 L70 30 Z" fill="#5E3F86"/>
+  <ellipse cx="60" cy="70" rx="42" ry="45" fill="#7D5BA6"/>
+  <path d="M20 64 Q6 96 34 110 Q26 86 20 64Z" fill="#5E3F86"/><path d="M100 64 Q114 96 86 110 Q94 86 100 64Z" fill="#5E3F86"/>
+  <ellipse cx="60" cy="88" rx="27" ry="26" fill="#F6E3C6"/>
+  <path d="M47 82 q4 4 8 0 M65 82 q4 4 8 0 M56 94 q4 4 8 0" fill="none" stroke="#D9B98F" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="42" cy="54" r="17" fill="#FFF8EA"/><circle cx="78" cy="54" r="17" fill="#FFF8EA"/>
+  <g class="pupils"><circle cx="43" cy="55" r="8" fill="#221F45"/><circle cx="77" cy="55" r="8" fill="#221F45"/><circle cx="46" cy="52" r="2.6" fill="#fff"/><circle cx="80" cy="52" r="2.6" fill="#fff"/></g>
+  <g class="lids"><ellipse cx="42" cy="54" rx="18" ry="18" fill="#7D5BA6"/><ellipse cx="78" cy="54" rx="18" ry="18" fill="#7D5BA6"/></g>
+  <path class="beak-b" d="M55 69 L65 69 L60 78 Z" fill="#E0801A"/><path d="M52 63 L68 63 L60 74 Z" fill="#FFA62B"/>
+  <path d="M48 113 l-4 7 M53 114 l0 7 M67 114 l0 7 M72 113 l4 7" stroke="#FFA62B" stroke-width="4" stroke-linecap="round"/>
+</g></svg>`;
+const PLAY_SVG = `<svg viewBox="0 0 24 24" width="46%" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
+function kidHome(){
+  const t = KT[S.lang];
+  const books = S.library.filter(s => s.chapters && s.chapters.length && s.hero).slice(0, 3);
+  return `<div class="kid khome">
+    <div class="ktop"><button class="kic" data-act="panel" aria-label="${PN().headBtn}" style="margin-left:auto">👪</button></div>
+    <div class="kstage">
+      <button class="kowl big" data-act="kowl" data-s="${K.owl}" aria-label="${t.a.owl}">${OWL_SVG}</button>
+      <button class="kgo" data-act="knew" aria-label="${t.a.go}">${PLAY_SVG}</button>
+    </div>
+    ${books.length ? `<div class="kcards books" style="--n:${Math.max(3, books.length)}">${books.map(b => { const w = world(b.hero.world, b.lang || "tr");
+      return `<button class="kcard book ${K.focusBook === b.id ? "focus" : ""}" data-act="kbook" data-id="${esc(b.id)}" style="--b1:${w.bg[0]};--b2:${w.bg[1]}" aria-label="${esc(b.title)}"><span class="ke" aria-hidden="true">${esc(b.hero.e)}</span>${K.textOn ? `<small>${esc(b.title)}</small>` : ""}</button>`; }).join("")}</div>` : ""}
+  </div>`;
+}
+function kSceneHTML(st){
+  const ch = st.chapters[K.ci] || st.chapters[st.chapters.length - 1];
+  const sc = ch && ch.scene && ch.scene.length ? ch.scene : [st.hero.e], props = sc.slice(1);
+  const prop = K.mode === "end" ? "✨" : props.length ? props[K.scene % props.length] : "";
+  const stars = K.mode === "end" ? st.chapters.filter(c => c.puzzle && c.puzzle.state === "solved").length : 0;
+  return `<div class="kscene ${K.mode === "choice" || K.mode === "end" ? "small" : ""}" aria-hidden="true"><span class="glow" style="background:${esc(st.hero.colorV)}"></span><span class="hero">${esc(sc[0])}</span>${prop ? `<span class="prop">${esc(prop)}</span>` : ""}</div>${stars ? `<div class="kstars" aria-label="${stars}">${"⭐".repeat(stars)}</div>` : ""}`;
+}
+function kidView(){
+  const st = S.story, lang = L(), t = KT[lang];
+  const wk = (st && st.hero.world) || K.world, w = wk ? world(wk, lang) : null;
+  let stage = "";
+  if (K.mode === "puzzle" && st){
+    const ch = st.chapters[st.chapters.length - 1], p = ch && ch.puzzle;
+    stage = p && p.state === "open" ? `<div class="kpz">${puzzleHTML(st, ch)}</div>` : `<div class="kwin" aria-hidden="true">${p && p.state === "solved" ? "⭐" : "🧩"}</div>`;
+  } else if (K.mode === "think") stage = `<div class="kscene think" aria-hidden="true"><span class="spin">⚙️</span><span class="spin">⚙️</span></div>`;
+  else if (st && st.chapters.length && K.mode !== "ask") stage = kSceneHTML(st);
+  else stage = `<div class="kscene small kask" aria-hidden="true"><span class="kowl big" data-s="${K.owl}">${OWL_SVG}</span>${K.show ? `<span class="hero">${esc(K.show)}</span>` : ""}</div>`;
+  const cap = K.textOn && K.cap ? `<div class="kcap">${kCapInner(K.cap)}</div>` : "";
+  const pzVoice = K.mode !== "puzzle" || ["count","add"].includes((curPz() || {}).type);
+  const mic = kMicOn() && pzVoice && K.mode !== "narrate" && K.mode !== "think" ? `<button class="kmic ${K.listening ? "on" : ""} ${K.micDead ? "dead" : ""}" data-act="kmic" aria-label="${t.a.mic}">🎤</button>` : "";
+  const skip = K.mode === "puzzle" && curPz() ? `<button class="kic" data-act="kpzskip" aria-label="${t.a.skip}">⏭️</button>` : "";
+  return `<div class="kid ${K.textOn ? "txt" : ""}" style="${w ? `--k1:${w.bg[0]};--k2:${w.bg[1]}` : ""}">
+    <div class="ktop">
+      <button class="kic home" data-act="khomeTap" data-hold="kexit" aria-label="${t.a.home}"><span class="ring" aria-hidden="true"></span>🏠</button>
+      <button class="kic" data-act="kagain" aria-label="${t.a.again}">🔁</button>
+      <button class="kic" data-act="kpause" aria-label="${K.paused ? t.a.play : t.a.pause}">${K.paused ? "▶️" : "⏸️"}</button>
+      <button class="kic aa" data-act="ktext" aria-pressed="${K.textOn}" aria-label="${t.a.text}">Aa</button>
+      ${K.mode === "ask" && !(st && st.chapters.length) ? "" : `<div class="kowl" data-s="${K.owl}">${OWL_SVG}</div>`}
+    </div>
+    <div class="kstage" ${K.mode === "narrate" || K.mode === "chat" || K.mode === "think" ? `data-act="kskip"` : ""}>${stage}${cap}</div>
+    <div class="kmicrow">${mic}${skip}</div>
+    ${K.opts.length ? kCardsHTML() : ""}
+    ${K.paused ? `<div class="kpause"><button data-act="kpause" aria-label="${t.a.play}">${PLAY_SVG}</button></div>` : ""}
+  </div>`;
+}
+const KID_ACT = {
+  knew(){
+    kUnlock();
+    if (sleepBlocks()){
+      kStop(); S.story = null; S.readOnly = false; go("sleep");
+      const P = PN(), last = S.library[0]; say(P.sleepH + " " + P.sleepP((last && last.hero.name) || ""));
+      return;
+    }
+    kRun();
+  },
+  kowl(){ kUnlock(); if (!K.inSay) say(KT[S.lang].hi); },
+  kbook(b){
+    kUnlock();
+    const id = b.dataset.id, st = S.library.find(s => s.id === id); if (!st) return;
+    if (K.focusBook === id){ K.focusBook = null; kReplay(st); return; }
+    K.focusBook = id;
+    document.querySelectorAll(".kcard.book").forEach(x => x.classList.toggle("focus", x.dataset.id === id));
+    say(st.title, {lang:st.lang || "tr"});
+  },
+  kcard(b){
+    kUnlock();
+    const i = +b.dataset.i, ev = K.focus === i ? {pick:i} : {focus:i};
+    if (K.tap) K.tap(ev);
+    else if (K.choosing){ K.queued = ev; if (K.inSay){ K.cut = true; kHush(); } }
+  },
+  kmore(){ kUnlock(); if (K.tap) K.tap({more:1}); else if (K.choosing){ K.queued = {more:1}; if (K.inSay){ K.cut = true; kHush(); } } },
+  kmic(){ kUnlock(); K.micDead = false; if (K.tap) K.tap({mic:1}); render(); },
+  kskip(){ if (K.inSay){ K.cut = true; kHush(); } else if (K.tap) K.tap({go:1}); },
+  kagain(){ kUnlock(); if (K.inSay){ K.again = true; kHush(); } else if (K.tap) K.tap({again:1}); },
+  kpause(){
+    if (!K.paused){
+      K.paused = true; if (K.inSay) kHush();
+      if (K.recStop) K.recStop();
+      if (K.tap) K.tap({paused:1});
+    } else {
+      kUnlock(); K.paused = false;
+      const f = K.onResume; K.onResume = null; if (f) f();
+    }
+    render();
+  },
+  ktext(){ K.textOn = !K.textOn; store.set("masal-yazi", K.textOn); render(); },
+  khomeTap(b){ b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); },
+  kexit(){ A.home(); },
+  kpzskip(){
+    const p = curPz(); if (!p) return;
+    p.state = "skipped"; S.story.pzLevel = Math.max(0, (S.story.pzLevel || 0) - 1);
+    render();
+    if (K.pzWait){ const f = K.pzWait; K.pzWait = null; f("skipped"); }
+  }
+};
+if (!window.claude && window.fetch) fetch("ses/clips.json").then(r => r.ok ? r.json() : null)
+  .then(j => { if (j) K.clips = {tr:new Set(j.tr || []), en:new Set(j.en || [])}; }).catch(() => {});
+let kHoldT = null;
+document.addEventListener("pointerdown", e => {
+  const b = e.target.closest("[data-hold]"); if (!b) return;
+  b.classList.add("holding"); clearTimeout(kHoldT);
+  kHoldT = setTimeout(() => { b.classList.remove("holding"); const f = KID_ACT[b.dataset.hold]; if (f) f(b); }, 900);
+});
+["pointerup","pointercancel"].forEach(ev => document.addEventListener(ev, () => { clearTimeout(kHoldT); document.querySelectorAll(".holding").forEach(x => x.classList.remove("holding")); }));
+document.addEventListener("contextmenu", e => { if (e.target.closest(".kid")) e.preventDefault(); });
 
 /* ---------- görünümler ---------- */
 const STEPS = ["hero","traits","world","story"];
@@ -2027,13 +2921,14 @@ function renderBar(){
 }
 function render(){
   document.documentElement.lang = L(); document.title = T().docTitle;
+  document.body.classList.toggle("kidui", S.screen === "kid" || (S.screen === "home" && kidUI()));
   renderHead(); $("#main").innerHTML = V[S.screen](); renderBar(); markSpeak(); markMic();
 }
 
 /* ---------- olaylar ---------- */
 function go(screen){ stopSpeak(); S.screen = screen; render(); window.scrollTo(0, 0); }
 const A = {
-  home(){ if (S.ctl) S.ctl.abort(); S.readOnly = false; S.fromPanel = false; S.confirmDel = null; go("home"); },
+  home(){ kStop(); K.focusBook = null; if (S.ctl) S.ctl.abort(); S.readOnly = false; S.fromPanel = false; S.confirmDel = null; go("home"); },
   shelf(){ A.home(); requestAnimationFrame(() => $("#kitaplik").scrollIntoView({behavior:"smooth"})); },
   lang(b){ S.lang = b.dataset.v; store.set("masal-dil", S.lang); render(); },
   new(){ if (sleepBlocks()){ S.story = null; S.readOnly = false; go("sleep"); return; } S.fromPanel = false; S.draft = freshDraft(); S.story = null; S.readOnly = false; go("hero"); },
@@ -2084,8 +2979,11 @@ const A = {
     S.story = null; S.readOnly = false; go("world");
   }
 };
-Object.assign(A, PZ_ACT, PARENT_ACT);
+Object.assign(A, PZ_ACT, PARENT_ACT, KID_ACT);
 Object.assign(V, PARENT_VIEWS);
+const classicHome = V.home;
+V.home = () => kidUI() ? kidHome() : classicHome();
+V.kid = kidView;
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]");
   if (!b || b.disabled) return;
@@ -2130,9 +3028,10 @@ syncPull().then(() => syncPush());
 setInterval(() => { if (!document.hidden) syncPull(); }, 60e3);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden){ syncPull(); return; }
+  if (S.screen === "kid" && !K.paused && K.mode) KID_ACT.kpause();
   if (S.story && S.library.includes(S.story)){ store.set(LIB, S.library); syncPush(true); }
 });
 setInterval(() => {
-  if (S.screen === "story" && S.story && !S.readOnly && !S.fromPanel && !document.hidden) S.story.activeSec = (S.story.activeSec || 0) + 15;
+  if ((S.screen === "story" || S.screen === "kid") && S.story && !S.readOnly && !S.fromPanel && !document.hidden) S.story.activeSec = (S.story.activeSec || 0) + 15;
 }, 15e3);
 </script>
