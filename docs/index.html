@@ -31,7 +31,30 @@ button{cursor:pointer}
 h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance}
 
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+main{position:relative;z-index:1}
+/* Arka plan: yavaşça süzülen bulutlar ve yer yer parlayan küçük yıldızlar. Soluk ve yavaş; dikkat dağıtmasın. */
+body{background:radial-gradient(60vmax 50vmax at 100% 0%,var(--deco-a),transparent 70%),radial-gradient(55vmax 45vmax at 0% 100%,var(--deco-b),transparent 70%),var(--bg);background-attachment:fixed}
+:root{--deco-a:rgba(255,190,140,.22);--deco-b:rgba(120,210,180,.18);--cloud:#FFFFFF;--cloud-o:.75;--star:#FFC928}
+:root[data-theme="dark"]{--deco-a:rgba(255,140,74,.10);--deco-b:rgba(79,209,176,.08);--cloud:#B9B4F0;--cloud-o:.08;--star:#FFD248}
+#deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#deco i{position:absolute;display:block}
+#deco svg{display:block;width:100%;height:100%}
+#deco .cl{left:0;width:var(--w);fill:var(--cloud);opacity:var(--cloud-o);animation:drift var(--t) linear infinite;animation-delay:var(--d)}
+#deco .c1{top:15%;--w:150px;--t:95s;--d:-30s}
+#deco .c2{top:46%;--w:110px;--t:130s;--d:-85s}
+#deco .c3{top:78%;--w:180px;--t:115s;--d:-10s}
+@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(calc(100vw + 40px))}}
+#deco .st{width:var(--s);height:var(--s);fill:var(--star);opacity:0;animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}
+#deco .s1{top:16%;left:8%;--s:18px;--t:5.5s;--d:0s}
+#deco .s2{top:28%;left:88%;--s:15px;--t:6.5s;--d:-2s}
+#deco .s3{top:58%;left:5%;--s:14px;--t:7s;--d:-4.5s}
+#deco .s4{top:66%;left:92%;--s:20px;--t:6s;--d:-1s}
+#deco .s5{top:88%;left:22%;--s:13px;--t:8s;--d:-3s}
+#deco .s6{top:6%;left:58%;--s:12px;--t:7.5s;--d:-5.5s}
+#deco .s7{top:38%;left:50%;--s:11px;--t:9s;--d:-6s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.85;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion: reduce){ #deco .st{opacity:.5} }
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-family:var(--font-display);font-weight:800;font-size:1.15rem;white-space:nowrap;min-width:0}
 @media (max-width:420px){ .top-actions .pill{display:none} }
@@ -413,6 +436,7 @@ body.kidui main{padding:0}
 }
 </style>
 
+<div id="deco" aria-hidden="true"><i class="cl c1"><svg viewBox="0 0 120 56"><path d="M22 52a20 20 0 0 1-2-40 26 26 0 0 1 48-4 18 18 0 0 1 30 10 17 17 0 0 1 2 34Z"/></svg></i><i class="cl c2"><svg viewBox="0 0 120 56"><path d="M22 52a20 20 0 0 1-2-40 26 26 0 0 1 48-4 18 18 0 0 1 30 10 17 17 0 0 1 2 34Z"/></svg></i><i class="cl c3"><svg viewBox="0 0 120 56"><path d="M22 52a20 20 0 0 1-2-40 26 26 0 0 1 48-4 18 18 0 0 1 30 10 17 17 0 0 1 2 34Z"/></svg></i><i class="st s1"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s2"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s3"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s4"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s5"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s6"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s7"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i></div>
 <header class="top"><div class="wrap" id="head"></div></header>
 <main class="wrap" id="main"></main>
 <div class="bar" id="bar" hidden><div class="wrap" id="barIn"></div></div>
@@ -569,7 +593,7 @@ const TXT = {
     pillAI:"Claude yazıyor", pillOff:"Hazır motor", steps:["Kahraman","Özellikler","Dünya","Masal"], stepOf:(i) => `Adım ${i} / 4`,
     eyebrow:"İnteraktif hikâye oluşturma", h1:"Akıllı Masal <span>Fabrikası</span>",
     intro:"Kahramanını seç, ona isim ve süper güç ver. Masalın nasıl devam edeceğine sen karar ver.",
-    newStory:"Yeni masal yap", modeH:"Nasıl oynamak istersin?", modeP:"İstediğin zaman geri dönüp öbürünü seçebilirsin.",
+    newStory:"Yeni masal yap", modeH:"Nasıl oynamak istersin?",
     mFactT:"Masal Fabrikası", mFactP:"Kahramanını kendin seç, masalı oku, bulmacaları çöz. Okuyabilen çocuklar için.",
     mVoiceT:"Sesli Mod", mVoiceP:"Baykuş Fısıltı her şeyi sesle anlatır ve sorar. Okuma gerekmez.", modes:"Mod seçimi",
     nvP:mb => `Masalı da baykuşun doğal sesiyle dinlemek için sesi bir kez indir (yaklaşık ${mb} MB, Wi‑Fi önerilir). İndirmezsen masalı telefonun kendi sesi okur.`,
@@ -616,7 +640,7 @@ const TXT = {
     pillAI:"Claude writes", pillOff:"Offline engine", steps:["Hero","Details","World","Story"], stepOf:(i) => `Step ${i} of 4`,
     eyebrow:"Interactive story maker", h1:"Smart Story <span>Factory</span>",
     intro:"Pick your hero, give them a name and a superpower. You decide what happens next in the story.",
-    modeH:"How would you like to play?", modeP:"You can come back and pick the other one any time.",
+    modeH:"How would you like to play?",
     mFactT:"Story Factory", mFactP:"Pick your hero, read the story, solve puzzles. For children who can read.",
     mVoiceT:"Voice Mode", mVoiceP:"Whisper the owl tells and asks everything out loud. No reading needed.", modes:"Choose mode",
     nvP:mb => `To hear the story in the owl's natural voice too, download the voice once (about ${mb} MB, Wi‑Fi recommended). Otherwise the phone's own voice reads the story.`,
@@ -3259,7 +3283,7 @@ const classicHome = V.home;
 function modeHome(){
   const t = T();
   return `<div class="screen modes">
-    <div class="lead"><h1>${t.modeH}</h1><p>${t.modeP}</p></div>
+    <div class="lead"><h1>${t.modeH}</h1></div>
     <button class="mode-card fact" data-act="mode" data-v="masal"><span class="em" aria-hidden="true">📖</span><span><b>${t.mFactT}</b><span>${t.mFactP}</span></span></button>
     <button class="mode-card voice" data-act="mode" data-v="sesli"><span class="em owl" aria-hidden="true">${OWL_SVG}</span><span><b>${t.mVoiceT}</b><span>${t.mVoiceP}</span></span></button>
     ${nvBox()}
