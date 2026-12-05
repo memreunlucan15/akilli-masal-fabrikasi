@@ -399,6 +399,8 @@ body.kidui main{padding:0}
 .kscene .drag{cursor:grabbing;scale:1.15;z-index:3;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
 .kscene .back{transition:translate .6s cubic-bezier(.34,1.56,.64,1),scale .3s}
 .kowl.track .pupils{transition:transform .08s}
+.kpat{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 76px);z-index:-1;pointer-events:none;background-size:76px 76px;opacity:.7;animation:kpat 6s linear infinite}
+@keyframes kpat{to{transform:translateX(-76px)}}
 .kscene.think{font-size:min(18vw,12vh);gap:2px}
 .kstars{font-size:1.8rem;letter-spacing:2px}
 .kcap{max-width:34ch;max-height:26vh;overflow:auto;background:rgba(255,255,255,.93);border-radius:18px;padding:10px 14px;font-family:var(--font-read);font-size:1.2rem;line-height:1.5;color:#221F45;text-align:center}
@@ -2937,6 +2939,27 @@ function kSceneHTML(st){
   const stars = K.mode === "end" ? st.chapters.filter(c => c.puzzle && c.puzzle.state === "solved").length : 0;
   return `<div class="kscene ${K.mode === "choice" || K.mode === "end" ? "small" : ""}" aria-hidden="true"><span class="glow" style="background:${esc(st.hero.colorV)}"></span><span class="hero">${esc(sc[0])}</span>${prop ? `<span class="prop">${esc(prop)}</span>` : ""}</div>${stars ? `<div class="kstars" aria-label="${stars}">${"⭐".repeat(stars)}</div>` : ""}`;
 }
+// Mekân seçilince arka planda o mekânın emojisi: beyaz siluet, 45° dönük, küçük küçük döşenmiş, sağdan sola akar.
+// Döşeme kenarları birbirine uyar; ekran yeniden çizilse de akış kaldığı yerden sürer.
+const KPAT = 76, KPAT_S = 6, kPatCache = {};
+function kPattern(e){
+  if (e in kPatCache) return kPatCache[e];
+  let url = "";
+  try {
+    const c = document.createElement("canvas"), r = Math.min(2, window.devicePixelRatio || 1), x = c.getContext("2d");
+    c.width = c.height = Math.round(KPAT * r); x.scale(r, r);
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = `26px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    [[KPAT / 4, KPAT / 4], [KPAT * 3 / 4, KPAT * 3 / 4]].forEach(([px, py]) => { x.save(); x.translate(px, py); x.rotate(Math.PI / 4); x.fillText(e, 0, 1); x.restore(); });
+    x.globalCompositeOperation = "source-in"; x.fillStyle = "#fff"; x.fillRect(0, 0, KPAT, KPAT);
+    url = c.toDataURL("image/png");
+  } catch {}
+  return (kPatCache[e] = url);
+}
+function kPatHTML(e){
+  const u = kPattern(e); if (!u) return "";
+  return `<div class="kpat" aria-hidden="true" style="background-image:url(${u});animation-delay:-${((performance.now() / 1000) % KPAT_S).toFixed(2)}s"></div>`;
+}
 function kidView(){
   const st = S.story, lang = L(), t = KT[lang];
   const wk = (st && st.hero.world) || K.world, w = wk ? world(wk, lang) : null;
@@ -2952,6 +2975,7 @@ function kidView(){
   const mic = kMicOn() && pzVoice && K.mode !== "narrate" && K.mode !== "think" ? `<button class="kmic ${K.listening ? "on" : ""} ${K.micDead ? "dead" : ""}" data-act="kmic" aria-label="${t.a.mic}">🎤</button>` : "";
   const skip = K.mode === "puzzle" && curPz() ? `<button class="kic" data-act="kpzskip" aria-label="${t.a.skip}">⏭️</button>` : "";
   return `<div class="kid ${K.textOn ? "txt" : ""}" style="${w ? `--k1:${w.bg[0]};--k2:${w.bg[1]}` : ""}">
+    ${w ? kPatHTML(w.e) : ""}
     <div class="ktop">
       <button class="kic home" data-act="khomeTap" data-hold="kexit" aria-label="${t.a.home}"><span class="ring" aria-hidden="true"></span>🏠</button>
       <button class="kic" data-act="kagain" aria-label="${t.a.again}">🔁</button>
