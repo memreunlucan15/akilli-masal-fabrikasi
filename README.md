@@ -27,7 +27,7 @@ Masal Fabrikası'nda **🔀 Mod seçimi** düğmesi, Sesli Mod'da sol üstteki *
 - Cevap anlaşılmazsa baykuş seçenekleri tek tek sayar, sonra dokunmayı önerir, en sonunda kendisi seçer. Masal hiçbir zaman durmaz.
 - Mikrofon yalnızca çocuğun sırası geldiğinde açılır. Ses kaydı saklanmaz.
 - Fısıltı'nın sabit cümleleri Türkçe ve İngilizce, aynı doğal yapay sesle önceden seslendirildi (Supertonic 3).
-- **Doğal masal sesi:** masal metni de aynı sesle okunabilir. Mod seçim ekranındaki **Doğal sesi indir** düğmesiyle model bir kez indirilir (yaklaşık 111 MB, Wi‑Fi önerilir). Ses telefonun içinde üretilir, metin hiçbir yere gönderilmez. İndirilmezse ya da cihaz yeterince hızlı değilse masalı telefonun kendi sesi okur. Ebeveyn panelinde **Ayarlar → Sesli mod → Masalı okuyan ses** bölümünden sesler arasında geçilebilir ya da indirilen ses silinebilir.
+- **Doğal masal sesi:** masal metni de aynı sesle okunabilir. Mod seçim ekranındaki **Doğal sesi indir** düğmesiyle model bir kez indirilir (yaklaşık 111 MB, Wi‑Fi önerilir). Ses telefonun içinde üretilir, metin hiçbir yere gönderilmez. Cihaz sesi okuma hızından yavaş hazırlıyorsa her bölümden önce bir ilerleme çubuğu dolar, yetecek kadar ses hazırlanınca masal kesintisiz okunur. İndirilmezse masalı telefonun kendi sesi okur. Ebeveyn panelinde **Ayarlar → Sesli mod → Masalı okuyan ses** bölümünden sesler arasında geçilebilir ya da indirilen ses silinebilir.
 - Ebeveyn panelinde **Ayarlar → Sesli mod** bölümünden yaş ve masal dili seçilebilir.
 
 ## Kazanımlar
