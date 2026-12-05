@@ -129,6 +129,11 @@ main.nobar{padding-bottom:48px}
 .factory-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .factory-acts .btn.sm{min-height:44px;padding:8px 14px;font-size:1rem}
 .modes{gap:16px}
+/* Ayrıntılı mod ekranında doğal ses kutusu ekranın altına yapışık ve ortalı */
+.modes{padding-bottom:110px}
+.modes .nvbox{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(608px,calc(100% - 32px));z-index:4;align-items:center;text-align:center;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modes .nvbox .btn{align-self:center}
+.modes .nvbox .nvbar{align-self:stretch}
 .qmodes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,4vh,30px);min-height:calc(100dvh - 120px);padding-bottom:4vh}
 .qm{display:grid;place-items:center;width:min(64vw,270px);height:min(30vh,230px);border-radius:40px;border:4px solid var(--line);background:var(--surface);box-shadow:0 8px 0 var(--line);
   font-size:min(26vw,15vh);line-height:1;transition:transform .08s,box-shadow .08s;animation:qpop .45s cubic-bezier(.3,1.5,.6,1) both}
