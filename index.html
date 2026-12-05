@@ -109,6 +109,17 @@ main.nobar{padding-bottom:48px}
 .factory h1 span{color:var(--accent)}
 .factory p{margin:0;color:var(--muted);font-size:1.05rem;max-width:34ch}
 .factory .btn{align-self:flex-start;margin-top:6px}
+.factory-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.factory-acts .btn.sm{min-height:44px;padding:8px 14px;font-size:1rem}
+.modes{gap:16px}
+.mode-card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:20px 18px;border-radius:28px;border:3px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
+.mode-card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
+.mode-card .em{flex:0 0 auto;display:grid;place-items:center;width:84px;height:84px;border-radius:22px;font-size:3rem;background:var(--bg)}
+.mode-card .em.owl svg{width:72px;height:72px}
+.mode-card.voice{background:linear-gradient(135deg,#6C5BD4,#9B6FD8);border-color:#5B4BC0;box-shadow:0 5px 0 #4A3BA8;color:#fff}
+.mode-card.voice .em{background:rgba(255,255,255,.18)}
+.mode-card b{display:block;font-family:var(--font-display);font-size:1.45rem;margin-bottom:4px}
+.mode-card span span{display:block;font-size:1rem;line-height:1.35;opacity:.9}
 .belt{position:relative;margin:14px -18px 0;height:92px;border-top:3px dashed var(--line);overflow:hidden}
 .belt-track{position:absolute;bottom:22px;display:flex;gap:28px;font-size:2.4rem;white-space:nowrap;animation:belt 18s linear infinite}
 .belt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 26px);animation:roll 1.2s linear infinite}
@@ -529,7 +540,10 @@ const TXT = {
     pillAI:"Claude yazıyor", pillOff:"Hazır motor", steps:["Kahraman","Özellikler","Dünya","Masal"], stepOf:(i) => `Adım ${i} / 4`,
     eyebrow:"İnteraktif hikâye oluşturma", h1:"Akıllı Masal <span>Fabrikası</span>",
     intro:"Kahramanını seç, ona isim ve süper güç ver. Masalın nasıl devam edeceğine sen karar ver.",
-    newStory:"Yeni masal yap", shelf:"Masal kitaplığım", shelfEmpty:"Bitirdiğin masallar burada birikecek.",
+    newStory:"Yeni masal yap", modeH:"Nasıl oynamak istersin?", modeP:"İstediğin zaman geri dönüp öbürünü seçebilirsin.",
+    mFactT:"Masal Fabrikası", mFactP:"Kahramanını kendin seç, masalı oku, bulmacaları çöz. Okuyabilen çocuklar için.",
+    mVoiceT:"Sesli Mod", mVoiceP:"Baykuş Fısıltı her şeyi sesle anlatır ve sorar. Okuma gerekmez.", modes:"Mod seçimi",
+    shelf:"Masal kitaplığım", shelfEmpty:"Bitirdiğin masallar burada birikecek.",
     example:"Örnek masal", exampleTag:"Örnek", del:"Sil", delSure:"Emin misin? Sil", deleted:"Masal silindi.",
     parents:"Ebeveynler için",
     k1:["Neden-sonuç","Her bölüm, çocuğun seçiminin sonucunu \"Sen … seçtin. Bu yüzden …\" kutusuyla gösterir."],
@@ -569,6 +583,9 @@ const TXT = {
     pillAI:"Claude writes", pillOff:"Offline engine", steps:["Hero","Details","World","Story"], stepOf:(i) => `Step ${i} of 4`,
     eyebrow:"Interactive story maker", h1:"Smart Story <span>Factory</span>",
     intro:"Pick your hero, give them a name and a superpower. You decide what happens next in the story.",
+    modeH:"How would you like to play?", modeP:"You can come back and pick the other one any time.",
+    mFactT:"Story Factory", mFactP:"Pick your hero, read the story, solve puzzles. For children who can read.",
+    mVoiceT:"Voice Mode", mVoiceP:"Whisper the owl tells and asks everything out loud. No reading needed.", modes:"Choose mode",
     newStory:"Make a new story", shelf:"My story shelf", shelfEmpty:"The stories you finish will be kept here.",
     example:"Example story", exampleTag:"Example", del:"Delete", delSure:"Sure? Delete", deleted:"Story deleted.",
     parents:"For parents",
@@ -635,7 +652,7 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = fals
 /* ---------- durum ---------- */
 function freshDraft(){ return {hero:null, custom:"", name:"", traits:[], power:"uc", color:"mor", world:null, age:"6-8"}; }
 const S = {
-  screen:"home", draft:freshDraft(), story:null, readOnly:false,
+  screen:"home", mode:null, draft:freshDraft(), story:null, readOnly:false,
   busy:false, ctl:null, loadMsg:"", confirmDel:null, listening:null,
   library:store.get(LIB, []),
   autoRead:store.get("masal-oto-oku", false),
@@ -1249,7 +1266,7 @@ const PNT = {
     seedMsg:"Çocuğa kısa mesaj (isteğe bağlı)", seedMsgPh:"Bu masalı senin için hazırladım!", seedSend:"Tohumu gönder", seedClear:"Tohumu kaldır",
     seedWaiting:"Bekliyor: çocuk yeni masal başlattığında kullanılacak.", seedPending:"Gönderildi: çocuğun cihazı açıldığında alınacak.", seedUsedOn:t => `Kullanıldı: “${t}”`,
     themes:["Paylaşmak","Yeni kardeş","Okula başlamak","Karanlık korkusu","Diş fırçalamak","Arkadaşlık","Sabırlı olmak","Doğayı korumak"],
-    kidH:"Çocuk ekranı", kidMode:"Görünüm", kidVoice:"Sade ve sesli", kidClassic:"Klasik (yazılı)",
+    kidH:"Sesli mod", kidMode:"Görünüm", kidVoice:"Sade ve sesli", kidClassic:"Klasik (yazılı)",
     kidModeHint:"Sade ekranda baykuş Fısıltı her şeyi sesle anlatır ve sorar; çocuk konuşarak ya da büyük resimlere dokunarak seçer. Okuma gerekmez. Klasik ekran okuyabilen çocuklar içindir.",
     kidAge:"Yaş (sade ekran)", kidLang:"Masal dili", kidText:"Okuyan çocuklar masal ekranındaki Aa düğmesiyle yazıyı açabilir.",
     micInfo:"Mikrofon açıkken çocuğun cevabı, yazıya çevrilmesi için tarayıcının sağlayıcısına gider (Chrome'da Google, Safari'de Apple). Biz ses kaydı saklamayız. Kapalıyken çocuk yalnızca dokunarak seçer.",
@@ -1311,7 +1328,7 @@ const PNT = {
     seedMsg:"Short message for your child (optional)", seedMsgPh:"I made this story for you!", seedSend:"Send seed", seedClear:"Remove seed",
     seedWaiting:"Waiting: it will be used when your child starts a new story.", seedPending:"Sent: your child's device will pick it up when opened.", seedUsedOn:t => `Used in: “${t}”`,
     themes:["Sharing","A new sibling","Starting school","Fear of the dark","Brushing teeth","Friendship","Being patient","Caring for nature"],
-    kidH:"Child screen", kidMode:"Layout", kidVoice:"Simple, spoken", kidClassic:"Classic (text)",
+    kidH:"Voice mode", kidMode:"Layout", kidVoice:"Simple, spoken", kidClassic:"Classic (text)",
     kidModeHint:"On the simple screen, Whisper the owl tells and asks everything out loud; your child answers by talking or by tapping big pictures. No reading needed. The classic screen is for children who can read.",
     kidAge:"Age (simple screen)", kidLang:"Story language", kidText:"Children who read can turn on the text with the Aa button on the story screen.",
     micInfo:"When the microphone is on, your child's answer goes to the browser's provider to be turned into text (Google in Chrome, Apple in Safari). We don't keep any recordings. When it's off, your child chooses by tapping.",
@@ -1689,9 +1706,8 @@ function pTabKatil(d){
 function pTabAyarlar(d){
   const t = PN(), s = d.settings, local = d.local;
   const yn = (k, label, hint = "") => `<div class="section"><span class="label">${label}</span><div class="chips">${pChip("pset", k + ":1", s[k] !== false, t.on)}${pChip("pset", k + ":0", s[k] === false, t.off)}</div>${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
-  const km = s.kidMode || "sesli", ka = s.kidAge || "3-5";
+  const ka = s.kidAge || "3-5";
   let html = `<div class="pcard"><h3>${t.kidH}</h3>
-    <div class="section"><span class="label">${t.kidMode}</span><div class="chips">${pChip("pset", "kidMode:sesli", km === "sesli", "🦉 " + t.kidVoice)}${pChip("pset", "kidMode:klasik", km === "klasik", "📖 " + t.kidClassic)}</div><p class="hint">${t.kidModeHint}</p></div>
     <div class="section"><span class="label">${t.kidAge}</span><div class="chips">${Object.keys(AGES).map(k => pChip("pset", "kidAge:" + k, ka === k, AGES[k][S.lang].label)).join("")}</div><p class="hint">${t.kidText}</p></div>
     ${local ? `<div class="section"><span class="label">${t.kidLang}</span><div class="chips">${pChip("lang", "tr", S.lang === "tr", "Türkçe")}${pChip("lang", "en", S.lang === "en", "English")}</div></div>` : ""}
   </div>
@@ -1947,7 +1963,7 @@ function onHeard(target, said){
 /* ---------- sade ve sesli çocuk modu ---------- */
 // Okuma bilmeyen çocuk için: rehber baykuş Fısıltı her şeyi sesle söyler; çocuk konuşarak ya da büyük resimlere dokunarak seçer.
 // Kurallar: mikrofon yalnızca çocuğun sırasında açılır, ses kaydı saklanmaz, masal hiçbir zaman durmaz.
-const kidUI = () => S.parent.kidMode !== "klasik";
+const kidUI = () => S.mode === "sesli";
 const kMicOn = () => micOk && S.parent.mic !== false;
 const oneOf = a => a[rnd(a.length)];
 const qm = w => "m" + four(lastV(w));
@@ -2626,7 +2642,7 @@ function kidHome(){
   const t = KT[S.lang];
   const books = S.library.filter(s => s.chapters && s.chapters.length && s.hero).slice(0, 3);
   return `<div class="kid khome">
-    <div class="ktop"><button class="kic" data-act="panel" aria-label="${PN().headBtn}" style="margin-left:auto">👪</button></div>
+    <div class="ktop"><button class="kic home" data-act="khomeTap" data-hold="kmodes" aria-label="${T().modes}"><span class="ring" aria-hidden="true"></span>🔀</button><button class="kic" data-act="panel" aria-label="${PN().headBtn}" style="margin-left:auto">👪</button></div>
     <div class="kstage">
       <button class="kowl big" data-act="kowl" data-s="${K.owl}" aria-label="${t.a.owl}">${OWL_SVG}</button>
       <button class="kgo" data-act="knew" aria-label="${t.a.go}">${PLAY_SVG}</button>
@@ -2713,6 +2729,7 @@ const KID_ACT = {
   ktext(){ K.textOn = !K.textOn; store.set("masal-yazi", K.textOn); render(); },
   khomeTap(b){ b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); },
   kexit(){ A.home(); },
+  kmodes(){ kStop(); S.mode = null; A.home(); },
   kpzskip(){
     const p = curPz(); if (!p) return;
     p.state = "skipped"; S.story.pzLevel = Math.max(0, (S.story.pzLevel || 0) - 1);
@@ -2769,7 +2786,7 @@ const V = {
         <span class="label">${t.eyebrow}</span>
         <h1>${t.h1}</h1>
         <p>${t.intro}</p>
-        <button class="btn" data-act="new">${t.newStory}</button>
+        <div class="factory-acts"><button class="btn" data-act="new">${t.newStory}</button><button class="btn ghost sm" data-act="modes">🔀 ${t.modes}</button></div>
         ${famBanners()}
         <div class="belt" aria-hidden="true"><div class="belt-track">${belt}${belt}${belt}${belt}</div><span class="book">📖</span></div>
       </section>
@@ -2979,10 +2996,21 @@ const A = {
     S.story = null; S.readOnly = false; go("world");
   }
 };
-Object.assign(A, PZ_ACT, PARENT_ACT, KID_ACT);
+Object.assign(A, PZ_ACT, PARENT_ACT, KID_ACT, {
+  mode(b){ S.mode = b.dataset.v; if (S.mode === "sesli") kUnlock(); A.home(); },
+  modes(){ S.mode = null; A.home(); }
+});
 Object.assign(V, PARENT_VIEWS);
 const classicHome = V.home;
-V.home = () => kidUI() ? kidHome() : classicHome();
+function modeHome(){
+  const t = T();
+  return `<div class="screen modes">
+    <div class="lead"><h1>${t.modeH}</h1><p>${t.modeP}</p></div>
+    <button class="mode-card fact" data-act="mode" data-v="masal"><span class="em" aria-hidden="true">📖</span><span><b>${t.mFactT}</b><span>${t.mFactP}</span></span></button>
+    <button class="mode-card voice" data-act="mode" data-v="sesli"><span class="em owl" aria-hidden="true">${OWL_SVG}</span><span><b>${t.mVoiceT}</b><span>${t.mVoiceP}</span></span></button>
+  </div>`;
+}
+V.home = () => !S.mode ? modeHome() : kidUI() ? kidHome() : classicHome();
 V.kid = kidView;
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]");
