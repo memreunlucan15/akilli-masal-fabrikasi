@@ -15,12 +15,6 @@
   --font-read:"Andika","Nunito",system-ui,sans-serif;
   --r-lg:24px; --r-md:18px;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#13132B; --surface:#1F1E42; --ink:#F2EFFF; --muted:#ADA8D8; --line:#363463;
-  --accent:#FF8C4A; --accent-deep:#B5501A; --accent-ink:#1B1030; --accent-soft:#3D2A3A;
-  --leaf:#4FD1B0; --leaf-soft:#173A36; --sun:#FFD248; --sun-soft:#3A3418; --sky:#8C9BFF;
-  --chip-on:#FFD248; --chip-on-ink:#1B1030; --danger:#FF6B74; --sil-bg:#CEC9F0; color-scheme:dark;
-}}
 :root[data-theme="dark"]{
   --bg:#13132B; --surface:#1F1E42; --ink:#F2EFFF; --muted:#ADA8D8; --line:#363463;
   --accent:#FF8C4A; --accent-deep:#B5501A; --accent-ink:#1B1030; --accent-soft:#3D2A3A;
@@ -112,6 +106,33 @@ main.nobar{padding-bottom:48px}
 .factory-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .factory-acts .btn.sm{min-height:44px;padding:8px 14px;font-size:1rem}
 .modes{gap:16px}
+.qmodes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,4vh,30px);min-height:calc(100dvh - 120px);padding-bottom:4vh}
+.qm{display:grid;place-items:center;width:min(64vw,270px);height:min(30vh,230px);border-radius:40px;border:4px solid var(--line);background:var(--surface);box-shadow:0 8px 0 var(--line);
+  font-size:min(26vw,15vh);line-height:1;transition:transform .08s,box-shadow .08s;animation:qpop .45s cubic-bezier(.3,1.5,.6,1) both}
+.qm span{display:block;transform:translateY(2%)}
+.qm.fact{background:linear-gradient(160deg,#FFF6E4,#FFE2C2);border-color:#F6C893;box-shadow:0 8px 0 #E9AE6E}
+.qm.voice{background:linear-gradient(160deg,#F1ECFF,#DCD0FF);border-color:#B9A6F2;box-shadow:0 8px 0 #9C86E0;animation-delay:.08s}
+.qm .qowl{width:1.2em;height:1.2em}
+.qm:active{transform:translateY(5px);box-shadow:0 3px 0 var(--line)}
+.qm.fact:active{box-shadow:0 3px 0 #E9AE6E}.qm.voice:active{box-shadow:0 3px 0 #9C86E0}
+body.splashing .qm{animation-delay:.9s}
+body.splashing .qm.voice{animation-delay:1s}
+@keyframes qpop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
+.splash{position:fixed;inset:0;z-index:60;display:grid;place-items:center;overflow:hidden;background:linear-gradient(165deg,#DCE4FF,#C3B4FF);animation:splashOut .25s ease-in .88s forwards}
+:root[data-theme="dark"] .splash{background:linear-gradient(165deg,#2A2861,#4A3690)}
+.sowl{position:relative;width:min(58vw,250px);aspect-ratio:120/124;animation:owlIn .38s cubic-bezier(.3,1.4,.6,1) both,owlFly .5s cubic-bezier(.55,0,.8,.45) .45s forwards}
+.sowl .owl-svg .wing{transform-box:fill-box;animation:flap .11s ease-in-out .38s infinite alternate}
+.sowl .owl-svg .wing.l{transform-origin:100% 0;--w:58deg}
+.sowl .owl-svg .wing.r{transform-origin:0 0;--w:-58deg}
+.sowl .owl-svg .lids ellipse{animation:wake .4s ease-out both}
+.sowl .sp{position:absolute;bottom:4%;font-style:normal;font-size:min(8vw,36px);color:#FFC928;opacity:0;animation:spark .5s ease-out .45s both}
+.sowl .s1{left:6%;--x:-60px;--y:-20px}.sowl .s2{left:44%;--x:0px;--y:40px;animation-delay:.5s}.sowl .s3{right:6%;--x:60px;--y:-10px;animation-delay:.55s}
+@keyframes owlIn{0%{transform:translateY(40px) scale(.5);opacity:0}65%{transform:translateY(-8px) scale(1.06);opacity:1}100%{transform:none;opacity:1}}
+@keyframes owlFly{0%{transform:none}22%{transform:translateY(14px) scale(1.05,.94)}100%{transform:translate(38vw,-82vh) rotate(20deg) scale(.3)}}
+@keyframes flap{from{transform:rotate(0)}to{transform:rotate(var(--w))}}
+@keyframes wake{0%,30%{transform:scaleY(1)}100%{transform:scaleY(0)}}
+@keyframes spark{0%{transform:translate(0,0) scale(.4);opacity:0}30%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.2);opacity:0}}
+@keyframes splashOut{to{opacity:0;visibility:hidden}}
 .mode-card{display:flex;align-items:center;gap:16px;width:100%;text-align:left;padding:20px 18px;border-radius:28px;border:3px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s}
 .mode-card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 .mode-card .em{flex:0 0 auto;display:grid;place-items:center;width:84px;height:84px;border-radius:22px;font-size:3rem;background:var(--bg)}
@@ -120,6 +141,15 @@ main.nobar{padding-bottom:48px}
 .mode-card.voice .em{background:rgba(255,255,255,.18)}
 .mode-card b{display:block;font-family:var(--font-display);font-size:1.45rem;margin-bottom:4px}
 .mode-card span span{display:block;font-size:1rem;line-height:1.35;opacity:.9}
+.nvbox{display:flex;flex-direction:column;gap:10px;border:2px dashed var(--line);border-radius:20px;padding:14px 16px;color:var(--muted);font-size:.98rem;line-height:1.4}
+.nvbox.ok{border-style:solid;color:var(--ink)}
+.nvbox p{margin:0}
+.nvbox .btn,.btn.nvdel{align-self:flex-start;min-height:44px;padding:8px 14px;font-size:1rem}
+.nvbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden}
+.nvbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.nvpct{font-weight:800;color:var(--ink)}
+.kvbar{width:min(70%,320px);height:18px;margin:14px auto 0;border-radius:12px;background:rgba(255,255,255,.25);overflow:hidden;box-shadow:inset 0 2px 4px rgba(0,0,0,.15)}
+.kvbar i{display:block;height:100%;width:0;border-radius:12px;background:linear-gradient(90deg,#FFD25A,#FFA62B);transition:width .25s}
 .belt{position:relative;margin:14px -18px 0;height:92px;border-top:3px dashed var(--line);overflow:hidden}
 .belt-track{position:absolute;bottom:22px;display:flex;gap:28px;font-size:2.4rem;white-space:nowrap;animation:belt 18s linear infinite}
 .belt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 26px);animation:roll 1.2s linear infinite}
@@ -308,7 +338,6 @@ body.kidui main{padding:0}
 .kid{--k1:#DCE4FF;--k2:#C3B4FF;position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;gap:10px;overflow:hidden;color:#221F45;
   padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(44px,calc(env(safe-area-inset-bottom,0px) + 32px)) max(14px,env(safe-area-inset-left,0px));
   background:linear-gradient(165deg,var(--k1),var(--k2));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .khome{--k1:#2A2861;--k2:#4A3690} }
 :root[data-theme="dark"] .khome{--k1:#2A2861;--k2:#4A3690}
 .ktop{display:flex;align-items:center;gap:8px;flex:none}
 .kic{width:56px;height:56px;flex:none;border:0;border-radius:18px;background:rgba(255,255,255,.9);color:#221F45;font-size:1.55rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 rgba(34,31,69,.18);position:relative;padding:0}
@@ -543,6 +572,10 @@ const TXT = {
     newStory:"Yeni masal yap", modeH:"Nasıl oynamak istersin?", modeP:"İstediğin zaman geri dönüp öbürünü seçebilirsin.",
     mFactT:"Masal Fabrikası", mFactP:"Kahramanını kendin seç, masalı oku, bulmacaları çöz. Okuyabilen çocuklar için.",
     mVoiceT:"Sesli Mod", mVoiceP:"Baykuş Fısıltı her şeyi sesle anlatır ve sorar. Okuma gerekmez.", modes:"Mod seçimi",
+    nvP:mb => `Masalı da baykuşun doğal sesiyle dinlemek için sesi bir kez indir (yaklaşık ${mb} MB, Wi‑Fi önerilir). İndirmezsen masalı telefonun kendi sesi okur.`,
+    nvDl:"Doğal sesi indir", nvDling:"Doğal ses indiriliyor…", nvLoading:"Doğal ses hazırlanıyor…", nvReady:"Masallar baykuşun doğal sesiyle okunacak.",
+    nvErr:"Doğal ses indirilemedi. İnternet bağlantını kontrol edip tekrar dene.", nvSlow:"Bu cihaz sesi okuma hızından biraz yavaş hazırlıyor. Bu yüzden her bölümden önce baykuş kısa bir süre düşünür, bir çubuk dolar; sonra masal kesintisiz okunur.",
+    nvH:"Masalı okuyan ses", nvNat:"Doğal ses", nvDev:"Telefonun sesi", nvDel:mb => `İndirilen sesi sil (${mb} MB yer açar)`,
     shelf:"Masal kitaplığım", shelfEmpty:"Bitirdiğin masallar burada birikecek.",
     example:"Örnek masal", exampleTag:"Örnek", del:"Sil", delSure:"Emin misin? Sil", deleted:"Masal silindi.",
     parents:"Ebeveynler için",
@@ -586,6 +619,10 @@ const TXT = {
     modeH:"How would you like to play?", modeP:"You can come back and pick the other one any time.",
     mFactT:"Story Factory", mFactP:"Pick your hero, read the story, solve puzzles. For children who can read.",
     mVoiceT:"Voice Mode", mVoiceP:"Whisper the owl tells and asks everything out loud. No reading needed.", modes:"Choose mode",
+    nvP:mb => `To hear the story in the owl's natural voice too, download the voice once (about ${mb} MB, Wi‑Fi recommended). Otherwise the phone's own voice reads the story.`,
+    nvDl:"Download natural voice", nvDling:"Downloading natural voice…", nvLoading:"Getting the natural voice ready…", nvReady:"Stories will be read in the owl's natural voice.",
+    nvErr:"Couldn't download the natural voice. Check your connection and try again.", nvSlow:"This device prepares the voice a little slower than it reads. So before each chapter the owl thinks for a moment while a bar fills up; then the story plays without breaks.",
+    nvH:"Story voice", nvNat:"Natural voice", nvDev:"Phone's voice", nvDel:mb => `Delete downloaded voice (frees ${mb} MB)`,
     newStory:"Make a new story", shelf:"My story shelf", shelfEmpty:"The stories you finish will be kept here.",
     example:"Example story", exampleTag:"Example", del:"Delete", delSure:"Sure? Delete", deleted:"Story deleted.",
     parents:"For parents",
@@ -645,6 +682,9 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
+// Varsayılan aydınlık tema; ebeveyn isterse gece için karanlık görünümü açar (yalnızca bu cihaz).
+const setTheme = v => { store.set("masal-tema", v); if (v === "dark") document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme; };
+if (store.get("masal-tema", "light") === "dark") document.documentElement.dataset.theme = "dark";
 const LIB = "masal-kitapligi-v1";
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 4200); }
@@ -652,7 +692,7 @@ function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = fals
 /* ---------- durum ---------- */
 function freshDraft(){ return {hero:null, custom:"", name:"", traits:[], power:"uc", color:"mor", world:null, age:"6-8"}; }
 const S = {
-  screen:"home", mode:null, draft:freshDraft(), story:null, readOnly:false,
+  screen:"home", mode:null, firstPick:true, draft:freshDraft(), story:null, readOnly:false,
   busy:false, ctl:null, loadMsg:"", confirmDel:null, listening:null,
   library:store.get(LIB, []),
   autoRead:store.get("masal-oto-oku", false),
@@ -1270,7 +1310,7 @@ const PNT = {
     kidModeHint:"Sade ekranda baykuş Fısıltı her şeyi sesle anlatır ve sorar; çocuk konuşarak ya da büyük resimlere dokunarak seçer. Okuma gerekmez. Klasik ekran okuyabilen çocuklar içindir.",
     kidAge:"Yaş (sade ekran)", kidLang:"Masal dili", kidText:"Okuyan çocuklar masal ekranındaki Aa düğmesiyle yazıyı açabilir.",
     micInfo:"Mikrofon açıkken çocuğun cevabı, yazıya çevrilmesi için tarayıcının sağlayıcısına gider (Chrome'da Google, Safari'de Apple). Biz ses kaydı saklamayız. Kapalıyken çocuk yalnızca dokunarak seçer.",
-    setH:"Sınırlar ve ayarlar", freeIdea:"Kendi fikir kutusu", freeIdeaHint:"Kapalıyken çocuk yalnızca hazır seçeneklerle ilerler (3–5 yaş için önerilir).",
+    setH:"Sınırlar ve ayarlar", themeH:"Görünüm", themeLight:"Aydınlık", themeDark:"Gece (karanlık)", themeHint:"Gece görünümü yatmadan önce ekranın göz almasını azaltır. Yalnızca bu cihazda geçerlidir.", freeIdea:"Kendi fikir kutusu", freeIdeaHint:"Kapalıyken çocuk yalnızca hazır seçeneklerle ilerler (3–5 yaş için önerilir).",
     mic:"Mikrofon ile sesli komut", puzzles:"Bölüm aralarında bulmaca", on:"Açık", off:"Kapalı",
     avoid:"Kaçınılacak konular", avoidPh:"örneğin: köpekler, deniz", avoidHint:"Claude masal yazarken bu konulardan uzak durur.", save:"Kaydet",
     limit:"Günlük masal sınırı", unlimited:"Sınırsız", bedtime:"Masal saati bitişi", bedtimeOff:"Kapalı",
@@ -1332,7 +1372,7 @@ const PNT = {
     kidModeHint:"On the simple screen, Whisper the owl tells and asks everything out loud; your child answers by talking or by tapping big pictures. No reading needed. The classic screen is for children who can read.",
     kidAge:"Age (simple screen)", kidLang:"Story language", kidText:"Children who read can turn on the text with the Aa button on the story screen.",
     micInfo:"When the microphone is on, your child's answer goes to the browser's provider to be turned into text (Google in Chrome, Apple in Safari). We don't keep any recordings. When it's off, your child chooses by tapping.",
-    setH:"Limits and settings", freeIdea:"Own idea box", freeIdeaHint:"When off, your child moves on with the ready-made choices only (suggested for ages 3–5).",
+    setH:"Limits and settings", themeH:"Look", themeLight:"Light", themeDark:"Night (dark)", themeHint:"Night look makes the screen less bright before bed. Applies to this device only.", freeIdea:"Own idea box", freeIdeaHint:"When off, your child moves on with the ready-made choices only (suggested for ages 3–5).",
     mic:"Voice commands with microphone", puzzles:"Puzzles between chapters", on:"On", off:"Off",
     avoid:"Topics to avoid", avoidPh:"e.g. dogs, the sea", avoidHint:"Claude stays away from these topics when writing.", save:"Save",
     limit:"Daily story limit", unlimited:"No limit", bedtime:"Story time ends at", bedtimeOff:"Off",
@@ -1703,16 +1743,27 @@ function pTabKatil(d){
       <div class="row2"><button class="btn sm" data-act="pseed">${t.seedSend}</button>${seed && !seed.usedAt ? `<button class="btn ghost sm" data-act="pseedclear">${t.seedClear}</button>` : ""}</div>
     </div>`;
 }
+function nvParent(){
+  const t = T(), who = store.get("masal-anlatici", "dogal"), have = !["none", "error", "dl"].includes(NV.state);
+  const chip = (v, label) => `<button class="chip" data-act="nvwho" data-v="${v}" aria-pressed="${who === v}">${label}</button>`;
+  return `<div class="section"><span class="label">${t.nvH}</span>
+    ${have ? `<div class="chips">${chip("dogal", "🎧 " + t.nvNat)}${chip("cihaz", "📱 " + t.nvDev)}</div>` : ""}
+    ${nvBox()}
+    ${have ? `<button class="btn ghost sm nvdel" data-act="nvdel">${t.nvDel(NV_MB)}</button>` : ""}
+  </div>`;
+}
 function pTabAyarlar(d){
   const t = PN(), s = d.settings, local = d.local;
   const yn = (k, label, hint = "") => `<div class="section"><span class="label">${label}</span><div class="chips">${pChip("pset", k + ":1", s[k] !== false, t.on)}${pChip("pset", k + ":0", s[k] === false, t.off)}</div>${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
   const ka = s.kidAge || "3-5";
   let html = `<div class="pcard"><h3>${t.kidH}</h3>
+    ${local && nvCan() ? nvParent() : ""}
     <div class="section"><span class="label">${t.kidAge}</span><div class="chips">${Object.keys(AGES).map(k => pChip("pset", "kidAge:" + k, ka === k, AGES[k][S.lang].label)).join("")}</div><p class="hint">${t.kidText}</p></div>
     ${local ? `<div class="section"><span class="label">${t.kidLang}</span><div class="chips">${pChip("lang", "tr", S.lang === "tr", "Türkçe")}${pChip("lang", "en", S.lang === "en", "English")}</div></div>` : ""}
   </div>
   <div class="pcard"><h3>${t.setH}</h3>
     ${local ? "" : `<p class="hint">${t.remoteHint}</p>`}
+    ${local ? `<div class="section"><span class="label">${t.themeH}</span><div class="chips">${pChip("ptema", "light", store.get("masal-tema", "light") !== "dark", "☀️ " + t.themeLight)}${pChip("ptema", "dark", store.get("masal-tema", "light") === "dark", "🌙 " + t.themeDark)}</div><p class="hint">${t.themeHint}</p></div>` : ""}
     ${yn("freeIdea", t.freeIdea, t.freeIdeaHint)}${yn("mic", t.mic, t.micInfo)}${yn("puzzles", t.puzzles, PT().settingHint)}
     <div class="section"><label class="label" for="pavoid">${t.avoid}</label>
       <div class="field"><input id="pavoid" class="pin" maxlength="120" value="${esc(s.avoid || "")}" placeholder="${esc(t.avoidPh)}"><button class="btn ghost sm" data-act="pavoid">${t.save}</button></div>
@@ -1841,6 +1892,7 @@ const PARENT_ACT = {
   pavoid(){ pset("settings", {avoid:($("#pavoid").value || "").trim().slice(0, 120)}); },
   pbed(){ const v = $("#pbed").value; if (v) pset("settings", {bedtime:v}); },
   pbedoff(){ pset("settings", {bedtime:""}); },
+  ptema(b){ setTheme(b.dataset.v); render(); },
   ptheme(b){ const i = $("#seedTheme"); if (i) i.value = b.dataset.v; },
   pseed(){
     const theme = ($("#seedTheme").value || "").trim().slice(0, 60);
@@ -2234,16 +2286,17 @@ function kPrefetch(texts, lang){
 function say(text, o = {}){
   text = String(text || "").replace(/\s+/g, " ").trim();
   if (K.clipEnd) K.clipEnd();
+  if (o.narr && K.audio && nvOn()) return sayNatural(text, o);
   const src = !o.narr && K.audio ? kClip(text, o.lang || L()) : "";
   return src ? sayClip(text, src, o) : sayTTS(text, o);
 }
 function sayClip(text, src, o){
-  const g = K.gen, id = ++K.sayId, a = K.audio;
-  K.cap = text; kCap();
+  const g = K.gen, id = ++K.sayId, a = K.audio, at = o.at || 0;
+  K.cap = o.full || text; kCap();
   return new Promise(res => {
     let over = false, safe = null; K.inSay++;
     const arm = () => { clearTimeout(safe); safe = setTimeout(() => done(false), 30000); };
-    const done = fallback => {
+    const done = (fallback, why) => {
       if (over) return; over = true; clearTimeout(safe);
       a.onended = a.onerror = a.ontimeupdate = null;
       if (K.fin === intr) K.fin = null;
@@ -2251,20 +2304,20 @@ function sayClip(text, src, o){
       K.inSay = Math.max(0, K.inSay - 1);
       if (fallback && g === K.gen && id === K.sayId){ sayTTS(text, o).then(res); return; }
       if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); }
-      res();
+      res(why || "end");
     };
     const play = () => { kOwl("talk"); arm(); const p = a.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== "AbortError") done(true); }); };
     const intr = () => {
       if (over) return;
-      if (g !== K.gen || id !== K.sayId || K.cut){ K.cut = false; try { a.pause(); } catch {} return done(false); }
+      if (g !== K.gen || id !== K.sayId || K.cut){ K.cut = false; try { a.pause(); } catch {} return done(false, "cut"); }
       if (K.paused){ try { a.pause(); } catch {} clearTimeout(safe); kOwl("idle"); K.onResume = () => { if (!over) play(); }; return; }
       if (K.again){ K.again = false; try { a.currentTime = 0; } catch {} play(); }
     };
-    const stop = () => { try { a.pause(); } catch {} done(false); };
+    const stop = () => { try { a.pause(); } catch {} done(false, "cut"); };
     intr.keep = true; K.fin = intr; K.clipEnd = stop;
     a.onended = () => done(false);
     a.onerror = () => done(true);
-    a.ontimeupdate = () => { if (a.duration) kWord(Math.floor(text.length * a.currentTime / a.duration)); };
+    a.ontimeupdate = () => { if (a.duration) kWord(at + Math.floor(text.length * a.currentTime / a.duration)); };
     a.src = src;
     if (K.paused) intr(); else play();
   });
@@ -2278,10 +2331,10 @@ function sayTTS(text, o = {}){
     const age = S.story ? S.story.hero.age : (S.parent.kidAge || "3-5");
     const can = !!(synth && window.SpeechSynthesisUtterance);
     let i = 0, over = false; K.inSay++;
-    const end = () => { if (over) return; over = true; K.inSay = Math.max(0, K.inSay - 1); if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); } res(); };
+    const end = why => { if (over) return; over = true; K.inSay = Math.max(0, K.inSay - 1); if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); } res(why || "end"); };
     const next = () => {
-      if (g !== K.gen || id !== K.sayId) return end();
-      if (K.cut){ K.cut = false; return end(); }
+      if (g !== K.gen || id !== K.sayId) return end("cut");
+      if (K.cut){ K.cut = false; return end("cut"); }
       if (K.again){ K.again = false; i = 0; }
       if (K.paused){ kOwl("idle"); K.onResume = next; return; }
       if (i >= parts.length) return end();
@@ -2302,6 +2355,203 @@ function sayTTS(text, o = {}){
     if (can && (synth.speaking || synth.pending)) synth.cancel();
     next();
   });
+}
+/* Doğal masal sesi. Baykuşun kayıtlarını üreten Supertonic 3 modeli, küçültülmüş (int8, ~110 MB) haliyle
+   tarayıcıda çalışır (onnxruntime-web, ayrı bir işçide). Ebeveyn bir kez indirir; dosyalar Cache Storage'da
+   kalır, masal metni cihazda seslendirilir, hiçbir yere gönderilmez. Yetişemeyen cihazda telefonun sesi okur. */
+const NV_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+const NV_DIR = "ses/model/", NV_CACHE = "masal-dogal-ses-v1", NV_STEPS = 6;
+const NV_PARTS = [["tts.json", 8253], ["unicode_indexer.json", 277676], ["F2.json", 292423], ["duration_predictor.onnx", 2757255],
+  ["text_encoder.onnx", 16207224], ["vector_estimator.onnx", 65447296], ["vocoder.onnx", 25819142]];
+const NV_MB = Math.round(NV_PARTS.reduce((a, p) => a + p[1], 0) / 1e6);
+const NV = {state:store.get("masal-dogal-ses", false) ? "saved" : "none", prog:0, S:null, memo:new Map(), chain:Promise.resolve(),
+  rtf:store.get("masal-ses-hiz", 0), n:0, done:new Set(), cur:"", frac:0};
+const nvCan = () => !!(window.caches && window.WebAssembly && window.Worker && window.fetch);
+const nvOn = () => NV.state === "ready" && store.get("masal-anlatici", "dogal") === "dogal";
+function nvUI(){ if ((S.screen === "home" && !S.mode) || S.screen === "parent") render(); }
+function nvProg(){
+  document.querySelectorAll(".nvbar i").forEach(x => x.style.width = NV.prog + "%");
+  document.querySelectorAll(".nvpct").forEach(x => x.textContent = "%" + NV.prog);
+}
+function nvScript(){
+  if (window.ort) return Promise.resolve();
+  return NV.scriptP || (NV.scriptP = new Promise((res, rej) => {
+    const sc = document.createElement("script"); sc.src = NV_ORT + "ort.wasm.min.js"; sc.crossOrigin = "anonymous";
+    sc.onload = res; sc.onerror = () => { NV.scriptP = null; rej(new Error("ort")); }; document.head.appendChild(sc);
+  }));
+}
+async function nvDownload(){
+  if (!nvCan() || ["dl", "loading", "ready"].includes(NV.state)) return;
+  NV.state = "dl"; NV.prog = 0; nvUI();
+  try {
+    const c = await caches.open(NV_CACHE), total = NV_PARTS.reduce((a, p) => a + p[1], 0); let got = 0;
+    for (const [f, size] of NV_PARTS){
+      if (await c.match(NV_DIR + f)){ got += size; continue; }
+      const r = await fetch(NV_DIR + f, {cache:"no-store"}); if (!r.ok) throw new Error(f);
+      let blob;
+      if (r.body && r.body.getReader){
+        const rd = r.body.getReader(), parts = [];
+        for (;;){
+          const {done, value} = await rd.read(); if (done) break;
+          parts.push(value); got += value.length;
+          const pc = Math.min(99, Math.floor(got * 100 / total)); if (pc !== NV.prog){ NV.prog = pc; nvProg(); }
+        }
+        blob = new Blob(parts);
+      } else { blob = await r.blob(); got += size; NV.prog = Math.min(99, Math.floor(got * 100 / total)); nvProg(); }
+      await c.put(NV_DIR + f, new Response(blob));
+    }
+    store.set("masal-dogal-ses", true); NV.prog = 100; NV.state = "saved";
+    await nvLoad();
+  } catch (e){ console.warn("doğal ses indirilemedi", e); NV.state = "error"; nvUI(); }
+}
+function nvLoad(){
+  if (NV.S) return Promise.resolve();
+  if (NV.loadP) return NV.loadP;
+  NV.state = "loading"; nvUI();
+  return NV.loadP = (async () => {
+    try {
+      await nvScript();
+      const ort = window.ort; ort.env.wasm.wasmPaths = NV_ORT; ort.env.wasm.proxy = true; ort.env.wasm.numThreads = 1;
+      const c = await caches.open(NV_CACHE);
+      const get = async f => { const r = await c.match(NV_DIR + f); if (!r) throw new Error("eksik: " + f); return r; };
+      NV.cfg = await (await get("tts.json")).json(); NV.idx = await (await get("unicode_indexer.json")).json();
+      const sty = await (await get("F2.json")).json();
+      NV.ttl = [Float32Array.from(sty.style_ttl.data.flat(Infinity)), sty.style_ttl.dims];
+      NV.dp = [Float32Array.from(sty.style_dp.data.flat(Infinity)), sty.style_dp.dims];
+      const S2 = {};
+      for (const n of ["duration_predictor", "text_encoder", "vector_estimator", "vocoder"])
+        S2[n] = await ort.InferenceSession.create(new Uint8Array(await (await get(n + ".onnx")).arrayBuffer()), {executionProviders:["wasm"], graphOptimizationLevel:"all"});
+      NV.S = S2; NV.state = "ready";
+      NV.chain = NV.chain.then(() => nvSynth("Merhaba.", "tr")).then(u => u && URL.revokeObjectURL(u)).catch(() => {}); // ilk çalıştırma yavaş: ısınma
+    } catch (e){
+      console.warn("doğal ses açılamadı", e); NV.loadP = null;
+      NV.state = /eksik/.test(e && e.message) ? "none" : "error"; if (NV.state === "none") store.set("masal-dogal-ses", false);
+    }
+    nvUI();
+  })();
+}
+async function nvDelete(){
+  try { if (NV.S) for (const k in NV.S) await NV.S[k].release(); } catch {}
+  try { await caches.delete(NV_CACHE); } catch {}
+  NV.memo.forEach(p => p.then(u => u && URL.revokeObjectURL(u)));
+  Object.assign(NV, {state:"none", prog:0, S:null, loadP:null, memo:new Map(), chain:Promise.resolve(), n:0, done:new Set(), cur:"", frac:0});
+  store.set("masal-dogal-ses", false); nvUI();
+}
+async function nvSynth(text, lang, onp){
+  const step = f => { if (onp) onp(f); };
+  const ort = window.ort, S2 = NV.S, cfg = NV.cfg, idx = NV.idx;
+  const T2 = (d, dims, type) => new ort.Tensor(type || "float32", d, dims), ones = n => new Float32Array(n).fill(1);
+  let t = text.normalize("NFKD").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/[“”«»]/g, '"').replace(/[‘’´`]/g, "'")
+    .replace(/[–—‑]/g, "-").replace(/[\[\]|/#_]/g, " ").replace(/\s+/g, " ").trim();
+  if (!t) return null;
+  if (!/[.!?;:,'")\]…]$/.test(t)) t += ".";
+  t = `<${lang}>${t}</${lang}>`;
+  const ids = BigInt64Array.from([...t], ch => { const c = ch.codePointAt(0); return BigInt(c < idx.length ? idx[c] : -1); }), N = ids.length;
+  const idT = () => T2(ids.slice(), [1, N], "int64"), mT = () => T2(ones(N), [1, 1, N]);
+  const ttl = () => T2(NV.ttl[0].slice(), NV.ttl[1]), dp = () => T2(NV.dp[0].slice(), NV.dp[1]);
+  const t0 = performance.now();
+  const dur = (await S2.duration_predictor.run({text_ids:idT(), style_dp:dp(), text_mask:mT()})).duration.data[0] / 0.92; step(.03);
+  const emb = (await S2.text_encoder.run({text_ids:idT(), style_ttl:ttl(), text_mask:mT()})).text_emb; step(.1);
+  const sr = cfg.ae.sample_rate, cs = cfg.ae.base_chunk_size * cfg.ttl.chunk_compress_factor, C = cfg.ttl.latent_dim * cfg.ttl.chunk_compress_factor;
+  const wl = Math.max(1, Math.floor(dur * sr)), Lt = Math.max(1, Math.ceil(wl / cs));
+  let x = new Float32Array(C * Lt);
+  for (let i = 0; i < x.length; i++){ const u = Math.max(1e-4, Math.random()), v = Math.random(); x[i] = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  for (let s = 0; s < NV_STEPS; s++){
+    x = (await S2.vector_estimator.run({noisy_latent:T2(x, [1, C, Lt]), text_emb:T2(emb.data.slice(), emb.dims), style_ttl:ttl(),
+      latent_mask:T2(ones(Lt), [1, 1, Lt]), text_mask:mT(), current_step:T2(new Float32Array([s]), [1]), total_step:T2(new Float32Array([NV_STEPS]), [1])})).denoised_latent.data;
+    step(.1 + .7 * (s + 1) / NV_STEPS);
+  }
+  const w = (await S2.vocoder.run({latent:T2(x, [1, C, Lt])})).wav_tts.data.slice(0, wl);
+  const rt = (performance.now() - t0) / 1000 / (wl / sr);
+  NV.n++; if (NV.n > 1){ NV.rtf = NV.n === 2 && !NV.rtf ? rt : (NV.rtf || rt) * .6 + rt * .4; store.set("masal-ses-hiz", Math.round(NV.rtf * 100) / 100); }
+  return nvWav(nvTidy(w, sr), sr);
+}
+function nvTidy(w, sr){
+  let a = 0, b = w.length - 1; while (a < b && Math.abs(w[a]) < .01) a++; while (b > a && Math.abs(w[b]) < .01) b--;
+  const pad = Math.floor(.06 * sr); w = w.slice(Math.max(0, a - pad), Math.min(w.length, b + pad));
+  let ss = 0, pk = 0; for (const v of w){ ss += v * v; pk = Math.max(pk, Math.abs(v)); }
+  const k = Math.min(.1 / (Math.sqrt(ss / Math.max(1, w.length)) || 1e-6), .95 / (pk || 1e-6));
+  return w.map(v => v * k);
+}
+function nvWav(w, sr){
+  const n = w.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), s = (o, x) => [...x].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, w[i])) * 32767, true);
+  return URL.createObjectURL(new Blob([b], {type:"audio/wav"}));
+}
+// Cümleler sırayla tek kuyrukta üretilir; anlatım bir cümleyi okurken sıradakiler hazırlanır.
+function nvGet(text, lang){
+  const k = lang + "|" + text;
+  if (NV.memo.has(k)) return NV.memo.get(k);
+  const p = NV.chain = NV.chain.then(() => { NV.cur = k; NV.frac = 0; return NV.S ? nvSynth(text, lang, f => { NV.frac = f; }) : null; })
+    .catch(e => { console.warn("doğal ses", e); return null; }).then(u => { NV.done.add(k); if (NV.cur === k) NV.cur = ""; return u; });
+  NV.memo.set(k, p);
+  if (NV.memo.size > 60){ const [k0, p0] = NV.memo.entries().next().value; NV.memo.delete(k0); NV.done.delete(k0); p0.then(u => u && setTimeout(() => URL.revokeObjectURL(u), 60000)); }
+  return p;
+}
+const nvParts = (texts, lang) => texts.filter(Boolean).flatMap(x => kSplit(String(x).replace(/\s+/g, " ").trim()).map(p => ({k:lang + "|" + p.t, n:p.t.length})));
+function nvReady(parts){
+  const total = parts.reduce((a, p) => a + p.n, 0) || 1;
+  return parts.reduce((a, p) => a + (NV.done.has(p.k) ? p.n : NV.cur === p.k ? p.n * NV.frac : 0), 0) / total;
+}
+// Çocuğa ilerleme çubuğu: masalın sesi hazırlanırken baykuş düşünür, çubuk dolar.
+function kVBar(v){
+  K.nvWait = v;
+  const el = document.querySelector(".kvbar i");
+  if (v == null){ const b = document.querySelector(".kvbar"); if (b) b.remove(); return; }
+  if (el) el.style.width = Math.round(v * 100) + "%";
+  else { const st = document.querySelector(".kid .kstage"); if (st) st.insertAdjacentHTML("beforeend", kVBarHTML()); }
+}
+const kVBarHTML = () => K.nvWait == null ? "" : `<div class="kvbar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${Math.round(K.nvWait * 100)}"><i style="width:${Math.round(K.nvWait * 100)}%"></i></div>`;
+// Cihaz sesi okuma hızından yavaş üretiyorsa anlatım, yetişecek kadar ses hazırlanınca başlar; böylece masal ortada durmaz.
+async function nvBuffer(g, texts, lang){
+  if (!nvOn()) return;
+  const parts = nvParts(texts, lang); if (!parts.length) return;
+  parts.forEach(p => nvGet(p.k.slice(lang.length + 1), lang));
+  const need = () => { const r = NV.rtf || 1; return r <= .85 ? 0 : Math.min(1, 1 - 1 / r + .1); };
+  const t0 = Date.now(); let shown = false;
+  for (;;){
+    if (g !== K.gen) break;
+    const pr = nvReady(parts);
+    if (NV.done.has(parts[0].k) && pr >= need()) break;
+    if (!shown && !K.paused && Date.now() - t0 > 300){ shown = true; kOwl("think"); }
+    if (shown){ const first = parts[0].n / (parts.reduce((a, p) => a + p.n, 0) || 1); kVBar(Math.min(1, Math.max(.02, pr / Math.max(need(), first)))); }
+    await new Promise(r => setTimeout(r, 120));
+  }
+  if (shown){ kVBar(1); await new Promise(r => setTimeout(r, 250)); kVBar(null); kOwl("idle"); }
+}
+function nvPrefetch(texts, lang){ if (nvOn()) texts.filter(Boolean).forEach(x => kSplit(String(x).replace(/\s+/g, " ").trim()).forEach(p => nvGet(p.t, lang))); }
+async function sayNatural(text, o){
+  const lang = o.lang || L(), parts = kSplit(text), g = K.gen;
+  parts.forEach(p => nvGet(p.t, lang));
+  K.inSay++;
+  try {
+    for (const p of parts){
+      let url = null, ok = false; const t0 = Date.now();
+      nvGet(p.t, lang).then(u => { url = u; ok = true; });
+      K.cap = text; kCap();
+      while (!ok){
+        await new Promise(r => setTimeout(r, 80));
+        if (g !== K.gen) return "cut";
+        if (K.cut){ K.cut = false; return "cut"; }
+        if (!K.paused && Date.now() - t0 > 400){ if (K.owl !== "think") kOwl("think"); kVBar(NV.cur === lang + "|" + p.t ? NV.frac : .02); }
+        if (!K.paused && Date.now() - t0 > 60000) break;
+      }
+      if (K.nvWait != null) kVBar(null);
+      if (g !== K.gen) return "cut";
+      const r = url ? await sayClip(p.t, url, {...o, full:text, at:p.at}) : await sayTTS(p.t, o);
+      if (r === "cut" || g !== K.gen) return "cut";
+    }
+    return "end";
+  } finally { K.inSay = Math.max(0, K.inSay - 1); }
+}
+function nvBox(){
+  if (!nvCan()) return "";
+  const t = T();
+  if (NV.state === "dl") return `<div class="nvbox"><p>${t.nvDling}</p><div class="nvbar"><i style="width:${NV.prog}%"></i></div><span class="nvpct">%${NV.prog}</span></div>`;
+  if (NV.state === "none" || NV.state === "error") return `<div class="nvbox"><p>🎧 ${NV.state === "error" ? t.nvErr : t.nvP(NV_MB)}</p><button class="btn ghost sm" data-act="nvdl">${t.nvDl}</button></div>`;
+  return `<div class="nvbox ok"><p>✓ ${NV.state === "loading" ? t.nvLoading : t.nvReady}${NV.state === "ready" && NV.rtf > 1 ? "<br>" + t.nvSlow : ""}</p></div>`;
 }
 function kHush(){ try { if (synth) synth.cancel(); } catch {} const f = K.fin; if (f){ if (!f.keep) K.fin = null; setTimeout(f, 0); } }
 function kChime(){
@@ -2473,7 +2723,7 @@ async function kConfirm(g, q){
 
 /* akış */
 function kStop(){
-  K.gen++; K.sayId++;
+  K.gen++; K.sayId++; K.nvWait = null;
   if (K.clipEnd) K.clipEnd();
   if (K.tap){ const f = K.tap; K.tap = null; f({dead:1}); }
   if (K.recStop) K.recStop();
@@ -2539,6 +2789,7 @@ async function kStory(g){
 async function kPlayChapter(g, st, ch, i){
   const t = KT[st.lang];
   K.mode = "narrate"; K.ci = i; K.scene = 0; K.opts = []; K.more = false; render();
+  await nvBuffer(g, [ch.cause, ...kScenes(ch.text)], st.lang); kAlive(g);
   if (ch.cause){ await say(ch.cause, {narr:true}); kAlive(g); }
   const parts = kScenes(ch.text);
   for (let s = 0; s < parts.length; s++){ K.scene = s; K.mode = "narrate"; render(); await say(parts[s], {narr:true}); kAlive(g); }
@@ -2628,7 +2879,7 @@ async function kReplay(st){
 const OWL_SVG = `<svg class="owl-svg" viewBox="0 0 120 124" aria-hidden="true"><g class="owl-b">
   <path class="tuft l" d="M30 42 L22 10 L50 30 Z" fill="#5E3F86"/><path class="tuft r" d="M90 42 L98 10 L70 30 Z" fill="#5E3F86"/>
   <ellipse cx="60" cy="70" rx="42" ry="45" fill="#7D5BA6"/>
-  <path d="M20 64 Q6 96 34 110 Q26 86 20 64Z" fill="#5E3F86"/><path d="M100 64 Q114 96 86 110 Q94 86 100 64Z" fill="#5E3F86"/>
+  <path class="wing l" d="M20 64 Q6 96 34 110 Q26 86 20 64Z" fill="#5E3F86"/><path class="wing r" d="M100 64 Q114 96 86 110 Q94 86 100 64Z" fill="#5E3F86"/>
   <ellipse cx="60" cy="88" rx="27" ry="26" fill="#F6E3C6"/>
   <path d="M47 82 q4 4 8 0 M65 82 q4 4 8 0 M56 94 q4 4 8 0" fill="none" stroke="#D9B98F" stroke-width="2.5" stroke-linecap="round"/>
   <circle cx="42" cy="54" r="17" fill="#FFF8EA"/><circle cx="78" cy="54" r="17" fill="#FFF8EA"/>
@@ -2680,7 +2931,7 @@ function kidView(){
       <button class="kic aa" data-act="ktext" aria-pressed="${K.textOn}" aria-label="${t.a.text}">Aa</button>
       ${K.mode === "ask" && !(st && st.chapters.length) ? "" : `<div class="kowl" data-s="${K.owl}">${OWL_SVG}</div>`}
     </div>
-    <div class="kstage" ${K.mode === "narrate" || K.mode === "chat" || K.mode === "think" ? `data-act="kskip"` : ""}>${stage}${cap}</div>
+    <div class="kstage" ${K.mode === "narrate" || K.mode === "chat" || K.mode === "think" ? `data-act="kskip"` : ""}>${stage}${cap}${kVBarHTML()}</div>
     <div class="kmicrow">${mic}${skip}</div>
     ${K.opts.length ? kCardsHTML() : ""}
     ${K.paused ? `<div class="kpause"><button data-act="kpause" aria-label="${t.a.play}">${PLAY_SVG}</button></div>` : ""}
@@ -2729,7 +2980,7 @@ const KID_ACT = {
   ktext(){ K.textOn = !K.textOn; store.set("masal-yazi", K.textOn); render(); },
   khomeTap(b){ b.classList.remove("nudge"); void b.offsetWidth; b.classList.add("nudge"); },
   kexit(){ A.home(); },
-  kmodes(){ kStop(); S.mode = null; A.home(); },
+  kmodes(){ kStop(); S.mode = null; S.firstPick = false; A.home(); },
   kpzskip(){
     const p = curPz(); if (!p) return;
     p.state = "skipped"; S.story.pzLevel = Math.max(0, (S.story.pzLevel || 0) - 1);
@@ -2751,8 +3002,8 @@ document.addEventListener("contextmenu", e => { if (e.target.closest(".kid")) e.
 /* ---------- görünümler ---------- */
 const STEPS = ["hero","traits","world","story"];
 function renderHead(){
-  const t = T(), idx = STEPS.indexOf(S.screen);
-  const mode = S.engine === "offline" || aiState === "off" ? `<span class="pill">${t.pillOff}</span>`
+  const t = T(), idx = STEPS.indexOf(S.screen), quick = S.screen === "home" && !S.mode && S.firstPick;
+  const mode = quick ? "" : S.engine === "offline" || aiState === "off" ? `<span class="pill">${t.pillOff}</span>`
     : aiState === "ready" ? `<span class="pill ai">${t.pillAI}</span>` : "";
   const right = S.screen === "home"
     ? `<div class="lang" role="group" aria-label="Dil / Language">${["tr","en"].map(l => `<button data-act="lang" data-v="${l}" aria-pressed="${S.lang === l}" lang="${l}">${l.toUpperCase()}</button>`).join("")}</div><button class="btn ghost sm icon" data-act="panel" aria-label="${PN().headBtn}" title="${PN().headBtn}">👪</button>`
@@ -2760,7 +3011,7 @@ function renderHead(){
     : S.fromPanel ? `<button class="btn ghost sm" data-act="backpanel">${PN().backPanel}</button>`
     : `<button class="btn ghost sm" data-act="shelf">${t.shelfBtn}</button>`;
   $("#head").innerHTML = `<div class="topbar">
-      <button class="brand" data-act="home" aria-label="${t.home}"><span class="gear spin" aria-hidden="true">⚙️</span>${t.brand}</button>
+      <button class="brand" data-act="home" aria-label="${t.home}"><span class="gear spin" aria-hidden="true">⚙️</span>${quick ? "" : t.brand}</button>
       <div class="top-actions">${mode}${right}</div>
     </div>` + (idx >= 0 && !S.readOnly ? `<div class="steps" aria-label="${t.stepOf(idx + 1)}">${t.steps.map((s, i) =>
       `<div class="step ${i === idx ? "on" : i < idx ? "done" : ""}"><i></i>${i + 1}. ${s}</div>`).join("")}</div>` : "");
@@ -2997,8 +3248,11 @@ const A = {
   }
 };
 Object.assign(A, PZ_ACT, PARENT_ACT, KID_ACT, {
-  mode(b){ S.mode = b.dataset.v; if (S.mode === "sesli") kUnlock(); A.home(); },
-  modes(){ S.mode = null; A.home(); }
+  mode(b){ S.mode = b.dataset.v; S.firstPick = false; if (S.mode === "sesli"){ kUnlock(); if (NV.state === "saved") nvLoad(); } A.home(); },
+  nvdl(){ nvDownload(); },
+  nvdel(){ nvDelete(); },
+  nvwho(b){ store.set("masal-anlatici", b.dataset.v); if (b.dataset.v === "dogal" && NV.state === "saved") nvLoad(); render(); },
+  modes(){ S.mode = null; S.firstPick = false; A.home(); }
 });
 Object.assign(V, PARENT_VIEWS);
 const classicHome = V.home;
@@ -3008,9 +3262,18 @@ function modeHome(){
     <div class="lead"><h1>${t.modeH}</h1><p>${t.modeP}</p></div>
     <button class="mode-card fact" data-act="mode" data-v="masal"><span class="em" aria-hidden="true">📖</span><span><b>${t.mFactT}</b><span>${t.mFactP}</span></span></button>
     <button class="mode-card voice" data-act="mode" data-v="sesli"><span class="em owl" aria-hidden="true">${OWL_SVG}</span><span><b>${t.mVoiceT}</b><span>${t.mVoiceP}</span></span></button>
+    ${nvBox()}
   </div>`;
 }
-V.home = () => !S.mode ? modeHome() : kidUI() ? kidHome() : classicHome();
+// Açılışta yazısız hızlı seçim: üstte kitap (Masal Fabrikası), altta baykuş (Sesli Mod). Mod değiştirmede ayrıntılı ekran gelir.
+function quickModes(){
+  const t = T();
+  return `<div class="qmodes">
+    <button class="qm fact" data-act="mode" data-v="masal" aria-label="${t.mFactT}"><span aria-hidden="true">📖</span></button>
+    <button class="qm voice" data-act="mode" data-v="sesli" aria-label="${t.mVoiceT}"><span class="qowl" aria-hidden="true">${OWL_SVG}</span></button>
+  </div>`;
+}
+V.home = () => !S.mode ? (S.firstPick ? quickModes() : modeHome()) : kidUI() ? kidHome() : classicHome();
 V.kid = kidView;
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-act]");
@@ -3031,13 +3294,25 @@ document.addEventListener("keydown", e => {
 if (synth && synth.onvoiceschanged !== undefined) synth.onvoiceschanged = () => {};
 
 try { window.claude && window.claude.hot && window.claude.hot.snapshot && window.claude.hot.snapshot(() => ({screen:S.screen, draft:S.draft, story:S.busy ? null : S.story, readOnly:S.readOnly})); } catch {}
+// Açılış: baykuş belirir, gözlerini kırpar, kanat çırpıp uçar (~1 sn). Dokununca hemen geçer.
+function splash(){
+  if (document.getElementById("splash")) return;
+  const d = document.createElement("div");
+  d.id = "splash"; d.className = "splash"; d.setAttribute("aria-hidden", "true");
+  d.innerHTML = `<div class="sowl">${OWL_SVG}<i class="sp s1">✦</i><i class="sp s2">✦</i><i class="sp s3">✦</i></div>`;
+  document.body.appendChild(d);
+  const go = () => { if (d.isConnected) d.remove(); document.body.classList.remove("splashing"); };
+  document.body.classList.add("splashing");
+  d.addEventListener("pointerdown", go);
+  setTimeout(go, 1150);
+}
 function boot(data){
   if (data && data.screen){
     S.draft = Object.assign(freshDraft(), data.draft || {});
     S.draft.traits = (S.draft.traits || []).filter(k => TRAITS[k]);
     if (!COLORS[S.draft.color]) S.draft.color = "mor"; S.story = data.story || null; S.readOnly = !!data.readOnly;
     S.screen = data.screen === "story" && !S.story ? "home" : data.screen;
-  }
+  } else splash();
   render();
 }
 const hot = window.claude && window.claude.hot;
