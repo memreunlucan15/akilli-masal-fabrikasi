@@ -44,7 +44,7 @@ Ana sayfadaki 👪 düğmesi, yetişkinlere yönelik bir kontrol sorusundan sonr
 - **Masallar:** her masalda çocuğun seçimleri, kendi yazdığı fikirler, bulmaca sonuçları; çocuğa not bırakma.
 - **Kelimeler:** masallarda öğrenilen kelimelerin defteri.
 - **Birlikte:** birlikte okuma soruları ve "masal tohumu" (bir sonraki masalın konusu, karakterleri, mesajı).
-- **Ayarlar:** sesli mod için yaş, kendi fikir kutusu, mikrofon, bulmacalar, kaçınılacak konular, günlük masal sınırı ve masal saati.
+- **Ayarlar:** görünüm (varsayılan aydınlık, isteğe bağlı gece), sesli mod için yaş, kendi fikir kutusu, mikrofon, bulmacalar, kaçınılacak konular, günlük masal sınırı ve masal saati.
 
 **Ebeveynin kendi telefonundan takip:** Çocuğun cihazında Panel → Ayarlar → "Ebeveyn telefonuna bağla" bir kod ve QR üretir. Ebeveyn QR'ı telefon kamerasıyla okutur ya da panelde "Çocuk ekle" deyip kodu girer.
 Veriler cihazda AES-GCM ile şifrelenir ve [textdb.dev](https://textdb.dev) üzerinden aktarılır; aracı sunucu içeriği okuyamaz. Ses kaydı paylaşılmaz.

@@ -15,12 +15,6 @@
   --font-read:"Andika","Nunito",system-ui,sans-serif;
   --r-lg:24px; --r-md:18px;
 }
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#13132B; --surface:#1F1E42; --ink:#F2EFFF; --muted:#ADA8D8; --line:#363463;
-  --accent:#FF8C4A; --accent-deep:#B5501A; --accent-ink:#1B1030; --accent-soft:#3D2A3A;
-  --leaf:#4FD1B0; --leaf-soft:#173A36; --sun:#FFD248; --sun-soft:#3A3418; --sky:#8C9BFF;
-  --chip-on:#FFD248; --chip-on-ink:#1B1030; --danger:#FF6B74; --sil-bg:#CEC9F0; color-scheme:dark;
-}}
 :root[data-theme="dark"]{
   --bg:#13132B; --surface:#1F1E42; --ink:#F2EFFF; --muted:#ADA8D8; --line:#363463;
   --accent:#FF8C4A; --accent-deep:#B5501A; --accent-ink:#1B1030; --accent-soft:#3D2A3A;
@@ -317,7 +311,6 @@ body.kidui main{padding:0}
 .kid{--k1:#DCE4FF;--k2:#C3B4FF;position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;gap:10px;overflow:hidden;color:#221F45;
   padding:max(12px,env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) max(44px,calc(env(safe-area-inset-bottom,0px) + 32px)) max(14px,env(safe-area-inset-left,0px));
   background:linear-gradient(165deg,var(--k1),var(--k2));user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .khome{--k1:#2A2861;--k2:#4A3690} }
 :root[data-theme="dark"] .khome{--k1:#2A2861;--k2:#4A3690}
 .ktop{display:flex;align-items:center;gap:8px;flex:none}
 .kic{width:56px;height:56px;flex:none;border:0;border-radius:18px;background:rgba(255,255,255,.9);color:#221F45;font-size:1.55rem;line-height:1;display:grid;place-items:center;box-shadow:0 4px 0 rgba(34,31,69,.18);position:relative;padding:0}
@@ -662,6 +655,9 @@ const store = {
   get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch { return d; } },
   set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
+// Varsayılan aydınlık tema; ebeveyn isterse gece için karanlık görünümü açar (yalnızca bu cihaz).
+const setTheme = v => { store.set("masal-tema", v); if (v === "dark") document.documentElement.dataset.theme = "dark"; else delete document.documentElement.dataset.theme; };
+if (store.get("masal-tema", "light") === "dark") document.documentElement.dataset.theme = "dark";
 const LIB = "masal-kitapligi-v1";
 let toastT;
 function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => t.hidden = true, 4200); }
@@ -1287,7 +1283,7 @@ const PNT = {
     kidModeHint:"Sade ekranda baykuş Fısıltı her şeyi sesle anlatır ve sorar; çocuk konuşarak ya da büyük resimlere dokunarak seçer. Okuma gerekmez. Klasik ekran okuyabilen çocuklar içindir.",
     kidAge:"Yaş (sade ekran)", kidLang:"Masal dili", kidText:"Okuyan çocuklar masal ekranındaki Aa düğmesiyle yazıyı açabilir.",
     micInfo:"Mikrofon açıkken çocuğun cevabı, yazıya çevrilmesi için tarayıcının sağlayıcısına gider (Chrome'da Google, Safari'de Apple). Biz ses kaydı saklamayız. Kapalıyken çocuk yalnızca dokunarak seçer.",
-    setH:"Sınırlar ve ayarlar", freeIdea:"Kendi fikir kutusu", freeIdeaHint:"Kapalıyken çocuk yalnızca hazır seçeneklerle ilerler (3–5 yaş için önerilir).",
+    setH:"Sınırlar ve ayarlar", themeH:"Görünüm", themeLight:"Aydınlık", themeDark:"Gece (karanlık)", themeHint:"Gece görünümü yatmadan önce ekranın göz almasını azaltır. Yalnızca bu cihazda geçerlidir.", freeIdea:"Kendi fikir kutusu", freeIdeaHint:"Kapalıyken çocuk yalnızca hazır seçeneklerle ilerler (3–5 yaş için önerilir).",
     mic:"Mikrofon ile sesli komut", puzzles:"Bölüm aralarında bulmaca", on:"Açık", off:"Kapalı",
     avoid:"Kaçınılacak konular", avoidPh:"örneğin: köpekler, deniz", avoidHint:"Claude masal yazarken bu konulardan uzak durur.", save:"Kaydet",
     limit:"Günlük masal sınırı", unlimited:"Sınırsız", bedtime:"Masal saati bitişi", bedtimeOff:"Kapalı",
@@ -1349,7 +1345,7 @@ const PNT = {
     kidModeHint:"On the simple screen, Whisper the owl tells and asks everything out loud; your child answers by talking or by tapping big pictures. No reading needed. The classic screen is for children who can read.",
     kidAge:"Age (simple screen)", kidLang:"Story language", kidText:"Children who read can turn on the text with the Aa button on the story screen.",
     micInfo:"When the microphone is on, your child's answer goes to the browser's provider to be turned into text (Google in Chrome, Apple in Safari). We don't keep any recordings. When it's off, your child chooses by tapping.",
-    setH:"Limits and settings", freeIdea:"Own idea box", freeIdeaHint:"When off, your child moves on with the ready-made choices only (suggested for ages 3–5).",
+    setH:"Limits and settings", themeH:"Look", themeLight:"Light", themeDark:"Night (dark)", themeHint:"Night look makes the screen less bright before bed. Applies to this device only.", freeIdea:"Own idea box", freeIdeaHint:"When off, your child moves on with the ready-made choices only (suggested for ages 3–5).",
     mic:"Voice commands with microphone", puzzles:"Puzzles between chapters", on:"On", off:"Off",
     avoid:"Topics to avoid", avoidPh:"e.g. dogs, the sea", avoidHint:"Claude stays away from these topics when writing.", save:"Save",
     limit:"Daily story limit", unlimited:"No limit", bedtime:"Story time ends at", bedtimeOff:"Off",
@@ -1740,6 +1736,7 @@ function pTabAyarlar(d){
   </div>
   <div class="pcard"><h3>${t.setH}</h3>
     ${local ? "" : `<p class="hint">${t.remoteHint}</p>`}
+    ${local ? `<div class="section"><span class="label">${t.themeH}</span><div class="chips">${pChip("ptema", "light", store.get("masal-tema", "light") !== "dark", "☀️ " + t.themeLight)}${pChip("ptema", "dark", store.get("masal-tema", "light") === "dark", "🌙 " + t.themeDark)}</div><p class="hint">${t.themeHint}</p></div>` : ""}
     ${yn("freeIdea", t.freeIdea, t.freeIdeaHint)}${yn("mic", t.mic, t.micInfo)}${yn("puzzles", t.puzzles, PT().settingHint)}
     <div class="section"><label class="label" for="pavoid">${t.avoid}</label>
       <div class="field"><input id="pavoid" class="pin" maxlength="120" value="${esc(s.avoid || "")}" placeholder="${esc(t.avoidPh)}"><button class="btn ghost sm" data-act="pavoid">${t.save}</button></div>
@@ -1868,6 +1865,7 @@ const PARENT_ACT = {
   pavoid(){ pset("settings", {avoid:($("#pavoid").value || "").trim().slice(0, 120)}); },
   pbed(){ const v = $("#pbed").value; if (v) pset("settings", {bedtime:v}); },
   pbedoff(){ pset("settings", {bedtime:""}); },
+  ptema(b){ setTheme(b.dataset.v); render(); },
   ptheme(b){ const i = $("#seedTheme"); if (i) i.value = b.dataset.v; },
   pseed(){
     const theme = ($("#seedTheme").value || "").trim().slice(0, 60);
