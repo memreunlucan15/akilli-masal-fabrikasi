@@ -133,11 +133,11 @@ main.nobar{padding-bottom:48px}
 .qm{display:grid;place-items:center;width:min(64vw,270px);height:min(30vh,230px);border-radius:40px;border:4px solid var(--line);background:var(--surface);box-shadow:0 8px 0 var(--line);
   font-size:min(26vw,15vh);line-height:1;transition:transform .08s,box-shadow .08s;animation:qpop .45s cubic-bezier(.3,1.5,.6,1) both}
 .qm span{display:block;transform:translateY(2%)}
-.qm.fact{background:linear-gradient(160deg,#FFF6E4,#FFE2C2);border-color:#F6C893;box-shadow:0 8px 0 #E9AE6E}
+.qm.fact{background:linear-gradient(160deg,#EAF5FF,#CFE7FB);border-color:#94C6EE;box-shadow:0 8px 0 #6BA9DC}
 .qm.voice{background:linear-gradient(160deg,#F1ECFF,#DCD0FF);border-color:#B9A6F2;box-shadow:0 8px 0 #9C86E0;animation-delay:.08s}
 .qm .qowl{width:1.2em;height:1.2em}
 .qm:active{transform:translateY(5px);box-shadow:0 3px 0 var(--line)}
-.qm.fact:active{box-shadow:0 3px 0 #E9AE6E}.qm.voice:active{box-shadow:0 3px 0 #9C86E0}
+.qm.fact:active{box-shadow:0 3px 0 #6BA9DC}.qm.voice:active{box-shadow:0 3px 0 #9C86E0}
 body.splashing .qm{animation-delay:.9s}
 body.splashing .qm.voice{animation-delay:1s}
 @keyframes qpop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
@@ -160,6 +160,9 @@ body.splashing .qm.voice{animation-delay:1s}
 .mode-card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 .mode-card .em{flex:0 0 auto;display:grid;place-items:center;width:84px;height:84px;border-radius:22px;font-size:3rem;background:var(--bg)}
 .mode-card .em.owl svg{width:72px;height:72px}
+.mode-card.fact{background:linear-gradient(135deg,#2F86D8,#4FB3E6);border-color:#2674C2;box-shadow:0 5px 0 #1F62A6;color:#fff}
+.mode-card.fact .em{background:rgba(255,255,255,.2)}
+.mode-card.fact:active{box-shadow:0 2px 0 #1F62A6}.mode-card.voice:active{box-shadow:0 2px 0 #4A3BA8}
 .mode-card.voice{background:linear-gradient(135deg,#6C5BD4,#9B6FD8);border-color:#5B4BC0;box-shadow:0 5px 0 #4A3BA8;color:#fff}
 .mode-card.voice .em{background:rgba(255,255,255,.18)}
 .mode-card b{display:block;font-family:var(--font-display);font-size:1.45rem;margin-bottom:4px}
