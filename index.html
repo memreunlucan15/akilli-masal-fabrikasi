@@ -120,6 +120,13 @@ main.nobar{padding-bottom:48px}
 .mode-card.voice .em{background:rgba(255,255,255,.18)}
 .mode-card b{display:block;font-family:var(--font-display);font-size:1.45rem;margin-bottom:4px}
 .mode-card span span{display:block;font-size:1rem;line-height:1.35;opacity:.9}
+.nvbox{display:flex;flex-direction:column;gap:10px;border:2px dashed var(--line);border-radius:20px;padding:14px 16px;color:var(--muted);font-size:.98rem;line-height:1.4}
+.nvbox.ok{border-style:solid;color:var(--ink)}
+.nvbox p{margin:0}
+.nvbox .btn,.btn.nvdel{align-self:flex-start;min-height:44px;padding:8px 14px;font-size:1rem}
+.nvbar{height:12px;border-radius:8px;background:var(--line);overflow:hidden}
+.nvbar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.nvpct{font-weight:800;color:var(--ink)}
 .belt{position:relative;margin:14px -18px 0;height:92px;border-top:3px dashed var(--line);overflow:hidden}
 .belt-track{position:absolute;bottom:22px;display:flex;gap:28px;font-size:2.4rem;white-space:nowrap;animation:belt 18s linear infinite}
 .belt::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 26px);animation:roll 1.2s linear infinite}
@@ -543,6 +550,10 @@ const TXT = {
     newStory:"Yeni masal yap", modeH:"Nasıl oynamak istersin?", modeP:"İstediğin zaman geri dönüp öbürünü seçebilirsin.",
     mFactT:"Masal Fabrikası", mFactP:"Kahramanını kendin seç, masalı oku, bulmacaları çöz. Okuyabilen çocuklar için.",
     mVoiceT:"Sesli Mod", mVoiceP:"Baykuş Fısıltı her şeyi sesle anlatır ve sorar. Okuma gerekmez.", modes:"Mod seçimi",
+    nvP:mb => `Masalı da baykuşun doğal sesiyle dinlemek için sesi bir kez indir (yaklaşık ${mb} MB, Wi‑Fi önerilir). İndirmezsen masalı telefonun kendi sesi okur.`,
+    nvDl:"Doğal sesi indir", nvDling:"Doğal ses indiriliyor…", nvLoading:"Doğal ses hazırlanıyor…", nvReady:"Masallar baykuşun doğal sesiyle okunacak.",
+    nvErr:"Doğal ses indirilemedi. İnternet bağlantını kontrol edip tekrar dene.", nvSlow:"Bu cihaz doğal sesi yeterince hızlı üretemedi; masalı şimdilik telefonun kendi sesi okuyor.",
+    nvH:"Masalı okuyan ses", nvNat:"Doğal ses", nvDev:"Telefonun sesi", nvDel:mb => `İndirilen sesi sil (${mb} MB yer açar)`,
     shelf:"Masal kitaplığım", shelfEmpty:"Bitirdiğin masallar burada birikecek.",
     example:"Örnek masal", exampleTag:"Örnek", del:"Sil", delSure:"Emin misin? Sil", deleted:"Masal silindi.",
     parents:"Ebeveynler için",
@@ -586,6 +597,10 @@ const TXT = {
     modeH:"How would you like to play?", modeP:"You can come back and pick the other one any time.",
     mFactT:"Story Factory", mFactP:"Pick your hero, read the story, solve puzzles. For children who can read.",
     mVoiceT:"Voice Mode", mVoiceP:"Whisper the owl tells and asks everything out loud. No reading needed.", modes:"Choose mode",
+    nvP:mb => `To hear the story in the owl's natural voice too, download the voice once (about ${mb} MB, Wi‑Fi recommended). Otherwise the phone's own voice reads the story.`,
+    nvDl:"Download natural voice", nvDling:"Downloading natural voice…", nvLoading:"Getting the natural voice ready…", nvReady:"Stories will be read in the owl's natural voice.",
+    nvErr:"Couldn't download the natural voice. Check your connection and try again.", nvSlow:"This device couldn't make the natural voice fast enough, so the phone's own voice is reading for now.",
+    nvH:"Story voice", nvNat:"Natural voice", nvDev:"Phone's voice", nvDel:mb => `Delete downloaded voice (frees ${mb} MB)`,
     newStory:"Make a new story", shelf:"My story shelf", shelfEmpty:"The stories you finish will be kept here.",
     example:"Example story", exampleTag:"Example", del:"Delete", delSure:"Sure? Delete", deleted:"Story deleted.",
     parents:"For parents",
@@ -1703,11 +1718,21 @@ function pTabKatil(d){
       <div class="row2"><button class="btn sm" data-act="pseed">${t.seedSend}</button>${seed && !seed.usedAt ? `<button class="btn ghost sm" data-act="pseedclear">${t.seedClear}</button>` : ""}</div>
     </div>`;
 }
+function nvParent(){
+  const t = T(), who = store.get("masal-anlatici", "dogal"), have = !["none", "error", "dl"].includes(NV.state);
+  const chip = (v, label) => `<button class="chip" data-act="nvwho" data-v="${v}" aria-pressed="${who === v}">${label}</button>`;
+  return `<div class="section"><span class="label">${t.nvH}</span>
+    ${have ? `<div class="chips">${chip("dogal", "🎧 " + t.nvNat)}${chip("cihaz", "📱 " + t.nvDev)}</div>` : ""}
+    ${nvBox()}
+    ${have ? `<button class="btn ghost sm nvdel" data-act="nvdel">${t.nvDel(NV_MB)}</button>` : ""}
+  </div>`;
+}
 function pTabAyarlar(d){
   const t = PN(), s = d.settings, local = d.local;
   const yn = (k, label, hint = "") => `<div class="section"><span class="label">${label}</span><div class="chips">${pChip("pset", k + ":1", s[k] !== false, t.on)}${pChip("pset", k + ":0", s[k] === false, t.off)}</div>${hint ? `<p class="hint">${hint}</p>` : ""}</div>`;
   const ka = s.kidAge || "3-5";
   let html = `<div class="pcard"><h3>${t.kidH}</h3>
+    ${local && nvCan() ? nvParent() : ""}
     <div class="section"><span class="label">${t.kidAge}</span><div class="chips">${Object.keys(AGES).map(k => pChip("pset", "kidAge:" + k, ka === k, AGES[k][S.lang].label)).join("")}</div><p class="hint">${t.kidText}</p></div>
     ${local ? `<div class="section"><span class="label">${t.kidLang}</span><div class="chips">${pChip("lang", "tr", S.lang === "tr", "Türkçe")}${pChip("lang", "en", S.lang === "en", "English")}</div></div>` : ""}
   </div>
@@ -2234,16 +2259,17 @@ function kPrefetch(texts, lang){
 function say(text, o = {}){
   text = String(text || "").replace(/\s+/g, " ").trim();
   if (K.clipEnd) K.clipEnd();
+  if (o.narr && K.audio && nvOn()) return sayNatural(text, o);
   const src = !o.narr && K.audio ? kClip(text, o.lang || L()) : "";
   return src ? sayClip(text, src, o) : sayTTS(text, o);
 }
 function sayClip(text, src, o){
-  const g = K.gen, id = ++K.sayId, a = K.audio;
-  K.cap = text; kCap();
+  const g = K.gen, id = ++K.sayId, a = K.audio, at = o.at || 0;
+  K.cap = o.full || text; kCap();
   return new Promise(res => {
     let over = false, safe = null; K.inSay++;
     const arm = () => { clearTimeout(safe); safe = setTimeout(() => done(false), 30000); };
-    const done = fallback => {
+    const done = (fallback, why) => {
       if (over) return; over = true; clearTimeout(safe);
       a.onended = a.onerror = a.ontimeupdate = null;
       if (K.fin === intr) K.fin = null;
@@ -2251,20 +2277,20 @@ function sayClip(text, src, o){
       K.inSay = Math.max(0, K.inSay - 1);
       if (fallback && g === K.gen && id === K.sayId){ sayTTS(text, o).then(res); return; }
       if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); }
-      res();
+      res(why || "end");
     };
     const play = () => { kOwl("talk"); arm(); const p = a.play(); if (p && p.catch) p.catch(e => { if (!e || e.name !== "AbortError") done(true); }); };
     const intr = () => {
       if (over) return;
-      if (g !== K.gen || id !== K.sayId || K.cut){ K.cut = false; try { a.pause(); } catch {} return done(false); }
+      if (g !== K.gen || id !== K.sayId || K.cut){ K.cut = false; try { a.pause(); } catch {} return done(false, "cut"); }
       if (K.paused){ try { a.pause(); } catch {} clearTimeout(safe); kOwl("idle"); K.onResume = () => { if (!over) play(); }; return; }
       if (K.again){ K.again = false; try { a.currentTime = 0; } catch {} play(); }
     };
-    const stop = () => { try { a.pause(); } catch {} done(false); };
+    const stop = () => { try { a.pause(); } catch {} done(false, "cut"); };
     intr.keep = true; K.fin = intr; K.clipEnd = stop;
     a.onended = () => done(false);
     a.onerror = () => done(true);
-    a.ontimeupdate = () => { if (a.duration) kWord(Math.floor(text.length * a.currentTime / a.duration)); };
+    a.ontimeupdate = () => { if (a.duration) kWord(at + Math.floor(text.length * a.currentTime / a.duration)); };
     a.src = src;
     if (K.paused) intr(); else play();
   });
@@ -2278,10 +2304,10 @@ function sayTTS(text, o = {}){
     const age = S.story ? S.story.hero.age : (S.parent.kidAge || "3-5");
     const can = !!(synth && window.SpeechSynthesisUtterance);
     let i = 0, over = false; K.inSay++;
-    const end = () => { if (over) return; over = true; K.inSay = Math.max(0, K.inSay - 1); if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); } res(); };
+    const end = why => { if (over) return; over = true; K.inSay = Math.max(0, K.inSay - 1); if (id === K.sayId){ kOwl(K.listening ? "listen" : "idle"); kWord(-1); } res(why || "end"); };
     const next = () => {
-      if (g !== K.gen || id !== K.sayId) return end();
-      if (K.cut){ K.cut = false; return end(); }
+      if (g !== K.gen || id !== K.sayId) return end("cut");
+      if (K.cut){ K.cut = false; return end("cut"); }
       if (K.again){ K.again = false; i = 0; }
       if (K.paused){ kOwl("idle"); K.onResume = next; return; }
       if (i >= parts.length) return end();
@@ -2302,6 +2328,167 @@ function sayTTS(text, o = {}){
     if (can && (synth.speaking || synth.pending)) synth.cancel();
     next();
   });
+}
+/* Doğal masal sesi. Baykuşun kayıtlarını üreten Supertonic 3 modeli, küçültülmüş (int8, ~110 MB) haliyle
+   tarayıcıda çalışır (onnxruntime-web, ayrı bir işçide). Ebeveyn bir kez indirir; dosyalar Cache Storage'da
+   kalır, masal metni cihazda seslendirilir, hiçbir yere gönderilmez. Yetişemeyen cihazda telefonun sesi okur. */
+const NV_ORT = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/";
+const NV_DIR = "ses/model/", NV_CACHE = "masal-dogal-ses-v1", NV_STEPS = 6;
+const NV_PARTS = [["tts.json", 8253], ["unicode_indexer.json", 277676], ["F2.json", 292423], ["duration_predictor.onnx", 2757255],
+  ["text_encoder.onnx", 16207224], ["vector_estimator.onnx", 65447296], ["vocoder.onnx", 25819142]];
+const NV_MB = Math.round(NV_PARTS.reduce((a, p) => a + p[1], 0) / 1e6);
+const NV = {state:store.get("masal-dogal-ses", false) ? "saved" : "none", prog:0, S:null, memo:new Map(), chain:Promise.resolve(), rtf:0, n:0, slow:false};
+const nvCan = () => !!(window.caches && window.WebAssembly && window.Worker && window.fetch);
+const nvOn = () => NV.state === "ready" && !NV.slow && store.get("masal-anlatici", "dogal") === "dogal";
+function nvUI(){ if ((S.screen === "home" && !S.mode) || S.screen === "parent") render(); }
+function nvProg(){
+  document.querySelectorAll(".nvbar i").forEach(x => x.style.width = NV.prog + "%");
+  document.querySelectorAll(".nvpct").forEach(x => x.textContent = "%" + NV.prog);
+}
+function nvScript(){
+  if (window.ort) return Promise.resolve();
+  return NV.scriptP || (NV.scriptP = new Promise((res, rej) => {
+    const sc = document.createElement("script"); sc.src = NV_ORT + "ort.wasm.min.js"; sc.crossOrigin = "anonymous";
+    sc.onload = res; sc.onerror = () => { NV.scriptP = null; rej(new Error("ort")); }; document.head.appendChild(sc);
+  }));
+}
+async function nvDownload(){
+  if (!nvCan() || ["dl", "loading", "ready"].includes(NV.state)) return;
+  NV.state = "dl"; NV.prog = 0; nvUI();
+  try {
+    const c = await caches.open(NV_CACHE), total = NV_PARTS.reduce((a, p) => a + p[1], 0); let got = 0;
+    for (const [f, size] of NV_PARTS){
+      if (await c.match(NV_DIR + f)){ got += size; continue; }
+      const r = await fetch(NV_DIR + f, {cache:"no-store"}); if (!r.ok) throw new Error(f);
+      let blob;
+      if (r.body && r.body.getReader){
+        const rd = r.body.getReader(), parts = [];
+        for (;;){
+          const {done, value} = await rd.read(); if (done) break;
+          parts.push(value); got += value.length;
+          const pc = Math.min(99, Math.floor(got * 100 / total)); if (pc !== NV.prog){ NV.prog = pc; nvProg(); }
+        }
+        blob = new Blob(parts);
+      } else { blob = await r.blob(); got += size; NV.prog = Math.min(99, Math.floor(got * 100 / total)); nvProg(); }
+      await c.put(NV_DIR + f, new Response(blob));
+    }
+    store.set("masal-dogal-ses", true); NV.prog = 100; NV.state = "saved";
+    await nvLoad();
+  } catch (e){ console.warn("doğal ses indirilemedi", e); NV.state = "error"; nvUI(); }
+}
+function nvLoad(){
+  if (NV.S) return Promise.resolve();
+  if (NV.loadP) return NV.loadP;
+  NV.state = "loading"; nvUI();
+  return NV.loadP = (async () => {
+    try {
+      await nvScript();
+      const ort = window.ort; ort.env.wasm.wasmPaths = NV_ORT; ort.env.wasm.proxy = true; ort.env.wasm.numThreads = 1;
+      const c = await caches.open(NV_CACHE);
+      const get = async f => { const r = await c.match(NV_DIR + f); if (!r) throw new Error("eksik: " + f); return r; };
+      NV.cfg = await (await get("tts.json")).json(); NV.idx = await (await get("unicode_indexer.json")).json();
+      const sty = await (await get("F2.json")).json();
+      NV.ttl = [Float32Array.from(sty.style_ttl.data.flat(Infinity)), sty.style_ttl.dims];
+      NV.dp = [Float32Array.from(sty.style_dp.data.flat(Infinity)), sty.style_dp.dims];
+      const S2 = {};
+      for (const n of ["duration_predictor", "text_encoder", "vector_estimator", "vocoder"])
+        S2[n] = await ort.InferenceSession.create(new Uint8Array(await (await get(n + ".onnx")).arrayBuffer()), {executionProviders:["wasm"], graphOptimizationLevel:"all"});
+      NV.S = S2; NV.state = "ready";
+      NV.chain = NV.chain.then(() => nvSynth("Merhaba.", "tr")).then(u => u && URL.revokeObjectURL(u)).catch(() => {}); // ilk çalıştırma yavaş: ısınma
+    } catch (e){
+      console.warn("doğal ses açılamadı", e); NV.loadP = null;
+      NV.state = /eksik/.test(e && e.message) ? "none" : "error"; if (NV.state === "none") store.set("masal-dogal-ses", false);
+    }
+    nvUI();
+  })();
+}
+async function nvDelete(){
+  try { if (NV.S) for (const k in NV.S) await NV.S[k].release(); } catch {}
+  try { await caches.delete(NV_CACHE); } catch {}
+  NV.memo.forEach(p => p.then(u => u && URL.revokeObjectURL(u)));
+  Object.assign(NV, {state:"none", prog:0, S:null, loadP:null, memo:new Map(), chain:Promise.resolve(), rtf:0, n:0, slow:false});
+  store.set("masal-dogal-ses", false); nvUI();
+}
+async function nvSynth(text, lang){
+  const ort = window.ort, S2 = NV.S, cfg = NV.cfg, idx = NV.idx;
+  const T2 = (d, dims, type) => new ort.Tensor(type || "float32", d, dims), ones = n => new Float32Array(n).fill(1);
+  let t = text.normalize("NFKD").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{FE0F}]/gu, "").replace(/[“”«»]/g, '"').replace(/[‘’´`]/g, "'")
+    .replace(/[–—‑]/g, "-").replace(/[\[\]|/#_]/g, " ").replace(/\s+/g, " ").trim();
+  if (!t) return null;
+  if (!/[.!?;:,'")\]…]$/.test(t)) t += ".";
+  t = `<${lang}>${t}</${lang}>`;
+  const ids = BigInt64Array.from([...t], ch => { const c = ch.codePointAt(0); return BigInt(c < idx.length ? idx[c] : -1); }), N = ids.length;
+  const idT = () => T2(ids.slice(), [1, N], "int64"), mT = () => T2(ones(N), [1, 1, N]);
+  const ttl = () => T2(NV.ttl[0].slice(), NV.ttl[1]), dp = () => T2(NV.dp[0].slice(), NV.dp[1]);
+  const t0 = performance.now();
+  const dur = (await S2.duration_predictor.run({text_ids:idT(), style_dp:dp(), text_mask:mT()})).duration.data[0] / 0.92;
+  const emb = (await S2.text_encoder.run({text_ids:idT(), style_ttl:ttl(), text_mask:mT()})).text_emb;
+  const sr = cfg.ae.sample_rate, cs = cfg.ae.base_chunk_size * cfg.ttl.chunk_compress_factor, C = cfg.ttl.latent_dim * cfg.ttl.chunk_compress_factor;
+  const wl = Math.max(1, Math.floor(dur * sr)), Lt = Math.max(1, Math.ceil(wl / cs));
+  let x = new Float32Array(C * Lt);
+  for (let i = 0; i < x.length; i++){ const u = Math.max(1e-4, Math.random()), v = Math.random(); x[i] = Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+  for (let s = 0; s < NV_STEPS; s++){
+    x = (await S2.vector_estimator.run({noisy_latent:T2(x, [1, C, Lt]), text_emb:T2(emb.data.slice(), emb.dims), style_ttl:ttl(),
+      latent_mask:T2(ones(Lt), [1, 1, Lt]), text_mask:mT(), current_step:T2(new Float32Array([s]), [1]), total_step:T2(new Float32Array([NV_STEPS]), [1])})).denoised_latent.data;
+  }
+  const w = (await S2.vocoder.run({latent:T2(x, [1, C, Lt])})).wav_tts.data.slice(0, wl);
+  const rt = (performance.now() - t0) / 1000 / (wl / sr);
+  NV.n++; if (NV.n > 1){ NV.rtf = NV.n === 2 ? rt : NV.rtf * .6 + rt * .4; if (NV.n >= 4 && NV.rtf > 1.15) NV.slow = true; }
+  return nvWav(nvTidy(w, sr), sr);
+}
+function nvTidy(w, sr){
+  let a = 0, b = w.length - 1; while (a < b && Math.abs(w[a]) < .01) a++; while (b > a && Math.abs(w[b]) < .01) b--;
+  const pad = Math.floor(.06 * sr); w = w.slice(Math.max(0, a - pad), Math.min(w.length, b + pad));
+  let ss = 0, pk = 0; for (const v of w){ ss += v * v; pk = Math.max(pk, Math.abs(v)); }
+  const k = Math.min(.1 / (Math.sqrt(ss / Math.max(1, w.length)) || 1e-6), .95 / (pk || 1e-6));
+  return w.map(v => v * k);
+}
+function nvWav(w, sr){
+  const n = w.length, b = new ArrayBuffer(44 + n * 2), v = new DataView(b), s = (o, x) => [...x].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  s(0, "RIFF"); v.setUint32(4, 36 + n * 2, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); s(36, "data"); v.setUint32(40, n * 2, true);
+  for (let i = 0; i < n; i++) v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, w[i])) * 32767, true);
+  return URL.createObjectURL(new Blob([b], {type:"audio/wav"}));
+}
+// Cümleler sırayla tek kuyrukta üretilir; anlatım bir cümleyi okurken sıradakiler hazırlanır.
+function nvGet(text, lang){
+  const k = lang + "|" + text;
+  if (NV.memo.has(k)) return NV.memo.get(k);
+  const p = NV.chain = NV.chain.then(() => NV.S && !NV.slow ? nvSynth(text, lang) : null).catch(e => { console.warn("doğal ses", e); return null; });
+  NV.memo.set(k, p);
+  if (NV.memo.size > 60){ const [k0, p0] = NV.memo.entries().next().value; NV.memo.delete(k0); p0.then(u => u && setTimeout(() => URL.revokeObjectURL(u), 60000)); }
+  return p;
+}
+function nvPrefetch(texts, lang){ if (nvOn()) texts.filter(Boolean).forEach(x => kSplit(String(x).replace(/\s+/g, " ").trim()).forEach(p => nvGet(p.t, lang))); }
+async function sayNatural(text, o){
+  const lang = o.lang || L(), parts = kSplit(text), g = K.gen;
+  parts.forEach(p => nvGet(p.t, lang));
+  K.inSay++;
+  try {
+    for (const p of parts){
+      let url = null, ok = false; const t0 = Date.now();
+      nvGet(p.t, lang).then(u => { url = u; ok = true; });
+      K.cap = text; kCap();
+      while (!ok){
+        await new Promise(r => setTimeout(r, 80));
+        if (g !== K.gen) return "cut";
+        if (K.cut){ K.cut = false; return "cut"; }
+        if (!K.paused && Date.now() - t0 > 400 && K.owl !== "think") kOwl("think");
+        if (!K.paused && Date.now() - t0 > 8000) break;
+      }
+      if (g !== K.gen) return "cut";
+      const r = url && !NV.slow ? await sayClip(p.t, url, {...o, full:text, at:p.at}) : await sayTTS(p.t, o);
+      if (r === "cut" || g !== K.gen) return "cut";
+    }
+    return "end";
+  } finally { K.inSay = Math.max(0, K.inSay - 1); }
+}
+function nvBox(){
+  if (!nvCan()) return "";
+  const t = T();
+  if (NV.state === "dl") return `<div class="nvbox"><p>${t.nvDling}</p><div class="nvbar"><i style="width:${NV.prog}%"></i></div><span class="nvpct">%${NV.prog}</span></div>`;
+  if (NV.state === "none" || NV.state === "error") return `<div class="nvbox"><p>🎧 ${NV.state === "error" ? t.nvErr : t.nvP(NV_MB)}</p><button class="btn ghost sm" data-act="nvdl">${t.nvDl}</button></div>`;
+  return `<div class="nvbox ok"><p>✓ ${NV.slow ? t.nvSlow : NV.state === "loading" ? t.nvLoading : t.nvReady}</p></div>`;
 }
 function kHush(){ try { if (synth) synth.cancel(); } catch {} const f = K.fin; if (f){ if (!f.keep) K.fin = null; setTimeout(f, 0); } }
 function kChime(){
@@ -2539,6 +2726,7 @@ async function kStory(g){
 async function kPlayChapter(g, st, ch, i){
   const t = KT[st.lang];
   K.mode = "narrate"; K.ci = i; K.scene = 0; K.opts = []; K.more = false; render();
+  nvPrefetch([ch.cause, ...kScenes(ch.text)], st.lang);
   if (ch.cause){ await say(ch.cause, {narr:true}); kAlive(g); }
   const parts = kScenes(ch.text);
   for (let s = 0; s < parts.length; s++){ K.scene = s; K.mode = "narrate"; render(); await say(parts[s], {narr:true}); kAlive(g); }
@@ -2997,7 +3185,10 @@ const A = {
   }
 };
 Object.assign(A, PZ_ACT, PARENT_ACT, KID_ACT, {
-  mode(b){ S.mode = b.dataset.v; if (S.mode === "sesli") kUnlock(); A.home(); },
+  mode(b){ S.mode = b.dataset.v; if (S.mode === "sesli"){ kUnlock(); if (NV.state === "saved") nvLoad(); } A.home(); },
+  nvdl(){ nvDownload(); },
+  nvdel(){ nvDelete(); },
+  nvwho(b){ store.set("masal-anlatici", b.dataset.v); if (b.dataset.v === "dogal" && NV.state === "saved") nvLoad(); render(); },
   modes(){ S.mode = null; A.home(); }
 });
 Object.assign(V, PARENT_VIEWS);
@@ -3008,6 +3199,7 @@ function modeHome(){
     <div class="lead"><h1>${t.modeH}</h1><p>${t.modeP}</p></div>
     <button class="mode-card fact" data-act="mode" data-v="masal"><span class="em" aria-hidden="true">📖</span><span><b>${t.mFactT}</b><span>${t.mFactP}</span></span></button>
     <button class="mode-card voice" data-act="mode" data-v="sesli"><span class="em owl" aria-hidden="true">${OWL_SVG}</span><span><b>${t.mVoiceT}</b><span>${t.mVoiceP}</span></span></button>
+    ${nvBox()}
   </div>`;
 }
 V.home = () => !S.mode ? modeHome() : kidUI() ? kidHome() : classicHome();

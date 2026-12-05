@@ -26,7 +26,8 @@ Masal Fabrikası'nda **🔀 Mod seçimi** düğmesi, Sesli Mod'da sol üstteki *
 - Masal sahne sahne anlatılır; kaydırma ve yazı yoktur. Okuyan çocuklar **Aa** düğmesiyle yazıyı açabilir, okunan kelime vurgulanır.
 - Cevap anlaşılmazsa baykuş seçenekleri tek tek sayar, sonra dokunmayı önerir, en sonunda kendisi seçer. Masal hiçbir zaman durmaz.
 - Mikrofon yalnızca çocuğun sırası geldiğinde açılır. Ses kaydı saklanmaz.
-- Fısıltı'nın sabit cümleleri Türkçe ve İngilizce, aynı doğal yapay sesle önceden seslendirildi (Supertonic 3). İsim içeren masal metni cihazın kendi sesiyle okunur.
+- Fısıltı'nın sabit cümleleri Türkçe ve İngilizce, aynı doğal yapay sesle önceden seslendirildi (Supertonic 3).
+- **Doğal masal sesi:** masal metni de aynı sesle okunabilir. Mod seçim ekranındaki **Doğal sesi indir** düğmesiyle model bir kez indirilir (yaklaşık 111 MB, Wi‑Fi önerilir). Ses telefonun içinde üretilir, metin hiçbir yere gönderilmez. İndirilmezse ya da cihaz yeterince hızlı değilse masalı telefonun kendi sesi okur. Ebeveyn panelinde **Ayarlar → Sesli mod → Masalı okuyan ses** bölümünden sesler arasında geçilebilir ya da indirilen ses silinebilir.
 - Ebeveyn panelinde **Ayarlar → Sesli mod** bölümünden yaş ve masal dili seçilebilir.
 
 ## Kazanımlar
@@ -67,3 +68,9 @@ python tools/seslendir.py --ses F2
 ```
 
 Yalnızca yeni cümleler seslendirilir; kullanılmayan kayıtlar silinir.
+
+Masal anlatımındaki doğal ses modeli `docs/ses/model/` klasöründedir. Supertonic 3 modelinin (OpenRAIL-M lisansı, aynı klasörde) tarayıcı için küçültülmüş halidir. Yeniden üretmek için (`pip install supertonic onnx onnxruntime numpy` gerekir):
+
+```sh
+python tools/model_kucult.py
+```
