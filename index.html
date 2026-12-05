@@ -3117,7 +3117,7 @@ function renderHead(){
     : S.fromPanel ? `<button class="btn ghost sm" data-act="backpanel">${PN().backPanel}</button>`
     : `<button class="btn ghost sm" data-act="shelf">${t.shelfBtn}</button>`;
   $("#head").innerHTML = `<div class="topbar">
-      <button class="brand" data-act="home" aria-label="${t.home}"><span class="gear spin" aria-hidden="true">⚙️</span>${quick ? "" : t.brand}</button>
+      <button class="brand" data-act="home" aria-label="${t.home}"><span class="gear spin" aria-hidden="true">⚙️</span>${t.brand}</button>
       <div class="top-actions">${mode}${right}</div>
     </div>` + (idx >= 0 && !S.readOnly ? `<div class="steps" aria-label="${t.stepOf(idx + 1)}">${t.steps.map((s, i) =>
       `<div class="step ${i === idx ? "on" : i < idx ? "done" : ""}"><i></i>${i + 1}. ${s}</div>`).join("")}</div>` : "");
