@@ -31,7 +31,30 @@ button{cursor:pointer}
 h1,h2,h3{font-family:var(--font-display);line-height:1.1;margin:0;text-wrap:balance}
 
 .wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg)}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+main{position:relative;z-index:1}
+/* Arka plan: yavaşça süzülen bulutlar ve yer yer parlayan küçük yıldızlar. Soluk ve yavaş; dikkat dağıtmasın. */
+body{background:radial-gradient(60vmax 50vmax at 100% 0%,var(--deco-a),transparent 70%),radial-gradient(55vmax 45vmax at 0% 100%,var(--deco-b),transparent 70%),var(--bg);background-attachment:fixed}
+:root{--deco-a:rgba(255,190,140,.22);--deco-b:rgba(120,210,180,.18);--cloud:#FFFFFF;--cloud-o:.75;--star:#FFC928}
+:root[data-theme="dark"]{--deco-a:rgba(255,140,74,.10);--deco-b:rgba(79,209,176,.08);--cloud:#B9B4F0;--cloud-o:.08;--star:#FFD248}
+#deco{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+#deco i{position:absolute;display:block}
+#deco svg{display:block;width:100%;height:100%}
+#deco .cl{left:0;width:var(--w);fill:var(--cloud);opacity:var(--cloud-o);animation:drift var(--t) linear infinite;animation-delay:var(--d)}
+#deco .c1{top:15%;--w:150px;--t:95s;--d:-30s}
+#deco .c2{top:46%;--w:110px;--t:130s;--d:-85s}
+#deco .c3{top:78%;--w:180px;--t:115s;--d:-10s}
+@keyframes drift{from{transform:translateX(-220px)}to{transform:translateX(calc(100vw + 40px))}}
+#deco .st{width:var(--s);height:var(--s);fill:var(--star);opacity:0;animation:twinkle var(--t) ease-in-out infinite;animation-delay:var(--d)}
+#deco .s1{top:16%;left:8%;--s:18px;--t:5.5s;--d:0s}
+#deco .s2{top:28%;left:88%;--s:15px;--t:6.5s;--d:-2s}
+#deco .s3{top:58%;left:5%;--s:14px;--t:7s;--d:-4.5s}
+#deco .s4{top:66%;left:92%;--s:20px;--t:6s;--d:-1s}
+#deco .s5{top:88%;left:22%;--s:13px;--t:8s;--d:-3s}
+#deco .s6{top:6%;left:58%;--s:12px;--t:7.5s;--d:-5.5s}
+#deco .s7{top:38%;left:50%;--s:11px;--t:9s;--d:-6s}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:.85;transform:scale(1) rotate(45deg)}}
+@media (prefers-reduced-motion: reduce){ #deco .st{opacity:.5} }
 .topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
 .brand{display:flex;align-items:center;gap:8px;background:none;border:0;padding:4px 0;font-family:var(--font-display);font-weight:800;font-size:1.15rem;white-space:nowrap;min-width:0}
 @media (max-width:420px){ .top-actions .pill{display:none} }
@@ -106,15 +129,20 @@ main.nobar{padding-bottom:48px}
 .factory-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .factory-acts .btn.sm{min-height:44px;padding:8px 14px;font-size:1rem}
 .modes{gap:16px}
+/* Ayrıntılı mod ekranında doğal ses kutusu ekranın altına yapışık ve ortalı */
+.modes{padding-bottom:110px}
+.modes .nvbox{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(608px,calc(100% - 32px));z-index:4;align-items:center;text-align:center;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.modes .nvbox .btn{align-self:center}
+.modes .nvbox .nvbar{align-self:stretch}
 .qmodes{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(16px,4vh,30px);min-height:calc(100dvh - 120px);padding-bottom:4vh}
 .qm{display:grid;place-items:center;width:min(64vw,270px);height:min(30vh,230px);border-radius:40px;border:4px solid var(--line);background:var(--surface);box-shadow:0 8px 0 var(--line);
   font-size:min(26vw,15vh);line-height:1;transition:transform .08s,box-shadow .08s;animation:qpop .45s cubic-bezier(.3,1.5,.6,1) both}
 .qm span{display:block;transform:translateY(2%)}
-.qm.fact{background:linear-gradient(160deg,#FFF6E4,#FFE2C2);border-color:#F6C893;box-shadow:0 8px 0 #E9AE6E}
+.qm.fact{background:linear-gradient(160deg,#EAF5FF,#CFE7FB);border-color:#94C6EE;box-shadow:0 8px 0 #6BA9DC}
 .qm.voice{background:linear-gradient(160deg,#F1ECFF,#DCD0FF);border-color:#B9A6F2;box-shadow:0 8px 0 #9C86E0;animation-delay:.08s}
 .qm .qowl{width:1.2em;height:1.2em}
 .qm:active{transform:translateY(5px);box-shadow:0 3px 0 var(--line)}
-.qm.fact:active{box-shadow:0 3px 0 #E9AE6E}.qm.voice:active{box-shadow:0 3px 0 #9C86E0}
+.qm.fact:active{box-shadow:0 3px 0 #6BA9DC}.qm.voice:active{box-shadow:0 3px 0 #9C86E0}
 body.splashing .qm{animation-delay:.9s}
 body.splashing .qm.voice{animation-delay:1s}
 @keyframes qpop{0%{transform:scale(.4);opacity:0}100%{transform:none;opacity:1}}
@@ -137,6 +165,9 @@ body.splashing .qm.voice{animation-delay:1s}
 .mode-card:active{transform:translateY(3px);box-shadow:0 2px 0 var(--line)}
 .mode-card .em{flex:0 0 auto;display:grid;place-items:center;width:84px;height:84px;border-radius:22px;font-size:3rem;background:var(--bg)}
 .mode-card .em.owl svg{width:72px;height:72px}
+.mode-card.fact{background:linear-gradient(135deg,#2F86D8,#4FB3E6);border-color:#2674C2;box-shadow:0 5px 0 #1F62A6;color:#fff}
+.mode-card.fact .em{background:rgba(255,255,255,.2)}
+.mode-card.fact:active{box-shadow:0 2px 0 #1F62A6}.mode-card.voice:active{box-shadow:0 2px 0 #4A3BA8}
 .mode-card.voice{background:linear-gradient(135deg,#6C5BD4,#9B6FD8);border-color:#5B4BC0;box-shadow:0 5px 0 #4A3BA8;color:#fff}
 .mode-card.voice .em{background:rgba(255,255,255,.18)}
 .mode-card b{display:block;font-family:var(--font-display);font-size:1.45rem;margin-bottom:4px}
@@ -372,6 +403,12 @@ body.kidui main{padding:0}
 .kscene .hero{position:relative;animation:bob 3.4s ease-in-out infinite}
 .kscene .prop{position:relative;font-size:.55em;animation:bob 2.6s ease-in-out infinite reverse}
 .kscene.small{font-size:min(24vw,15vh)}
+.kscene .hero,.kscene .prop{touch-action:none;cursor:grab;-webkit-user-drag:none}
+.kscene .drag{cursor:grabbing;scale:1.15;z-index:3;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
+.kscene .back{transition:translate .6s cubic-bezier(.34,1.56,.64,1),scale .3s}
+.kowl.track .pupils{transition:transform .08s}
+.kpat{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 92px);z-index:-1;pointer-events:none;background-size:92px 104px;opacity:.5;animation:kpat 7s linear infinite}
+@keyframes kpat{to{transform:translateX(-92px)}}
 .kscene.think{font-size:min(18vw,12vh);gap:2px}
 .kstars{font-size:1.8rem;letter-spacing:2px}
 .kcap{max-width:34ch;max-height:26vh;overflow:auto;background:rgba(255,255,255,.93);border-radius:18px;padding:10px 14px;font-family:var(--font-read);font-size:1.2rem;line-height:1.5;color:#221F45;text-align:center}
@@ -413,6 +450,7 @@ body.kidui main{padding:0}
 }
 </style>
 
+<div id="deco" aria-hidden="true"><i class="cl c1"><svg viewBox="0 0 120 56"><path d="M22 52a20 20 0 0 1-2-40 26 26 0 0 1 48-4 18 18 0 0 1 30 10 17 17 0 0 1 2 34Z"/></svg></i><i class="cl c2"><svg viewBox="0 0 120 56"><path d="M22 52a20 20 0 0 1-2-40 26 26 0 0 1 48-4 18 18 0 0 1 30 10 17 17 0 0 1 2 34Z"/></svg></i><i class="cl c3"><svg viewBox="0 0 120 56"><path d="M22 52a20 20 0 0 1-2-40 26 26 0 0 1 48-4 18 18 0 0 1 30 10 17 17 0 0 1 2 34Z"/></svg></i><i class="st s1"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s2"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s3"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s4"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s5"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s6"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i><i class="st s7"><svg viewBox="0 0 20 20"><path d="M10 0C11 6 14 9 20 10 14 11 11 14 10 20 9 14 6 11 0 10 6 9 9 6 10 0Z"/></svg></i></div>
 <header class="top"><div class="wrap" id="head"></div></header>
 <main class="wrap" id="main"></main>
 <div class="bar" id="bar" hidden><div class="wrap" id="barIn"></div></div>
@@ -569,7 +607,7 @@ const TXT = {
     pillAI:"Claude yazıyor", pillOff:"Hazır motor", steps:["Kahraman","Özellikler","Dünya","Masal"], stepOf:(i) => `Adım ${i} / 4`,
     eyebrow:"İnteraktif hikâye oluşturma", h1:"Akıllı Masal <span>Fabrikası</span>",
     intro:"Kahramanını seç, ona isim ve süper güç ver. Masalın nasıl devam edeceğine sen karar ver.",
-    newStory:"Yeni masal yap", modeH:"Nasıl oynamak istersin?", modeP:"İstediğin zaman geri dönüp öbürünü seçebilirsin.",
+    newStory:"Yeni masal yap", modeH:"Nasıl oynamak istersin?",
     mFactT:"Masal Fabrikası", mFactP:"Kahramanını kendin seç, masalı oku, bulmacaları çöz. Okuyabilen çocuklar için.",
     mVoiceT:"Sesli Mod", mVoiceP:"Baykuş Fısıltı her şeyi sesle anlatır ve sorar. Okuma gerekmez.", modes:"Mod seçimi",
     nvP:mb => `Masalı da baykuşun doğal sesiyle dinlemek için sesi bir kez indir (yaklaşık ${mb} MB, Wi‑Fi önerilir). İndirmezsen masalı telefonun kendi sesi okur.`,
@@ -616,7 +654,7 @@ const TXT = {
     pillAI:"Claude writes", pillOff:"Offline engine", steps:["Hero","Details","World","Story"], stepOf:(i) => `Step ${i} of 4`,
     eyebrow:"Interactive story maker", h1:"Smart Story <span>Factory</span>",
     intro:"Pick your hero, give them a name and a superpower. You decide what happens next in the story.",
-    modeH:"How would you like to play?", modeP:"You can come back and pick the other one any time.",
+    modeH:"How would you like to play?",
     mFactT:"Story Factory", mFactP:"Pick your hero, read the story, solve puzzles. For children who can read.",
     mVoiceT:"Voice Mode", mVoiceP:"Whisper the owl tells and asks everything out loud. No reading needed.", modes:"Choose mode",
     nvP:mb => `To hear the story in the owl's natural voice too, download the voice once (about ${mb} MB, Wi‑Fi recommended). Otherwise the phone's own voice reads the story.`,
@@ -2909,6 +2947,27 @@ function kSceneHTML(st){
   const stars = K.mode === "end" ? st.chapters.filter(c => c.puzzle && c.puzzle.state === "solved").length : 0;
   return `<div class="kscene ${K.mode === "choice" || K.mode === "end" ? "small" : ""}" aria-hidden="true"><span class="glow" style="background:${esc(st.hero.colorV)}"></span><span class="hero">${esc(sc[0])}</span>${prop ? `<span class="prop">${esc(prop)}</span>` : ""}</div>${stars ? `<div class="kstars" aria-label="${stars}">${"⭐".repeat(stars)}</div>` : ""}`;
 }
+// Mekân seçilince arka planda o mekânın emojisi: beyaz siluet, 45° dönük, küçük küçük döşenmiş, sağdan sola akar.
+// Döşeme kenarları birbirine uyar; ekran yeniden çizilse de akış kaldığı yerden sürer.
+const KPAT_W = 92, KPAT_H = 104, KPAT_S = 7, kPatCache = {}; // iki satır: üstte emoji-boşluk, altta boşluk-emoji
+function kPattern(e){
+  if (e in kPatCache) return kPatCache[e];
+  let url = "";
+  try {
+    const c = document.createElement("canvas"), r = Math.min(2, window.devicePixelRatio || 1), x = c.getContext("2d");
+    c.width = Math.round(KPAT_W * r); c.height = Math.round(KPAT_H * r); x.scale(r, r);
+    x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = `26px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+    [[KPAT_W / 4, KPAT_H / 4], [KPAT_W * 3 / 4, KPAT_H * 3 / 4]].forEach(([px, py]) => { x.save(); x.translate(px, py); x.rotate(Math.PI / 4); x.fillText(e, 0, 1); x.restore(); });
+    x.globalCompositeOperation = "source-in"; x.fillStyle = "#fff"; x.fillRect(0, 0, KPAT_W, KPAT_H);
+    url = c.toDataURL("image/png");
+  } catch {}
+  return (kPatCache[e] = url);
+}
+function kPatHTML(e){
+  const u = kPattern(e); if (!u) return "";
+  return `<div class="kpat" aria-hidden="true" style="background-image:url(${u});animation-delay:-${((performance.now() / 1000) % KPAT_S).toFixed(2)}s"></div>`;
+}
 function kidView(){
   const st = S.story, lang = L(), t = KT[lang];
   const wk = (st && st.hero.world) || K.world, w = wk ? world(wk, lang) : null;
@@ -2924,6 +2983,7 @@ function kidView(){
   const mic = kMicOn() && pzVoice && K.mode !== "narrate" && K.mode !== "think" ? `<button class="kmic ${K.listening ? "on" : ""} ${K.micDead ? "dead" : ""}" data-act="kmic" aria-label="${t.a.mic}">🎤</button>` : "";
   const skip = K.mode === "puzzle" && curPz() ? `<button class="kic" data-act="kpzskip" aria-label="${t.a.skip}">⏭️</button>` : "";
   return `<div class="kid ${K.textOn ? "txt" : ""}" style="${w ? `--k1:${w.bg[0]};--k2:${w.bg[1]}` : ""}">
+    ${w ? kPatHTML(w.e) : ""}
     <div class="ktop">
       <button class="kic home" data-act="khomeTap" data-hold="kexit" aria-label="${t.a.home}"><span class="ring" aria-hidden="true"></span>🏠</button>
       <button class="kic" data-act="kagain" aria-label="${t.a.again}">🔁</button>
@@ -2990,6 +3050,52 @@ const KID_ACT = {
 };
 if (!window.claude && window.fetch) fetch("ses/clips.json").then(r => r.ok ? r.json() : null)
   .then(j => { if (j) K.clips = {tr:new Set(j.tr || []), en:new Set(j.en || [])}; }).catch(() => {});
+// Sahnedeki emojiler tutulup sürüklenebilir; bırakınca yaylanarak yerine döner. Baykuş gözleriyle takip eder.
+// Sürüklemeden dokunmak eskisi gibi anlatımı atlatır.
+let kDrag = null;
+function kEyes(x, y){
+  document.querySelectorAll(".kid .kowl").forEach(o => {
+    const p = o.querySelector(".pupils"); if (!p) return;
+    if (x == null){ o.classList.remove("track"); p.style.transform = ""; return; }
+    const r = o.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .45;
+    const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60);
+    o.classList.add("track"); p.style.transform = `translate(${(dx / d * 7 * k).toFixed(2)}px,${(dy / d * 6 * k).toFixed(2)}px)`;
+  });
+}
+const kCenter = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest(".kid .kscene .hero, .kid .kscene .prop"); if (!el || kDrag) return;
+  e.preventDefault();
+  try { el.setPointerCapture(e.pointerId); } catch {}
+  el.classList.remove("back"); el.classList.add("drag");
+  kDrag = {el, id:e.pointerId, x:e.clientX, y:e.clientY, moved:false};
+  kEyes(...kCenter(el));
+});
+document.addEventListener("pointermove", e => {
+  const d = kDrag; if (!d || e.pointerId !== d.id) return;
+  if (!d.el.isConnected){ kDrag = null; kEyes(); return; }
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (Math.hypot(dx, dy) > 8) d.moved = true;
+  d.el.style.translate = `${dx}px ${dy}px`;
+  kEyes(...kCenter(d.el));
+});
+function kDrop(e){
+  const d = kDrag; if (!d || e.pointerId !== d.id) return;
+  kDrag = null;
+  if (d.moved) K.noClick = Date.now();
+  const el = d.el; el.classList.remove("drag"); el.classList.add("back"); el.style.translate = "";
+  const t0 = performance.now();
+  const follow = () => {   // emoji yerine dönerken gözler de onunla döner
+    if (kDrag || !el.isConnected) return;
+    if (performance.now() - t0 < 650){ kEyes(...kCenter(el)); requestAnimationFrame(follow); }
+    else { kEyes(); el.classList.remove("back"); }
+  };
+  requestAnimationFrame(follow);
+}
+["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, kDrop));
+document.addEventListener("click", e => {
+  if (K.noClick && Date.now() - K.noClick < 500){ K.noClick = 0; e.stopPropagation(); e.preventDefault(); }
+}, true);
 let kHoldT = null;
 document.addEventListener("pointerdown", e => {
   const b = e.target.closest("[data-hold]"); if (!b) return;
@@ -3259,7 +3365,7 @@ const classicHome = V.home;
 function modeHome(){
   const t = T();
   return `<div class="screen modes">
-    <div class="lead"><h1>${t.modeH}</h1><p>${t.modeP}</p></div>
+    <div class="lead"><h1>${t.modeH}</h1></div>
     <button class="mode-card fact" data-act="mode" data-v="masal"><span class="em" aria-hidden="true">📖</span><span><b>${t.mFactT}</b><span>${t.mFactP}</span></span></button>
     <button class="mode-card voice" data-act="mode" data-v="sesli"><span class="em owl" aria-hidden="true">${OWL_SVG}</span><span><b>${t.mVoiceT}</b><span>${t.mVoiceP}</span></span></button>
     ${nvBox()}
