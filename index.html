@@ -395,6 +395,10 @@ body.kidui main{padding:0}
 .kscene .hero{position:relative;animation:bob 3.4s ease-in-out infinite}
 .kscene .prop{position:relative;font-size:.55em;animation:bob 2.6s ease-in-out infinite reverse}
 .kscene.small{font-size:min(24vw,15vh)}
+.kscene .hero,.kscene .prop{touch-action:none;cursor:grab;-webkit-user-drag:none}
+.kscene .drag{cursor:grabbing;scale:1.15;z-index:3;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
+.kscene .back{transition:translate .6s cubic-bezier(.34,1.56,.64,1),scale .3s}
+.kowl.track .pupils{transition:transform .08s}
 .kscene.think{font-size:min(18vw,12vh);gap:2px}
 .kstars{font-size:1.8rem;letter-spacing:2px}
 .kcap{max-width:34ch;max-height:26vh;overflow:auto;background:rgba(255,255,255,.93);border-radius:18px;padding:10px 14px;font-family:var(--font-read);font-size:1.2rem;line-height:1.5;color:#221F45;text-align:center}
@@ -3014,6 +3018,52 @@ const KID_ACT = {
 };
 if (!window.claude && window.fetch) fetch("ses/clips.json").then(r => r.ok ? r.json() : null)
   .then(j => { if (j) K.clips = {tr:new Set(j.tr || []), en:new Set(j.en || [])}; }).catch(() => {});
+// Sahnedeki emojiler tutulup sürüklenebilir; bırakınca yaylanarak yerine döner. Baykuş gözleriyle takip eder.
+// Sürüklemeden dokunmak eskisi gibi anlatımı atlatır.
+let kDrag = null;
+function kEyes(x, y){
+  document.querySelectorAll(".kid .kowl").forEach(o => {
+    const p = o.querySelector(".pupils"); if (!p) return;
+    if (x == null){ o.classList.remove("track"); p.style.transform = ""; return; }
+    const r = o.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .45;
+    const dx = x - cx, dy = y - cy, d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 60);
+    o.classList.add("track"); p.style.transform = `translate(${(dx / d * 7 * k).toFixed(2)}px,${(dy / d * 6 * k).toFixed(2)}px)`;
+  });
+}
+const kCenter = el => { const r = el.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; };
+document.addEventListener("pointerdown", e => {
+  const el = e.target.closest(".kid .kscene .hero, .kid .kscene .prop"); if (!el || kDrag) return;
+  e.preventDefault();
+  try { el.setPointerCapture(e.pointerId); } catch {}
+  el.classList.remove("back"); el.classList.add("drag");
+  kDrag = {el, id:e.pointerId, x:e.clientX, y:e.clientY, moved:false};
+  kEyes(...kCenter(el));
+});
+document.addEventListener("pointermove", e => {
+  const d = kDrag; if (!d || e.pointerId !== d.id) return;
+  if (!d.el.isConnected){ kDrag = null; kEyes(); return; }
+  const dx = e.clientX - d.x, dy = e.clientY - d.y;
+  if (Math.hypot(dx, dy) > 8) d.moved = true;
+  d.el.style.translate = `${dx}px ${dy}px`;
+  kEyes(...kCenter(d.el));
+});
+function kDrop(e){
+  const d = kDrag; if (!d || e.pointerId !== d.id) return;
+  kDrag = null;
+  if (d.moved) K.noClick = Date.now();
+  const el = d.el; el.classList.remove("drag"); el.classList.add("back"); el.style.translate = "";
+  const t0 = performance.now();
+  const follow = () => {   // emoji yerine dönerken gözler de onunla döner
+    if (kDrag || !el.isConnected) return;
+    if (performance.now() - t0 < 650){ kEyes(...kCenter(el)); requestAnimationFrame(follow); }
+    else { kEyes(); el.classList.remove("back"); }
+  };
+  requestAnimationFrame(follow);
+}
+["pointerup", "pointercancel"].forEach(ev => document.addEventListener(ev, kDrop));
+document.addEventListener("click", e => {
+  if (K.noClick && Date.now() - K.noClick < 500){ K.noClick = 0; e.stopPropagation(); e.preventDefault(); }
+}, true);
 let kHoldT = null;
 document.addEventListener("pointerdown", e => {
   const b = e.target.closest("[data-hold]"); if (!b) return;
