@@ -61,7 +61,7 @@ body{background:radial-gradient(60vmax 50vmax at 100% 0%,var(--deco-a),transpare
 .lang{display:flex;border:2px solid var(--line);border-radius:999px;background:var(--surface);padding:2px}
 .lang button{border:0;background:none;border-radius:999px;padding:6px 12px;font-weight:800;font-size:.85rem;min-height:36px;color:var(--muted)}
 .lang button[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-ink)}
-.brand .gear{display:inline-block;font-size:1.3rem}
+.brand .logo{flex:none;width:34px;height:32px}
 .top-actions{display:flex;gap:8px;align-items:center}
 .pill{font-size:.75rem;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--surface);border:2px solid var(--line);color:var(--muted);white-space:nowrap}
 .pill.ai{border-color:var(--leaf);color:var(--leaf)}
@@ -2926,6 +2926,15 @@ const OWL_SVG = `<svg class="owl-svg" viewBox="0 0 120 124" aria-hidden="true"><
   <path class="beak-b" d="M55 69 L65 69 L60 78 Z" fill="#E0801A"/><path d="M52 63 L68 63 L60 74 Z" fill="#FFA62B"/>
   <path d="M48 113 l-4 7 M53 114 l0 7 M67 114 l0 7 M72 113 l4 7" stroke="#FFA62B" stroke-width="4" stroke-linecap="round"/>
 </g></svg>`;
+// Başlıktaki logo: baykuşun yalnızca kafası (göz kırpar)
+const OWL_HEAD_SVG = `<svg class="owl-svg owl-head" viewBox="14 4 92 84" aria-hidden="true">
+  <path class="tuft l" d="M30 42 L22 10 L50 30 Z" fill="#5E3F86"/><path class="tuft r" d="M90 42 L98 10 L70 30 Z" fill="#5E3F86"/>
+  <ellipse cx="60" cy="54" rx="42" ry="32" fill="#7D5BA6"/>
+  <circle cx="42" cy="54" r="17" fill="#FFF8EA"/><circle cx="78" cy="54" r="17" fill="#FFF8EA"/>
+  <g class="pupils"><circle cx="43" cy="55" r="8" fill="#221F45"/><circle cx="77" cy="55" r="8" fill="#221F45"/><circle cx="46" cy="52" r="2.6" fill="#fff"/><circle cx="80" cy="52" r="2.6" fill="#fff"/></g>
+  <g class="lids"><ellipse cx="42" cy="54" rx="18" ry="18" fill="#7D5BA6"/><ellipse cx="78" cy="54" rx="18" ry="18" fill="#7D5BA6"/></g>
+  <path d="M52 63 L68 63 L60 75 Z" fill="#FFA62B"/>
+</svg>`;
 const PLAY_SVG = `<svg viewBox="0 0 24 24" width="46%" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>`;
 function kidHome(){
   const t = KT[S.lang];
@@ -3117,7 +3126,7 @@ function renderHead(){
     : S.fromPanel ? `<button class="btn ghost sm" data-act="backpanel">${PN().backPanel}</button>`
     : `<button class="btn ghost sm" data-act="shelf">${t.shelfBtn}</button>`;
   $("#head").innerHTML = `<div class="topbar">
-      <button class="brand" data-act="home" aria-label="${t.home}"><span class="gear spin" aria-hidden="true">⚙️</span>${t.brand}</button>
+      <button class="brand" data-act="home" aria-label="${t.home}"><span class="logo" aria-hidden="true">${OWL_HEAD_SVG}</span>${t.brand}</button>
       <div class="top-actions">${mode}${right}</div>
     </div>` + (idx >= 0 && !S.readOnly ? `<div class="steps" aria-label="${t.stepOf(idx + 1)}">${t.steps.map((s, i) =>
       `<div class="step ${i === idx ? "on" : i < idx ? "done" : ""}"><i></i>${i + 1}. ${s}</div>`).join("")}</div>` : "");
