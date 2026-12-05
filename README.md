@@ -15,7 +15,7 @@ tam ekran açılır.
 Uygulama açılınca baykuş Fısıltı kanat çırpıp uçar (yaklaşık 1 saniye). Ardından yazısız iki büyük düğme çıkar:
 
 - **📖 Masal Fabrikası:** okuyabilen çocuklar için klasik, yazılı ekran.
-- **🦉 Sesli Mod:** okuma bilmeyen çocuklar için baykuşlu, sesli ekran.
+- **Baykuş (Sesli Mod):** okuma bilmeyen çocuklar için baykuşlu, sesli ekran.
 
 Masal Fabrikası'nda **🔀 Mod seçimi** düğmesi, Sesli Mod'da sol üstteki **🔀** basılı tutulunca açıklamalı mod seçim ekranına dönülür; doğal masal sesi de buradan indirilir.
 
