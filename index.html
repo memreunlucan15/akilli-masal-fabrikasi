@@ -399,8 +399,8 @@ body.kidui main{padding:0}
 .kscene .drag{cursor:grabbing;scale:1.15;z-index:3;filter:drop-shadow(0 12px 14px rgba(0,0,0,.2))}
 .kscene .back{transition:translate .6s cubic-bezier(.34,1.56,.64,1),scale .3s}
 .kowl.track .pupils{transition:transform .08s}
-.kpat{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 76px);z-index:-1;pointer-events:none;background-size:76px 76px;opacity:.7;animation:kpat 6s linear infinite}
-@keyframes kpat{to{transform:translateX(-76px)}}
+.kpat{position:absolute;top:0;bottom:0;left:0;width:calc(100% + 92px);z-index:-1;pointer-events:none;background-size:92px 104px;opacity:.7;animation:kpat 7s linear infinite}
+@keyframes kpat{to{transform:translateX(-92px)}}
 .kscene.think{font-size:min(18vw,12vh);gap:2px}
 .kstars{font-size:1.8rem;letter-spacing:2px}
 .kcap{max-width:34ch;max-height:26vh;overflow:auto;background:rgba(255,255,255,.93);border-radius:18px;padding:10px 14px;font-family:var(--font-read);font-size:1.2rem;line-height:1.5;color:#221F45;text-align:center}
@@ -2941,17 +2941,17 @@ function kSceneHTML(st){
 }
 // Mekân seçilince arka planda o mekânın emojisi: beyaz siluet, 45° dönük, küçük küçük döşenmiş, sağdan sola akar.
 // Döşeme kenarları birbirine uyar; ekran yeniden çizilse de akış kaldığı yerden sürer.
-const KPAT = 76, KPAT_S = 6, kPatCache = {};
+const KPAT_W = 92, KPAT_H = 104, KPAT_S = 7, kPatCache = {}; // iki satır: üstte emoji-boşluk, altta boşluk-emoji
 function kPattern(e){
   if (e in kPatCache) return kPatCache[e];
   let url = "";
   try {
     const c = document.createElement("canvas"), r = Math.min(2, window.devicePixelRatio || 1), x = c.getContext("2d");
-    c.width = c.height = Math.round(KPAT * r); x.scale(r, r);
+    c.width = Math.round(KPAT_W * r); c.height = Math.round(KPAT_H * r); x.scale(r, r);
     x.textAlign = "center"; x.textBaseline = "middle";
     x.font = `26px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
-    [[KPAT / 4, KPAT / 4], [KPAT * 3 / 4, KPAT * 3 / 4]].forEach(([px, py]) => { x.save(); x.translate(px, py); x.rotate(Math.PI / 4); x.fillText(e, 0, 1); x.restore(); });
-    x.globalCompositeOperation = "source-in"; x.fillStyle = "#fff"; x.fillRect(0, 0, KPAT, KPAT);
+    [[KPAT_W / 4, KPAT_H / 4], [KPAT_W * 3 / 4, KPAT_H * 3 / 4]].forEach(([px, py]) => { x.save(); x.translate(px, py); x.rotate(Math.PI / 4); x.fillText(e, 0, 1); x.restore(); });
+    x.globalCompositeOperation = "source-in"; x.fillStyle = "#fff"; x.fillRect(0, 0, KPAT_W, KPAT_H);
     url = c.toDataURL("image/png");
   } catch {}
   return (kPatCache[e] = url);
